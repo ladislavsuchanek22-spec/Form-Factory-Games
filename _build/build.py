@@ -112,6 +112,7 @@ def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero.webp"):
 <meta name="description" content="{t["meta"]}">
 <meta name="google-site-verification" content="{VERIFY}" />
 <meta name="seznam-wmt" content="DXpLXl7dPPZGBov51k7ZHK86U0fSb2M2" />
+<meta name="seznam-wmt" content="l4XWDxHz6KgGcG8FAYYqRdjThqfF7rkB" />
 <link rel="canonical" href="{SITE}{path}">
 {alts}
 <meta property="og:type" content="website">
