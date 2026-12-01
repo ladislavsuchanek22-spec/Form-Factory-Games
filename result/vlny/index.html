@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Soupiska vln · Hybrid Games</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&display=swap">
+<style>
+@page{size:A4 portrait;margin:10mm}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C41D3E;--ink:#111;--mut:#666;--line:#D4D4D4;--soft:#F3F3F3;--f:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--fm:"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:light}
+html,body{background:#fff;color:var(--ink);font:400 15px/1.4 var(--f);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.tool{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-bottom:14px}
+.tool a,.tool button{font:700 13px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:#000;background:#fff;border:3px solid #000;border-radius:0 8px 8px;padding:9px 14px;text-decoration:none;cursor:pointer}
+.tool button{background:var(--red);border-color:var(--red);color:#fff}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;border-bottom:3px solid #000;padding-bottom:12px}
+.lg{display:flex;flex-direction:column;align-items:flex-start;width:120px}
+.lg svg{display:block;width:120px;height:auto;color:#000}
+.lg .by{display:flex;align-items:center;gap:4px;padding-left:34.4%;margin-top:3px;font:300 8px/1 var(--f);letter-spacing:.2em;color:#555}
+.lg .by b{font:italic 900 12px/1 var(--fm);letter-spacing:0;color:#000}
+.lg .by b i{font-style:inherit;color:#9C7F2C}
+h1{font:300 30px/1.05 var(--f);flex:1;min-width:220px}
+h1 b{font-weight:800;text-transform:uppercase}
+.meta{font:700 12px/1.4 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:right}
+.meta b{color:#000}
+h2{display:flex;align-items:baseline;gap:12px;margin:22px 0 10px;font:800 22px/1 var(--f);text-transform:uppercase;letter-spacing:.03em}
+h2 span{font:700 12px/1 var(--f);letter-spacing:.12em;color:var(--mut)}
+h2::before{content:"";width:10px;height:22px;background:var(--red);align-self:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.w{border:2px solid #000;border-radius:0 8px 8px 8px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.wh{display:flex;justify-content:space-between;align-items:center;background:#000;color:#fff;padding:7px 10px}
+.wh b{font:800 18px/1 var(--f);text-transform:uppercase}
+.wh span{font:700 13px/1 var(--f);font-variant-numeric:tabular-nums}
+.wh span small{font-weight:400;color:#bbb;letter-spacing:.08em;text-transform:uppercase;margin-right:5px;font-size:10px}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:middle}
+td.d{width:30px;font:700 11px/1 var(--f);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+td.n{width:40px;font:800 15px/1 var(--f);font-variant-numeric:tabular-nums}
+td.m{font:700 15px/1.15 var(--f);text-transform:uppercase}
+tr.free td{color:#aaa}
+.note{margin-top:20px;font-size:13px;color:var(--mut)}
+.empty{padding:50px 0;text-align:center;color:var(--mut);font-size:18px}
+@media print{.tool{display:none}.wrap{padding:0;max-width:none}.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}}
+</style></head><body>
+<div class="wrap">
+  <div class="tool"><a href="/result/karty/">Score cards k tisku</a><button type="button" onclick="print()">Tisknout</button></div>
+  <header>
+    <div class="lg" id="lg"></div>
+    <h1>Hybrid Games · <b>soupiska vln</b></h1>
+    <p class="meta">Sobota 5. 12. 2026<br><b>Form Factory Vinohradská</b><br><span id="cnt"></span></p>
+  </header>
+  <div id="out"><p class="empty">Načítám…</p></div>
+  <p class="note" id="note"></p>
+</div>
+<script src="/result/app.js"></script>
+<script>
+(async function(){
+  const esc=HG.esc,$=id=>document.getElementById(id);
+  $('lg').innerHTML=HG.LOGO+'<div class="by">BY <b>STR<i>2</i>G</b></div>';
+  let S;try{S=await HG.load()}catch(e){$('out').innerHTML='<p class="empty">Soupisku se nepodařilo načíst. Obnov stránku.</p>';return}
+  if(!S.athletes.length){$('out').innerHTML='<p class="empty">Soupiska vln bude tady, jakmile ji nahrajeme.</p>';return}
+  const W=[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
+  const block=w=>{const L=S.athletes.filter(a=>a.wave===w);let h='<div class="w"><div class="wh"><b>Vlna '+w+'</b><span><small>start na A</small>'+HG.hms(HG.waveStart(S,w))+'</span></div><table>';
+    for(let d=1;d<=4;d++){const a=L.find(x=>x.lane===d);h+=a?'<tr><td class="d">D'+d+'</td><td class="n">'+a.no+'</td><td class="m">'+esc(a.name)+'</td></tr>':'<tr class="free"><td class="d">D'+d+'</td><td class="n">–</td><td class="m">volno</td></tr>'}
+    return h+'</table></div>'};
+  const catOf=w=>{const c=new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat));return c.size>1?'X':[...c][0]};
+  let h='';
+  [['W','Ženy'],['M','Muži'],['X','Smíšené vlny']].forEach(([c,l])=>{const ws=W.filter(w=>catOf(w)===c);if(!ws.length)return;
+    const n=S.athletes.filter(a=>ws.includes(a.wave)).length;
+    h+='<h2>'+l+'<span>'+n+' atletů · vlny '+ws[0]+(ws.length>1?'–'+ws[ws.length-1]:'')+'</span></h2><div class="grid">'+ws.map(block).join('')+'</div>'});
+  $('out').innerHTML=h;
+  $('cnt').textContent=S.athletes.length+' atletů · '+W.length+' vln';
+  $('note').textContent='Časy jsou start vlny na stanovišti A podle časomíry. Nová vlna jde každých 5:30. Buď u stanoviště A aspoň 5 minut před svým startem.';
+})();
+</script>
+</body></html>

@@ -42,3 +42,13 @@
   for = "/result/*"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
+
+# krátké odkazy
+[[redirects]]
+  from = "/tv"
+  to = "/result/tv/"
+  status = 301
+[[redirects]]
+  from = "/vlny"
+  to = "/result/vlny/"
+  status = 301

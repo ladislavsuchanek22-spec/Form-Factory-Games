@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Score cards · Hybrid Games</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&display=swap">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C41D3E;--ink:#111;--mut:#666;--line:#BDBDBD;--soft:#F0F0F0;--f:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--fm:"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:light}
+html,body{background:#d9d9d9;color:var(--ink);font-family:var(--f);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* ovládání na obrazovce */
+.tool{position:sticky;top:0;z-index:5;background:#000;color:#fff;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(16px,env(safe-area-inset-left,0px))}
+.tool b{font:800 18px/1 var(--f);text-transform:uppercase;letter-spacing:.04em}
+.tool span{font:400 14px/1.35 var(--f);color:#bbb;flex:1;min-width:220px}
+.tool a,.tool button{font:700 13px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:transparent;border:3px solid #fff;border-radius:0 8px 8px;padding:9px 14px;text-decoration:none;cursor:pointer}
+.tool button.red{background:var(--red);border-color:var(--red)}
+#pages{padding:20px 0 40px;display:grid;justify-content:center;gap:20px}
+/* A4 na výšku = 2 karty A5 na šířku */
+.a4{width:210mm;height:297mm;background:#fff;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.25);overflow:hidden}
+.a4::after{content:"✂  střih";position:absolute;left:0;right:0;top:148.5mm;border-top:1px dashed #999;font:700 6pt/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:#999;padding:.8mm 0 0 4mm}
+.card{width:210mm;height:148.5mm;padding:6.5mm 7mm 5.5mm;position:relative;display:flex;flex-direction:column}
+@media print{
+  html,body{background:#fff}
+  .tool{display:none}
+  #pages{padding:0;display:block}
+  .a4{box-shadow:none;break-after:page;page-break-after:always}
+  .a4:last-child{break-after:auto;page-break-after:auto}
+}
+/* hlavička */
+.hd{display:grid;grid-template-columns:auto 1fr auto auto;gap:4mm;align-items:center}
+.lg{display:flex;flex-direction:column;align-items:flex-start;width:28mm}
+.lg svg{display:block;width:28mm;height:auto;color:#000}
+.lg .by{display:flex;align-items:center;gap:1mm;padding-left:34.4%;margin-top:.9mm;font:300 4pt/1 var(--f);letter-spacing:.2em;color:#555}
+.lg .by b{font:italic 900 6.4pt/1 var(--fm);letter-spacing:0;color:#000}
+.lg .by b i{font-style:inherit;color:#9C7F2C}
+.ttl{border-left:2px solid var(--red);padding-left:3mm;min-width:0}
+.ttl b{display:block;font:800 12pt/1 var(--f);text-transform:uppercase;letter-spacing:.02em}
+.ttl span{display:block;font:400 6.4pt/1.3 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:.8mm}
+.bx{border:2px solid #000;border-radius:0 5px 5px 5px;height:12.5mm;padding:1.2mm 2.4mm 0;min-width:19mm}
+.bx small{display:block;font:700 5pt/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.bx .v{display:block;font:800 18pt/1 var(--f);margin-top:1mm;font-variant-numeric:tabular-nums}
+.bx.t{min-width:25mm}.bx.t .v{font-size:14pt;margin-top:2mm}
+/* tabulka */
+table{width:100%;border-collapse:collapse;margin-top:3mm;table-layout:fixed;flex:1}
+col.st{width:35mm}col.k{width:26mm}col.x{width:11.5mm}col.j{width:9.5mm}
+th,td{border:1px solid var(--line)}
+thead th{padding:1.2mm 1.4mm;text-align:left;vertical-align:top}
+thead th.lane{border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #000}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:1mm}
+.lh b{font:800 8.4pt/1 var(--f);text-transform:uppercase;white-space:nowrap}
+.lh .cat{display:flex;gap:1.8mm;font:700 6pt/1 var(--f);text-transform:uppercase}
+.lh .cat span{display:flex;align-items:center;gap:.7mm}
+.box{width:3mm;height:3mm;border:1.1px solid #000;display:inline-grid;place-items:center;font:800 7pt/1 var(--f)}
+.lf{display:grid;grid-template-columns:8.5mm 1fr;gap:1.4mm;margin-top:1.4mm}
+.lf div{border-bottom:1px solid #000;height:7mm;position:relative;min-width:0}
+.lf small{position:absolute;top:0;left:0;font:700 4.6pt/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.lf .v{position:absolute;left:0;right:0;bottom:.5mm;font:800 8.6pt/1.05 var(--f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf .v.sm{font-size:7pt}.lf .v.xs{font-size:6pt}.lf .v.free{color:#aaa;font-weight:700}
+thead th.cap{font:700 5pt/1.15 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);vertical-align:bottom}
+tr.sub th{font:700 4.8pt/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:1mm 1.2mm;background:var(--soft);text-align:left}
+tr.sub th.x{text-align:center}
+tbody td{padding:0 1.2mm;vertical-align:middle}
+td.k{background:repeating-linear-gradient(90deg,transparent 0 6mm,#E6E6E6 6mm 6.25mm)}
+.lane-l{border-left:2px solid #000!important}
+.lane-r{border-right:2px solid #000!important}
+tbody tr:last-child td.k,tbody tr:last-child td.x{border-bottom:2px solid #000}
+td.st .l{display:inline-grid;place-items:center;width:6.2mm;height:6.2mm;background:var(--red);color:#fff;font:800 11pt/1 var(--f);border-radius:0 3px 3px 3px;margin-right:1.6mm;vertical-align:middle}
+td.st .t{display:inline-block;vertical-align:middle;width:25.5mm}
+td.st b{display:block;font:800 7pt/1.1 var(--f);text-transform:uppercase}
+td.st small{display:block;font:400 5.4pt/1.2 var(--f);color:var(--mut);margin-top:.4mm}
+td.st em{display:block;font:700 5.8pt/1.2 var(--f);font-style:normal;margin-top:.5mm}
+/* patička */
+.ft{display:grid;grid-template-columns:1fr repeat(4,25mm) 19mm;gap:2.6mm;margin-top:2.6mm;align-items:end}
+.rule{font:400 5.6pt/1.3 var(--f);color:#333}
+.rule b{font-weight:700;color:#000}
+.sig{border-bottom:1.1px solid #000;height:7.5mm;position:relative}
+.sig small,.ok small{position:absolute;top:0;left:0;font:700 4.6pt/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ok{display:flex;align-items:flex-end;gap:1.2mm;height:7.5mm;position:relative;font:700 5.8pt/1 var(--f);text-transform:uppercase}
+.empty{background:#fff;padding:30px;max-width:520px;font:400 16px/1.45 var(--f)}
+</style></head><body>
+<div class="tool" id="tool">
+  <b>Score cards</b>
+  <span id="info">Načítám soupisku…</span>
+  <a id="swap" href="?prazdne">Prázdné karty</a>
+  <button class="red" type="button" onclick="print()">Tisknout</button>
+</div>
+<div id="pages"></div>
+<script src="/result/app.js"></script>
+<script>
+(function(){
+const ST=[['A','SkiErg / Wall balls','kalorie + opakování','1 kolo = Ž 25 · M 27'],['B','Echo Bike / Snatch','kalorie + opakování','1 kolo = Ž 22 · M 25'],['C','Sled push / pull','úseky po 12,5 m','1 kolo = 2 úseky'],['D','RowErg / Burpees','kalorie + opakování','1 kolo = Ž 25 · M 27'],['E','Shuttle / Lunges','úseky po 12,5 m','1 kolo = 8 úseků']];
+const esc=HG.esc,q=new URLSearchParams(location.search);
+function card(o){
+  const L=o.lanes;
+  const lanes=L.map((l,i)=>'<th class="lane" colspan="2"><div class="lh"><b>Dráha '+(i+1)+'</b><span class="cat"><span><i class="box">'+(l.cat==='W'?'✕':'')+'</i>Ž</span><span><i class="box">'+(l.cat==='M'?'✕':'')+'</i>M</span></span></div><div class="lf"><div><small>Číslo</small><span class="v">'+(l.no||'')+'</span></div><div><small>Jméno</small>'+(l.free?'<span class="v free">volno</span>':'<span class="v'+(!l.name?'':l.name.length>20?' xs':l.name.length>13?' sm':'')+'">'+esc(l.name||'')+'</span>')+'</div></div></th>').join('');
+  const rows=ST.map(s=>'<tr><td class="st"><span class="l">'+s[0]+'</span><span class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small><em>'+s[3]+'</em></span></td>'+L.map(()=>'<td class="k lane-l"></td><td class="x lane-r"></td>').join('')+'<td></td></tr>').join('');
+  return '<section class="card"><div class="hd"><div class="lg">'+HG.LOGO+'<div class="by">BY <b>STR<i>2</i>G</b></div></div>'+
+   '<div class="ttl"><b>Hybrid Games · Score card vlny</b><span>So 5. 12. 2026 · Form Factory Vinohradská · 1 judge na stanovišti</span></div>'+
+   '<div class="bx"><small>Vlna</small><span class="v">'+(o.wave||'')+'</span></div><div class="bx t"><small>Start na A</small><span class="v">'+(o.time||'')+'</span></div></div>'+
+   '<table><colgroup><col class="st">'+'<col class="k"><col class="x">'.repeat(4)+'<col class="j"></colgroup><thead><tr><th class="cap">Stanoviště<br>a hodnota kola</th>'+lanes+'<th class="cap" style="text-align:center">Judge</th></tr>'+
+   '<tr class="sub"><th></th>'+L.map(()=>'<th class="lane-l">Kola · čárky</th><th class="x lane-r">Navíc</th>').join('')+'<th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div class="ft"><p class="rule"><b>Judge:</b> čárka za každé hotové kolo. Po signálu zapiš do „Navíc“, co atlet stihl v rozjetém kole, a dej iniciály. Kartu předej s vlnou dál. Skóre dopočítá zapisovatel.</p>'+
+   L.map((l,i)=>'<div class="sig"><small>Podpis · dráha '+(i+1)+'</small></div>').join('')+'<div class="ok"><small>Zapsáno</small><span class="box"></span>v systému</div></div></section>';
+}
+function render(list){
+  let h='';for(let i=0;i<list.length;i+=2)h+='<div class="a4">'+card(list[i])+(list[i+1]?card(list[i+1]):'')+'</div>';
+  document.getElementById('pages').innerHTML=h;
+}
+const blank4=()=>[{},{},{},{}];
+async function go(){
+  const info=document.getElementById('info'),swap=document.getElementById('swap');
+  if(q.has('prazdne')){const n=Math.min(40,Math.max(2,parseInt(q.get('prazdne'),10)||10));render(Array.from({length:n},()=>({lanes:blank4()})));
+    info.textContent=n+' prázdných karet, 2 na list A4 (karta A5). Tiskni na A4 na výšku, měřítko 100 %, a rozstřihni podle čáry.';swap.textContent='Karty se soupiskou';swap.href='./';return}
+  let S;try{S=await HG.load()}catch(e){info.textContent='Nepodařilo se načíst soupisku. Zkus obnovit stránku.';return}
+  const W=[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
+  if(!W.length){info.textContent='Soupiska je zatím prázdná, proto ukazuju prázdné karty. Po nahrání soupisky v zápisu se tu karty předvyplní.';render(Array.from({length:10},()=>({lanes:blank4()})));return}
+  const list=W.map(w=>{const L=[1,2,3,4].map(()=>({free:1}));S.athletes.filter(a=>a.wave===w).forEach(a=>{if(a.lane>=1&&a.lane<=4)L[a.lane-1]=a});return {wave:w,time:HG.hms(HG.waveStart(S,w)),lanes:L}});
+  render(list);
+  info.textContent=list.length+' karet ('+Math.ceil(list.length/2)+' listů A4), předvyplněné ze soupisky. Časy startu jsou podle časomíry ('+HG.hhmm(S.timer.t0)+'). Tiskni na A4 na výšku, měřítko 100 %, a rozstřihni podle čáry.';
+}
+go();
+})();
+</script>
+</body></html>
