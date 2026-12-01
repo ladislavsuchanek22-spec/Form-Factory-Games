@@ -74,7 +74,7 @@ window.HG = (function () {
   /* časomíra: vlny po 5:30, na stanovišti 4:00 práce + 1:30 přesun, 5 stanovišť A–E */
   const GAP = 330, WORK = 240;
   function race(state, t) {
-    const waves = Math.max(10, ...state.athletes.map((a) => a.wave));
+    const waves = state.athletes.length ? Math.max(...state.athletes.map((a) => a.wave)) : 10;
     const t0 = state.timer && state.timer.t0;
     const e = (t - t0) / 1000;
     const startOf = (w) => t0 + (w - 1) * GAP * 1000;
