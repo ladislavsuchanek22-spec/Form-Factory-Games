@@ -17,7 +17,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden}
 body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
-.tv{height:100vh;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.4)}
+.tv{height:100vh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.95fr) minmax(0,.78fr);grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.4)}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*2)}
 .top h1{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
 .wall{flex:none;font:800 calc(var(--u)*2.6)/1 var(--f);font-variant-numeric:tabular-nums}
@@ -36,50 +36,66 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 .s2g small{display:block;font:500 calc(var(--u)*.55)/1 var(--fj);letter-spacing:.2em;text-transform:uppercase;color:#9A978F;margin-top:.55em}
 
 /* vlevo: na řadě + připraví se */
-.left{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);gap:calc(var(--u)*1.2)}
+.left{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:calc(var(--u)*1.2)}
 .card{border-radius:0 10px 10px 10px;padding:calc(var(--u)*1.5) calc(var(--u)*2);min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .next{background:var(--red)}
 .after{background:var(--p1)}
 .lab{font:700 calc(var(--u)*1.05)/1 var(--fj);letter-spacing:.18em;text-transform:uppercase;color:#FFE1E7}
 .after .lab{color:var(--mut)}
 .row{display:flex;align-items:flex-end;justify-content:space-between;gap:1em;margin:.25em 0 .4em}
-.row strong{font:italic 900 calc(var(--u)*5.6)/.85 var(--fm);text-transform:uppercase;white-space:nowrap}
+.row strong{min-width:0;overflow:hidden;text-overflow:ellipsis;font:italic 900 calc(var(--u)*4.3)/.85 var(--fm);text-transform:uppercase;white-space:nowrap}
 .after .row strong{font-size:calc(var(--u)*3.4)}
-.cd{text-align:right;white-space:nowrap}
+.cd{flex:none;text-align:right;white-space:nowrap}
 .cd small{display:block;font:700 calc(var(--u)*.95)/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:#FFE1E7;margin-bottom:.3em}
 .after .cd small{color:var(--mut)}
-.cd b{font:800 calc(var(--u)*6.2)/.85 var(--f);font-variant-numeric:tabular-nums}
+.cd b{font:800 calc(var(--u)*5.2)/.85 var(--f);font-variant-numeric:tabular-nums}
 .after .cd b{font-size:calc(var(--u)*3.4)}
-.bigcd{font:800 calc(var(--u)*8)/.9 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;margin:.12em 0 .15em}
+.bigcd{font:800 calc(var(--u)*6)/.9 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;margin:.12em 0 .15em}
 .bigcd.ten{color:#fff}
 .next.hot .bigcd{animation:bl 1s steps(2) infinite}
-.cd b.long{font-size:calc(var(--u)*3.6)}
+.cd b.long{font-size:calc(var(--u)*3)}
 .next.hot .cd b{animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:.35}}
 .call{font:800 calc(var(--u)*1.5)/1.1 var(--f);text-transform:uppercase;letter-spacing:.03em;margin-bottom:.5em}
-.ln{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(var(--u)*.6) calc(var(--u)*1.4);min-height:0}
+.ln{flex:1;display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:calc(var(--u)*.6) calc(var(--u)*1.4);min-height:0}
 .ln div{display:flex;align-items:center;gap:.7em;border-top:2px solid rgba(255,255,255,.35);min-width:0}
 .after .ln div{border-top-color:#333}
 .ln i{flex:none;font:700 calc(var(--u)*.95)/1 var(--fj);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#FFE1E7}
 .after .ln i{color:var(--mut)}
-.ln b{font:800 calc(var(--u)*2)/1.05 var(--f);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ln b{font:800 calc(var(--u)*1.75)/1.05 var(--f);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .after .ln b{font-size:calc(var(--u)*1.45)}
 .ln b small{font-weight:400;opacity:.75;margin-right:.35em}
 .ln .free b{opacity:.4;font-weight:700}
 .msg{flex:1;display:flex;align-items:center;font:800 calc(var(--u)*3)/1.1 var(--f);text-transform:uppercase}
 /* vpravo: workout */
 .wod{min-width:0;min-height:0;overflow:hidden;background:var(--p1);border-radius:0 10px 10px 10px;padding:calc(var(--u)*1.4) calc(var(--u)*1.6);display:flex;flex-direction:column}
-.wod h2{margin:0 0 .3em;display:flex;white-space:nowrap;gap:1em;justify-content:space-between;align-items:baseline;font:italic 900 calc(var(--u)*2.6)/1 var(--fm);text-transform:uppercase}
+.wod h2{margin:0 0 .3em;display:flex;flex-direction:column;gap:.35em;justify-content:space-between;align-items:baseline;font:italic 900 calc(var(--u)*2.6)/1 var(--fm);text-transform:uppercase}
 .wod h2 span{font:700 calc(var(--u)*.9)/1 var(--fj);font-style:normal;letter-spacing:.14em;color:var(--gold)}
 .st{flex:1 1 auto;display:grid;grid-template-columns:calc(var(--u)*3.8) 1fr;gap:0 calc(var(--u)*1.1);align-items:center;border-top:1px solid #2a2a2a;padding:calc(var(--u)*.35) 0}
 .st .L{width:calc(var(--u)*3.8);height:calc(var(--u)*3.8);background:var(--red);border-radius:0 7px 7px 7px;display:grid;place-items:center;font:800 calc(var(--u)*2.4)/1 var(--f)}
 .st.on .L{background:#fff;color:#000}
-.st h3{margin:0;font:800 calc(var(--u)*1.45)/1.05 var(--f);text-transform:uppercase}
-.st p{margin:.2em 0 0;font:400 calc(var(--u)*1.15)/1.2 var(--f);color:#ddd}
+.st h3{margin:0;font:800 calc(var(--u)*1.2)/1.05 var(--f);text-transform:uppercase}
+.st p{margin:.2em 0 0;font:400 calc(var(--u)*1)/1.2 var(--f);color:#ddd}
 .st p b{color:#fff}
 .st em{display:inline-block;margin-top:.3em;font:700 calc(var(--u)*.85)/1 var(--fj);font-style:normal;letter-spacing:.06em;color:var(--gold)}
 .wod .rule{margin:.5em 0 0;font:400 calc(var(--u)*.95)/1.3 var(--f);color:var(--mut)}
 .wod .rule b{color:#fff}
+/* startovní listina */
+.sl{min-width:0;min-height:0;background:var(--p1);border-radius:0 10px 10px 10px;padding:calc(var(--u)*1.1) calc(var(--u)*1.3);display:flex;flex-direction:column;overflow:hidden}
+.sl h2{margin:0 0 .4em;display:flex;justify-content:space-between;align-items:baseline;font:italic 900 calc(var(--u)*2.2)/1 var(--fm);text-transform:uppercase}
+.sl h2 span{font:700 calc(var(--u)*.85)/1 var(--fj);font-style:normal;letter-spacing:.12em;color:var(--mut)}
+.slw{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--fs)*.35);font-size:var(--fs,16px)}
+.wv{border-left:4px solid #3a3a3a;padding:.15em 0 .15em .6em}
+.wv .wh{display:flex;justify-content:space-between;align-items:baseline;gap:.6em}
+.wv .wh b{font:italic 900 1.25em/1 var(--fm);text-transform:uppercase;white-space:nowrap}
+.wv .wh span{font:700 .72em/1 var(--fj);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.wv ol{list-style:none;margin:.2em 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 .8em}
+.wv li{font:700 .95em/1.3 var(--f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wv li small{font-weight:400;color:var(--mut);margin-right:.35em}
+.wv.run{border-left-color:#fff}.wv.run .wh span{color:#fff}
+.wv.nx{border-left-color:var(--red)}.wv.nx .wh span{color:#ff8fa5}
+.wv.done{opacity:.4}
+.slg{font:700 calc(var(--u)*.85)/1 var(--fj);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:.2em 0 .1em}
 /* výsledková listina */
 .res{background:var(--p1);border-radius:0 10px 10px 10px;padding:calc(var(--u)*1.1) calc(var(--u)*1.4);min-height:0;display:flex;flex-direction:column}
 .res .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:calc(var(--u)*.6)}
@@ -101,10 +117,10 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 @keyframes hl{from{background:rgba(196,29,62,.55)}}
 .page{font:700 calc(var(--u)*.8)/1 var(--f);letter-spacing:.12em;color:var(--mut);text-align:right;margin-top:.4em;min-height:1em}
 .empty{color:var(--mut);font-size:calc(var(--u)*1.4);padding:1em 0}
-@media (prefers-reduced-motion:reduce){.dot,.bigcd{font:800 calc(var(--u)*8)/.9 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;margin:.12em 0 .15em}
+@media (prefers-reduced-motion:reduce){.dot,.bigcd{font:800 calc(var(--u)*7)/.9 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;margin:.12em 0 .15em}
 .bigcd.ten{color:#fff}
 .next.hot .bigcd{animation:bl 1s steps(2) infinite}
-.cd b.long{font-size:calc(var(--u)*3.6)}
+.cd b.long{font-size:calc(var(--u)*3)}
 .next.hot .cd b{animation:none}}
 @media (max-aspect-ratio:1/1){.top{flex-wrap:wrap}.top h1{flex-basis:100%}html,body{overflow:auto}.tv{height:auto;grid-template-columns:1fr}.left{grid-template-rows:auto auto}:root{--u:2.4vw}}
 </style>
@@ -123,6 +139,10 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
       <div class="cols" id="cols"></div>
     </section>
   </div>
+  <section class="sl" aria-label="Startovní listina">
+    <h2>Startovní listina <span id="slc"></span></h2>
+    <div class="slw" id="slw"></div>
+  </section>
   <section class="wod" aria-label="Rozpis workoutu">
     <h2>Hybrid Challenge <span>4:00 práce · 1:30 přesun</span></h2>
     <div id="wod" style="display:contents"></div>
@@ -165,13 +185,30 @@ function draw(){
   /* rozpis workoutu: zvýrazni stanoviště, kde se právě jede */
   const busy=new Set((R.st||[]).map((w,i)=>w?i:-1));
   $('wod').innerHTML=WOD.map((s,i)=>'<div class="st'+(busy.has(i)&&R.phase==='work'?' on':'')+'"><span class="L">'+s[0]+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><em>'+s[3]+'</em></div></div>').join('');
+  drawSL(R,nxt);
+}
+let slKey='';
+function drawSL(R,nxt){
+  const k=R.phase+'|'+R.n+'|'+S.updated+'|'+innerHeight;if(k===slKey)return;slKey=k;
+  const ws=[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b),box=$('slw');
+  $('slc').textContent=S.athletes.length?S.athletes.length+' atletů · '+ws.length+' vln':'';
+  if(!ws.length){box.innerHTML='<p class="empty">Startovní listina se připravuje</p>';return}
+  let h='',lastCat='';
+  ws.forEach(w=>{const c=catOf(w);if(c!==lastCat){h+='<div class="slg">'+c+'</div>';lastCat=c}
+    const pos=R.phase==='pre'?-1:R.n-w+1;let cls='',st='start '+HG.hms(R.startOf(w));
+    if(R.phase==='done'||pos>4){cls='done';st='dojeli'}else if(pos>=0){cls='run';st='stanoviště '+'ABCDE'[pos]}else if(w===nxt){cls='nx';st='na řadě · '+HG.hms(R.startOf(w))}
+    h+='<div class="wv '+cls+'"><div class="wh"><b>Vlna '+w+'</b><span>'+st+'</span></div><ol>'+lanesOf(w).map(a=>a?'<li><small>'+a.no+'</small>'+esc(a.name)+'</li>':'').join('')+'</ol></div>'});
+  box.innerHTML=h;
+  /* písmo podle počtu vln, aby se celá listina vešla */
+  let fs=Math.min(innerHeight*0.024,22);box.style.setProperty('--fs',fs+'px');
+  for(let i=0;i<30&&box.scrollHeight>box.clientHeight+1&&fs>9;i++){fs-=0.6;box.style.setProperty('--fs',fs+'px')}
 }
 let lastUpd=null,fresh=null,pageI=0;
 function drawRes(){
   if(!S)return;
   const done=S.athletes.filter(a=>S.scores[a.no]).length;
   $('done').textContent=done+' / '+S.athletes.length+' zapsáno';
-  const cols=$('cols');cols.innerHTML='';
+  const cols=$('cols');cols.innerHTML='';const maxRows=Math.max(1,...['W','M'].map(c=>HG.rank(S,c).rows.length));
   [['W','Ženy'],['M','Muži']].forEach(([cat,lbl])=>{
     const {rows,N,total}=HG.rank(S,cat); if(!total)return;
     const c=document.createElement('div');c.className='col';
@@ -179,7 +216,7 @@ function drawRes(){
     cols.appendChild(c);
     const list=c.querySelector('.list');
     if(!rows.length){list.innerHTML='<p class="empty">Čeká na první vlnu</p>';return}
-    const h=list.clientHeight, rh=Math.max(34,Math.min(52,h/Math.min(rows.length,10)));
+    const h=list.clientHeight, rh=Math.max(34,Math.min(52,h/Math.min(maxRows,10)));
     const per=Math.max(1,Math.floor(h/rh)), pages=Math.ceil(rows.length/per), pi=pageI%pages;
     list.style.setProperty('--rh',rh+'px');
     list.innerHTML=rows.slice(pi*per,pi*per+per).map(r=>'<div class="r'+(r.pos<=3?' top':'')+(fresh&&r.a.wave===fresh?' new':'')+'"><span class="pos">'+r.pos+'</span><span class="n"><small>'+r.a.no+'</small>'+esc(r.a.name)+'</span><span class="t">'+HG.f1(r.t)+'</span></div>').join('');
