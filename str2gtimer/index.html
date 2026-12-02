@@ -127,7 +127,14 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .fshint{margin:0;padding:10px 14px;background:var(--surface);border-left:3px solid var(--gold);font-size:14px;color:var(--fg);flex:none}
 .timer.idle{cursor:none}
 .timer.idle .ctl,.timer.idle .x,.timer.idle .fsb{display:none}
-.tbar .wm{font-size:clamp(28px,4.4vh,52px)}
+.tbar .wm{font-size:clamp(70px,11vh,130px)}
+.setup .top .wm{font-size:85px}
+.setup .top .wm small{font-size:13px;margin-left:14px}
+@media (max-width:600px){
+  .tbar{flex-wrap:wrap;row-gap:8px}
+  .tbar .wm{margin-right:auto}
+  .btitle{order:3;flex:1 0 100%;text-align:left}
+}
 .btitle{font-size:clamp(12px,1.9vh,22px)}
 .stats span{font-size:clamp(10.5px,1.5vh,17px)}
 .next .k{font-size:clamp(11px,1.6vh,18px)}
@@ -165,6 +172,9 @@ textarea:focus{outline:none;border-color:var(--gold)}
   .next b{font-size:26px}
   .stats{display:none}
   .timer{--pt:8px;--pb:10px;gap:8px}
+  .tbar{flex-wrap:nowrap;padding-bottom:6px}
+  .tbar .wm{font-size:44px;margin-right:0}
+  .btitle{order:0;flex:1;text-align:right}
   .ctl{flex-direction:row}
   .main,.mini{flex:1}
   .btn{min-height:44px;padding:8px 16px;font-size:18px}
