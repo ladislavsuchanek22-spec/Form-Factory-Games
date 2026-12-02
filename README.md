@@ -12,3 +12,7 @@ Stránky se generují, needituj `index.html`, `en/`, `pl/`, `de/` ručně.
 3. Commitni všechno.
 
 Blok „Weby STR2G“ v patičce je v `_build/net.py`. Stejný seznam je i na hyrox-prague.eu, str2g.com a hyroxtrainingclub.cz.
+
+## STR2G Timer
+
+`/str2gtimer/` je samostatná stránka (jeden soubor `str2gtimer/index.html`, hlasové povely jsou vložené přímo v něm). Negeneruje se přes `_build`, edituje se ručně.
