@@ -93,5 +93,7 @@ window.HG = (function () {
   /* plánovaný start vlny w na stanovišti A */
   const waveStart = (state, w) => state.timer.t0 + (w - 1) * GAP * 1000;
   const hms = (ms) => { const d = new Date(ms); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
-  return { hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
+  /* dlouhý odpočet: 3 d 23:59:59, pod den 23:59:59, pod hodinu 59:59 */
+  const cdLong = (s) => { s = Math.max(0, Math.ceil(s)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60, p = (n) => String(n).padStart(2, '0'); return d ? d + ' d ' + p(h) + ':' + p(m) + ':' + p(x) : h ? h + ':' + p(m) + ':' + p(x) : m + ':' + p(x); };
+  return { cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
 })();

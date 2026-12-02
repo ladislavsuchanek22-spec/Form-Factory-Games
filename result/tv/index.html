@@ -180,7 +180,7 @@ function drawClock(){
   const R=HG.race(S,t), ph=$('ph'), big=$('big'), prog=$('prog');
   big.className='big';ph.className='ph';prog.className='prog';
   if(R.phase==='pre'){
-    if(R.left>3600){ph.innerHTML='Start závodu<small>'+day(S.timer.t0)+' · za '+far(R.left)+'</small>';big.textContent=HG.hhmm(S.timer.t0)}
+    if(R.left>3600){ph.innerHTML='Do startu závodu<small>'+day(S.timer.t0)+' · start vlny 1 v '+HG.hhmm(S.timer.t0)+'</small>';big.textContent=HG.cdLong(R.left)}
     else{ph.innerHTML='Do startu<small>Start vlny 1 v '+HG.hhmm(S.timer.t0)+'</small>';if(R.left<=10){big.textContent=String(Math.ceil(R.left));big.classList.add('cd')}else big.textContent=HG.mmss(R.left)}
     $('bar').style.width='0%'}
   else if(R.phase==='done'){ph.innerHTML='Závod skončil<small>Všechny vlny dojely</small>';big.textContent='0:00';$('bar').style.width='100%'}
@@ -208,7 +208,7 @@ function drawPrep(R,t){
   const L=S.athletes.filter(a=>a.wave===R.prep).sort((p,q)=>p.lane-q.lane);
   el.className='prep';
   el.innerHTML='<div class="h"><b>Připraví se · start na A</b><span>Start '+HG.hhmm(R.startOf(R.prep))+'</span></div>'+
-    '<div class="w"><strong>Vlna '+R.prep+'</strong><em><small>start za</small>'+(R.prepIn>3600?far(R.prepIn):HG.mmss(R.prepIn))+'</em></div>'+
+    '<div class="w"><strong>Vlna '+R.prep+'</strong><em><small>start za</small>'+HG.cdLong(R.prepIn)+'</em></div>'+
     '<div class="lanes">'+(L.length?L.map(a=>'<div><i>Dráha '+a.lane+'</i><b><small>'+a.no+'</small>'+esc(a.name)+'</b></div>').join(''):'<div><b>Soupiska se připravuje</b></div>')+'</div>';
 }
 let trkKey='';

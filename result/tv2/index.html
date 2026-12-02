@@ -49,6 +49,7 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 .after .cd small{color:var(--mut)}
 .cd b{font:800 calc(var(--u)*6.2)/.85 var(--f);font-variant-numeric:tabular-nums}
 .after .cd b{font-size:calc(var(--u)*3.4)}
+.cd b.long{font-size:calc(var(--u)*3.6)}
 .next.hot .cd b{animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:.35}}
 .call{font:800 calc(var(--u)*1.5)/1.1 var(--f);text-transform:uppercase;letter-spacing:.03em;margin-bottom:.5em}
@@ -96,7 +97,8 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 @keyframes hl{from{background:rgba(196,29,62,.55)}}
 .page{font:700 calc(var(--u)*.8)/1 var(--f);letter-spacing:.12em;color:var(--mut);text-align:right;margin-top:.4em;min-height:1em}
 .empty{color:var(--mut);font-size:calc(var(--u)*1.4);padding:1em 0}
-@media (prefers-reduced-motion:reduce){.dot,.next.hot .cd b{animation:none}}
+@media (prefers-reduced-motion:reduce){.dot,.cd b.long{font-size:calc(var(--u)*3.6)}
+.next.hot .cd b{animation:none}}
 @media (max-aspect-ratio:1/1){html,body{overflow:auto}.tv{height:auto;grid-template-columns:1fr}.left{grid-template-rows:auto auto}:root{--u:2.4vw}}
 </style>
 </head>
@@ -133,7 +135,7 @@ let S=null;
 const DAYS=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
 const day=ms=>{const d=new Date(ms);return DAYS[d.getDay()][0].toUpperCase()+DAYS[d.getDay()].slice(1)+' '+d.getDate()+'. '+(d.getMonth()+1)+'.'};
 const far=s=>{const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+' d '+h+' h':h+' h '+m+' min'};
-const cdTxt=s=>s>3600?far(s):HG.mmss(s);
+const cdTxt=s=>HG.cdLong(s);
 const lanesOf=w=>{const L=S.athletes.filter(a=>a.wave===w);return [1,2,3,4].map(d=>L.find(a=>a.lane===d)||null)};
 const catOf=w=>{const c=[...new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat))];return c.length===1?(c[0]==='W'?'Ženy':'Muži'):c.length?'Mix':''};
 function lanesHtml(w){const L=lanesOf(w);if(!L.some(Boolean))return '<div class="msg">Soupiska se připravuje</div>';
@@ -147,8 +149,8 @@ function draw(){
   const nxt=R.phase==='pre'?1:R.phase==='done'?null:(R.n+2<=W?R.n+2:null);
   const nEl=$('next');
   if(nxt){const left=(R.startOf(nxt)-t)/1000;nEl.className='card next'+(left<=60?' hot':'');
-    nEl.innerHTML='<div class="lab">Na řadě · start na stanovišti A v '+HG.hms(R.startOf(nxt))+'</div><div class="row"><strong>Vlna '+nxt+(catOf(nxt)?' · '+catOf(nxt):'')+'</strong><div class="cd"><small>start za</small><b>'+cdTxt(left)+'</b></div></div>'+
-      '<div class="call">'+(left<=60?'Na start! Postavte se ke stanovišti A':left<=330?'Připravte se, jdete na řadu':R.phase==='pre'&&left>3600?day(R.startOf(nxt)):'Rozcvičte se a sledujte čas')+'</div>'+lanesHtml(nxt)}
+    nEl.innerHTML='<div class="lab">Na řadě · start na stanovišti A v '+HG.hms(R.startOf(nxt))+'</div><div class="row"><strong>Vlna '+nxt+(catOf(nxt)?' · '+catOf(nxt):'')+'</strong><div class="cd"><small>start za</small><b'+(left>=3600?' class="long"':'')+'>'+cdTxt(left)+'</b></div></div>'+
+      '<div class="call">'+(left<=60?'Na start! Postavte se ke stanovišti A':left<=330?'Připravte se, jdete na řadu':R.phase==='pre'&&left>3600?day(R.startOf(nxt))+' · start závodu':'Rozcvičte se a sledujte čas')+'</div>'+lanesHtml(nxt)}
   else{nEl.className='card next';nEl.innerHTML='<div class="lab">Start</div><div class="msg">'+(R.phase==='done'?'Závod skončil. Díky všem!':'Všechny vlny už jsou na trati')+'</div>'}
   /* rozpis workoutu: zvýrazni stanoviště, kde se právě jede */
   const busy=new Set((R.st||[]).map((w,i)=>w?i:-1));
