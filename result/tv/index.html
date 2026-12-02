@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* TV v hale: levá polovina časomíra, pravá nahoře vlna na přípravu, pravá dole výsledky. Barvy Form Factory. */
+/* TV 1: časomíra (2/3), vpravo nahoře vlna na přípravu, pod ní kdo je na kterém stanovišti. */
 :root{--bg:#000;--p1:#111;--p2:#222;--line:#333;--fg:#fff;--mut:#A4A4A4;--red:#C41D3E;--red-dk:#A20F2B;--gold:#C9A950;
 --f:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--fm:"Barlow Condensed","Arial Narrow",sans-serif;--fj:"JetBrains Mono",ui-monospace,Menlo,monospace;--u:min(1vw,1.78vh);color-scheme:dark}
 *{box-sizing:border-box}
@@ -98,6 +98,21 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 .page{font:700 calc(var(--u)*.8)/1 var(--f);letter-spacing:.12em;color:var(--mut);text-align:right;margin-top:.4em;min-height:1em}
 .empty{color:var(--mut);font-size:calc(var(--u)*1.4);padding:1em 0}
 @media (prefers-reduced-motion:reduce){.dot,.r.new{animation:none}}
+/* kdo je na kterém stanovišti */
+.track{background:var(--p1);border-radius:0 10px 10px 10px;padding:calc(var(--u)*1.1) calc(var(--u)*1.3);min-height:0;display:flex;flex-direction:column}
+.track .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:calc(var(--u)*.5)}
+.track .h b{font:800 calc(var(--u)*1.2)/1 var(--f);letter-spacing:.16em;text-transform:uppercase}
+.track .h span{font:700 calc(var(--u)*.9)/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.trk{flex:1;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));min-height:0}
+.tr{display:grid;grid-template-columns:calc(var(--u)*3.4) minmax(0,1fr);gap:calc(var(--u)*1);align-items:center;border-top:1px solid #262626;min-height:0}
+.tr .L{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);background:var(--red);border-radius:0 6px 6px 6px;display:grid;place-items:center;font:800 calc(var(--u)*2.2)/1 var(--f)}
+.tr.off .L{background:var(--p2);color:#666}
+.tr .wv{display:flex;justify-content:space-between;align-items:baseline;font:800 calc(var(--u)*1.25)/1 var(--f);text-transform:uppercase;margin-bottom:.25em}
+.tr .wv small{font:700 calc(var(--u)*.8)/1 var(--f);letter-spacing:.1em;color:var(--mut)}
+.tr .nm{display:grid;grid-template-columns:1fr 1fr;gap:.1em .9em}
+.tr .nm span{font:700 calc(var(--u)*1.02)/1.25 var(--f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .nm span small{font-weight:400;color:var(--mut);margin-right:.35em}
+.tr.off .wv{color:#555;font-weight:700}
 /* na výšku (mobil) pod sebe */
 @media (max-aspect-ratio:1/1){html,body{overflow:auto}.tv{height:auto;grid-template-columns:1fr}.clock,.right{grid-row:auto}.big{min-height:40vh}.list{overflow:visible}:root{--u:2.4vw}}
 </style>
@@ -120,9 +135,9 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 
   <div class="right">
     <section class="prep" id="prep" aria-live="polite"></section>
-    <section class="res" aria-label="Výsledky">
-      <div class="h"><b>Průběžné výsledky</b><span id="done">–</span></div>
-      <div class="cols" id="cols"></div>
+    <section class="track" aria-label="Kdo je na kterém stanovišti">
+      <div class="h"><b>Na stanovištích</b><span id="trkp">–</span></div>
+      <div class="trk" id="track"></div>
     </section>
   </div>
 </div>
@@ -185,6 +200,7 @@ function drawClock(){
   sound(R);
   $('stations').innerHTML=ST.map((s,i)=>'<div><b>'+s.k+'</b><span>'+SHORT[i]+'</span><em class="'+(R.st[i]?'':'no')+'">'+(R.st[i]?'Vlna '+R.st[i]:'–')+'</em></div>').join('');
   drawPrep(R,t);
+  drawTrack(R);
 }
 function drawPrep(R,t){
   const el=$('prep');
@@ -195,39 +211,28 @@ function drawPrep(R,t){
     '<div class="w"><strong>Vlna '+R.prep+'</strong><em><small>start za</small>'+(R.prepIn>3600?far(R.prepIn):HG.mmss(R.prepIn))+'</em></div>'+
     '<div class="lanes">'+(L.length?L.map(a=>'<div><i>Dráha '+a.lane+'</i><b><small>'+a.no+'</small>'+esc(a.name)+'</b></div>').join(''):'<div><b>Soupiska se připravuje</b></div>')+'</div>';
 }
-function drawRes(){
-  if(!S)return;
-  const done=S.athletes.filter(a=>S.scores[a.no]).length;
-  $('done').textContent=done+' / '+S.athletes.length+' zapsáno';
-  const cols=$('cols');cols.innerHTML='';
-  [['W','Ženy'],['M','Muži']].forEach(([cat,lbl])=>{
-    const {rows,N,total}=HG.rank(S,cat); if(!total)return;
-    const c=document.createElement('div');c.className='col';
-    c.innerHTML='<div class="ch"><b>'+lbl+'</b><span>'+N+' / '+total+'</span></div><div class="list"></div><div class="page"></div>';
-    cols.appendChild(c);
-    const list=c.querySelector('.list');
-    if(!rows.length){list.innerHTML='<p class="empty">Čeká na první vlnu</p>';return}
-    const h=list.clientHeight, rh=Math.max(40,Math.min(56,h/Math.min(rows.length,10)));
-    const per=Math.max(1,Math.floor(h/rh)), pages=Math.ceil(rows.length/per), pi=pageI%pages;
-    list.style.setProperty('--rh',rh+'px');
-    list.innerHTML=rows.slice(pi*per,pi*per+per).map(r=>'<div class="r'+(r.pos<=3?' top':'')+(fresh&&r.a.wave===fresh?' new':'')+'"><span class="pos">'+r.pos+'</span><span class="n"><small>'+r.a.no+'</small>'+esc(r.a.name)+'</span><span class="t">'+HG.f1(r.t)+'</span></div>').join('');
-    c.querySelector('.page').textContent=pages>1?'strana '+(pi+1)+' / '+pages:'';
-  });
-  if(!S.athletes.length)cols.innerHTML='<p class="empty">Výsledky se objeví po zapsání první vlny.</p>';
+let trkKey='';
+function drawTrack(R){
+  const key=R.phase+'|'+R.n+'|'+lastUpd;if(key===trkKey)return;trkKey=key;
+  const on=(R.st||[]).filter(Boolean).length;
+  $('trkp').textContent=R.phase==='pre'?'Start '+HG.hhmm(S.timer.t0):R.phase==='done'?'Konec':on+' '+(on===1?'vlna':on<5?'vlny':'vln')+' na trati';
+  const ws=(R.st||[null,null,null,null,null]);
+  $('track').innerHTML=ST.map((s,i)=>{const w=ws[i];
+    if(!w)return '<div class="tr off"><span class="L">'+s.k+'</span><div><div class="wv">'+SHORT[i]+'<small>volno</small></div></div></div>';
+    const L=S.athletes.filter(a=>a.wave===w).sort((p,q)=>p.lane-q.lane);
+    return '<div class="tr"><span class="L">'+s.k+'</span><div><div class="wv">Vlna '+w+'<small>'+SHORT[i]+'</small></div><div class="nm">'+(L.length?L.map(a=>'<span><small>'+a.no+'</small>'+esc(a.name)+'</span>').join(''):'<span>Soupiska se připravuje</span>')+'</div></div></div>'}).join('');
 }
 async function tick(){
   try{const s=await HG.load();$('dot').classList.remove('off');
-    if(lastUpd&&s.updated!==lastUpd)fresh=s.lastWave; else fresh=null;
-    const changed=s.updated!==lastUpd; S=s; lastUpd=s.updated; if(changed)drawRes();}
+    S=s; lastUpd=s.updated;}
   catch(e){$('dot').classList.add('off')}
 }
 setInterval(drawClock,200);
 setInterval(tick,2000);
-setInterval(()=>{pageI++;fresh=null;drawRes()},10000);
-addEventListener('resize',drawRes);
+addEventListener('resize',()=>{trkKey=''});
 $('snd').onclick=()=>setSound(!soundOn);
 if('speechSynthesis' in window)speechSynthesis.getVoices();
-tick().then(()=>{drawClock();drawRes()});
+tick().then(drawClock);
 })();
 </script>
 </body>
