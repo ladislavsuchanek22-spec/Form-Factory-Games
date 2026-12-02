@@ -15,4 +15,6 @@ Blok „Weby STR2G“ v patičce je v `_build/net.py`. Stejný seznam je i na hy
 
 ## STR2G Timer
 
-`/str2gtimer/` je samostatná stránka (jeden soubor `str2gtimer/index.html`, hlasové povely jsou vložené přímo v něm). Negeneruje se přes `_build`, edituje se ručně.
+`/str2gtimer/` je samostatná stránka (`str2gtimer/index.html`, hlasové povely jsou vložené přímo v něm). Negeneruje se přes `_build`, edituje se ručně.
+
+Jde přidat na plochu jako aplikace (Android i iOS): `manifest.webmanifest`, ikony a `sw.js` pro běh bez internetu. Po větší změně zvyš `CACHE` v `sw.js`.

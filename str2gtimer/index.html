@@ -2,8 +2,16 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>STR2G Timer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="STR2G Timer">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Archivo:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
@@ -46,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0;-webkit-tap-hig
 .btn:disabled{background:var(--surface-2);border-color:var(--line);color:var(--muted);cursor:not-allowed}
 
 /* ---------- setup ---------- */
-.setup{max-width:720px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:20px}
+.setup{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
 .top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .setup h1{font-size:clamp(44px,12vw,76px)}
 .field{display:flex;flex-direction:column;gap:10px}
@@ -81,7 +89,8 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .claim{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
 
 /* ---------- timer ---------- */
-.timer{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding:14px 20px 18px;gap:12px;overflow:hidden}
+.timer{--pt:14px;--px:20px;--pb:18px;position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;gap:12px;overflow:hidden;
+  padding:calc(var(--pt) + env(safe-area-inset-top,0px)) calc(var(--px) + env(safe-area-inset-right,0px)) calc(var(--pb) + env(safe-area-inset-bottom,0px)) calc(var(--px) + env(safe-area-inset-left,0px))}
 .tbar{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .tbar .wm{font-size:28px}
 .btitle{flex:1;min-width:0;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
@@ -133,7 +142,7 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .timer[data-paused="1"] .phase{color:var(--signal)}
 
 @media (min-width:900px){
-  .timer{padding:20px 40px 28px;gap:18px}
+  .timer{--pt:20px;--px:40px;--pb:28px;gap:18px}
   .ctl{flex-direction:row}
   .main{flex:1}
   .mini{flex:1}
@@ -155,7 +164,7 @@ textarea:focus{outline:none;border-color:var(--gold)}
   .next{flex:0 1 210px;padding:8px 12px}
   .next b{font-size:26px}
   .stats{display:none}
-  .timer{gap:8px;padding-top:8px;padding-bottom:10px}
+  .timer{--pt:8px;--pb:10px;gap:8px}
   .ctl{flex-direction:row}
   .main,.mini{flex:1}
   .btn{min-height:44px;padding:8px 16px;font-size:18px}
@@ -215,6 +224,12 @@ textarea:focus{outline:none;border-color:var(--gold)}
   </section>
 
   <button class="btn btn-gold go" id="go" type="button">Spustit timer <span style="font-style:normal">→</span></button>
+
+  <section class="sec" id="appSec" hidden>
+    <p class="eb">04 / Aplikace na plochu</p>
+    <p class="hint" id="appHint"></p>
+    <button class="btn btn-ghost" id="install" type="button" hidden>Nainstalovat aplikaci</button>
+  </section>
   <p class="claim"><span class="g">Plan.</span> Train. <span class="g">Perform.</span></p>
 </main>
 
@@ -504,6 +519,29 @@ function timeline(blocks,prep){
   wod.value=store.get('str2g-timer-wod','')||'EMOM 20';
   paintOpts();refresh();
 
+  /* ---------- home-screen app ---------- */
+  var standalone=false;
+  try{standalone=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;}catch(e){}
+  var hosted=/\/str2gtimer(\/|$)/.test(location.pathname);
+  if(hosted){
+    try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
+    if(!standalone){
+      var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      $('appHint').textContent=ios
+        ?'V Safari klepni dole na Sdílet a zvol Přidat na plochu. Timer se pak otevírá jako aplikace na celou obrazovku.'
+        :'V Chromu otevři menu se třemi tečkami a zvol Přidat na plochu nebo Nainstalovat aplikaci. Timer se pak otevírá na celou obrazovku.';
+      $('appSec').hidden=false;
+      var deferred=null;
+      window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('install').hidden=false;});
+      $('install').addEventListener('click',function(){
+        if(!deferred)return;
+        try{deferred.prompt();}catch(e){}
+        deferred=null;$('install').hidden=true;
+      });
+      window.addEventListener('appinstalled',function(){$('appSec').hidden=true;});
+    }
+  }
+
   /* ---------- sound ---------- */
   /* Voice clips (English, male) are embedded as MP3; signals are generated tones.
      Two playback paths: Web Audio when it runs, plain <audio> elements when it does not.
@@ -597,7 +635,7 @@ function timeline(blocks,prep){
   }
   function fallbackFs(){
     tvFallback=true;
-    var h=$('fsHint');h.hidden=false;clearTimeout(hintT);hintT=setTimeout(function(){h.hidden=true;},8000);
+    var h=$('fsHint');h.hidden=standalone;clearTimeout(hintT);hintT=setTimeout(function(){h.hidden=true;},8000);
     paintFs();
   }
   function enterFs(){
