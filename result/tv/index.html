@@ -7,11 +7,11 @@
 <title>TV · Form Factory Hybrid Games</title>
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* TV v hale: levá polovina časomíra, pravá nahoře vlna na přípravu, pravá dole výsledky. Barvy Form Factory. */
 :root{--bg:#000;--p1:#111;--p2:#222;--line:#333;--fg:#fff;--mut:#A4A4A4;--red:#C41D3E;--red-dk:#A20F2B;--gold:#C9A950;
---f:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--fm:"Barlow Condensed","Arial Narrow",sans-serif;--u:min(1vw,1.78vh);color-scheme:dark}
+--f:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--fm:"Barlow Condensed","Arial Narrow",sans-serif;--fj:"JetBrains Mono",ui-monospace,Menlo,monospace;--u:min(1vw,1.78vh);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden}
@@ -19,13 +19,16 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 .tv{height:100vh;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.4)}
 /* hlavička přes celou šířku */
 .top{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*2)}
-.lg{display:flex;flex-direction:column;align-items:flex-start;width:calc(var(--u)*11)}
-.lg svg{width:100%;height:auto;display:block;color:#fff}
-.lg .by{display:flex;align-items:center;gap:.3em;padding-left:34.4%;margin-top:.25em;font:300 calc(var(--u)*.7)/1 var(--f);letter-spacing:.2em;color:#bbb}
-.lg .by b{font:italic 900 calc(var(--u)*1.05)/1 var(--fm);letter-spacing:0;color:#fff}
-.lg .by b i{font-style:inherit;color:var(--gold)}
-.top h1{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:300 calc(var(--u)*2.6)/1 var(--f)}
-.top h1 strong{font-weight:800;text-transform:uppercase}
+/* hlavička: Form Factory HYBRID GAMES + velké logo by STR2G v designu str2g.com */
+.top h1 span{display:block;font:700 calc(var(--u)*1)/1 var(--fj);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:.35em}
+.top h1 strong{display:block;font:italic 900 calc(var(--u)*4.2)/.86 var(--fm);text-transform:uppercase;letter-spacing:.005em}
+.s2g{flex:none;display:flex;align-items:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*.5) calc(var(--u)*1.4) calc(var(--u)*.5) calc(var(--u)*1);border-left:1px solid #262521}
+.s2g .by{font:500 calc(var(--u)*1)/1 var(--fj);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.s2g .mk{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);border:1px solid #262521;border-radius:calc(var(--u)*.7);display:block}
+.s2g b{font:italic 900 calc(var(--u)*5)/.8 var(--fm);letter-spacing:.005em;color:#fff}
+.s2g b i{font-style:inherit;color:var(--gold)}
+.s2g small{display:block;font:500 calc(var(--u)*.72)/1 var(--fj);letter-spacing:.2em;text-transform:uppercase;color:#9A978F;margin-top:.55em}
+.top h1{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
 .wall{flex:none;font:800 calc(var(--u)*2.6)/1 var(--f);font-variant-numeric:tabular-nums}
 .wall small{display:block;font:700 calc(var(--u)*.8)/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:.3em;text-align:right}
 .snd{flex:none;border:3px solid #fff;background:transparent;color:#fff;border-radius:0 8px 8px 8px;padding:.5em 1em;font:700 calc(var(--u)*1)/1 var(--f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
@@ -102,8 +105,8 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 <body>
 <div class="tv">
   <header class="top">
-    <div class="lg" aria-label="Form Factory by STR2G"><svg viewBox="0 22.6 162 39.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="currentColor"><polygon points="55.82 37.63 58.5 37.63 58.5 31.63 65.14 31.63 65.14 29.43 58.5 29.43 58.5 26.13 68.08 26.13 68.08 23.88 55.82 23.88 55.82 37.63"/><polygon points="55.82 53.82 58.5 53.82 58.5 47.82 65.14 47.82 65.14 45.62 58.5 45.62 58.5 42.32 68.08 42.32 68.08 40.07 55.82 40.07 55.82 53.82"/><path d="M100.72,27.98c0-.66-.11-1.28-.34-1.85-.25-.6-.63-1.08-1.13-1.43-.44-.3-.97-.51-1.57-.63-.61-.12-1.43-.18-2.47-.18h-7.81v13.74h2.68v-5.6h3.91l3.87,5.6h2.92l-3.93-5.72c2.57-.38,3.85-1.69,3.85-3.93M94.9,29.75h-4.8v-3.62h4.8c.71,0,1.21.02,1.5.06s.56.13.82.26c.57.27.84.77.84,1.5s-.28,1.21-.84,1.49c-.27.12-.55.2-.84.24-.29.04-.79.06-1.48.06"/><polygon points="116.71 23.89 111.88 32.13 107.31 23.89 103.95 23.89 103.95 37.62 106.4 37.62 106.4 28.14 111.62 37.44 117.15 28.14 117.15 37.62 119.83 37.62 119.83 23.89 116.71 23.89"/><path d="M80.56,23.74h-7.11c-1.91,0-3.47,1.55-3.47,3.46v7.11c0,1.91,1.56,3.46,3.47,3.46h7.12c1.91,0,3.46-1.55,3.46-3.46v-7.11c0-1.91-1.55-3.46-3.47-3.46M81.47,33.67c0,1.28-.83,1.83-1.78,1.83h-5.37c-1.01,0-1.77-.58-1.77-1.83v-5.82c0-1.18.85-1.85,1.77-1.85h5.37c.9,0,1.78.64,1.78,1.85v5.82Z"/><path d="M147.26,44.15c0-.66-.11-1.28-.34-1.85-.25-.6-.63-1.08-1.13-1.43-.44-.3-.97-.51-1.57-.63-.61-.12-1.43-.18-2.47-.18h-7.81v13.74h2.68v-5.6h3.91l3.87,5.6h2.92l-3.93-5.72c2.57-.38,3.85-1.69,3.85-3.93M141.44,45.92h-4.8v-3.62h4.8c.71,0,1.21.02,1.5.06.29.04.56.13.82.26.57.27.84.77.84,1.5s-.28,1.21-.84,1.49c-.27.12-.55.2-.84.24-.29.04-.79.06-1.48.06"/><path d="M127.1,39.91h-7.11c-1.91,0-3.47,1.55-3.47,3.46v7.11c0,1.91,1.56,3.46,3.47,3.46h7.12c1.91,0,3.46-1.55,3.46-3.46v-7.11c0-1.91-1.55-3.46-3.47-3.46M128.01,49.84c0,1.28-.83,1.83-1.78,1.83h-5.37c-1.01,0-1.77-.58-1.77-1.83v-5.82c0-1.18.85-1.85,1.77-1.85h5.37c.89,0,1.78.64,1.78,1.85v5.82Z"/><polygon points="82.68 53.82 76.13 40.07 73.72 40.07 67.18 53.82 70.05 53.82 74.93 43.44 79.8 53.82 82.68 53.82"/><polygon points="100.88 42.31 106.4 42.31 106.4 53.8 109.07 53.8 109.07 47.81 109.07 45.62 109.07 42.31 114.59 42.31 114.59 40.05 100.88 40.05 100.88 42.31"/><path d="M98.5,51.52h-9.33c-.98,0-1.72-.56-1.72-1.77v-5.64c0-1.14.82-1.79,1.72-1.79h9.33v-2.25h-10.21c-1.87,0-3.39,1.52-3.39,3.38v6.95c0,1.86,1.52,3.38,3.39,3.38h10.21v-2.27h0Z"/><polygon points="158.99 40.07 155.16 45.49 151.4 40.07 148.23 40.07 153.78 48.07 153.78 53.82 156.47 53.82 156.47 48.07 162 40.07 158.99 40.07"/><polygon points="28.31 23.08 0 23.08 0 51.39 6.47 51.39 6.47 29.55 28.31 29.55 28.31 23.08"/><polygon points="38.83 33.6 10.52 33.6 10.52 61.92 16.99 61.92 16.99 40.07 38.83 40.07 38.83 33.6"/><rect x="21.03" y="44.11" width="6.47" height="6.47"/></g></svg><div class="by">BY <b>STR<i>2</i>G</b></div></div>
-    <h1>Form Factory <strong>Hybrid Games</strong></h1>
+    <h1><span>Form Factory</span><strong>Hybrid Games</strong></h1>
+    <div class="s2g" aria-label="by STR2G"><span class="by">by</span><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#050505"/><path fill="#C9A950" transform="translate(16.48 55.00) scale(0.06497 -0.06497)" d="M244 161H425Q432 161 435.5 157.0Q439 153 438 146L422 15Q421 8 416.5 4.0Q412 0 405 0H13Q6 0 2.5 4.0Q-1 8 0 15L16 150Q18 161 26 169L100 244Q193 337 232 385Q262 423 277.5 455.0Q293 487 293 517Q293 532 287.5 539.5Q282 547 272 547Q260 547 251.5 537.5Q243 528 241 512L236 470Q235 463 231.0 459.0Q227 455 220 455H65Q58 455 54.5 459.0Q51 463 52 470L58 520Q74 605 141.0 656.5Q208 708 300 708Q382 708 430.0 661.0Q478 614 478 536Q478 526 476 504Q469 448 448.5 404.5Q428 361 386 312Q343 262 260 185L242 167Q239 165 240.0 163.0Q241 161 244 161Z"/></svg><div><b>STR<i>2</i>G</b><small>Stronger Together</small></div></div>
     <button type="button" class="snd" id="snd">Zapnout zvuk</button>
     <div class="wall"><small><span class="dot" id="dot"></span>Čas</small><span id="wall">–</span></div>
   </header>

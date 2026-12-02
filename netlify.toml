@@ -52,3 +52,7 @@
   from = "/vlny"
   to = "/result/vlny/"
   status = 301
+[[redirects]]
+  from = "/tv2"
+  to = "/result/tv2/"
+  status = 301
