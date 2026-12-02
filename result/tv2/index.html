@@ -49,6 +49,9 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 .after .cd small{color:var(--mut)}
 .cd b{font:800 calc(var(--u)*6.2)/.85 var(--f);font-variant-numeric:tabular-nums}
 .after .cd b{font-size:calc(var(--u)*3.4)}
+.bigcd{font:800 calc(var(--u)*8)/.9 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;margin:.12em 0 .15em}
+.bigcd.ten{font-size:calc(var(--u)*10)}
+.next.hot .bigcd{animation:bl 1s steps(2) infinite}
 .cd b.long{font-size:calc(var(--u)*3.6)}
 .next.hot .cd b{animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:.35}}
@@ -97,7 +100,10 @@ body{font:400 calc(var(--u)*1.4)/1.3 var(--f)}
 @keyframes hl{from{background:rgba(196,29,62,.55)}}
 .page{font:700 calc(var(--u)*.8)/1 var(--f);letter-spacing:.12em;color:var(--mut);text-align:right;margin-top:.4em;min-height:1em}
 .empty{color:var(--mut);font-size:calc(var(--u)*1.4);padding:1em 0}
-@media (prefers-reduced-motion:reduce){.dot,.cd b.long{font-size:calc(var(--u)*3.6)}
+@media (prefers-reduced-motion:reduce){.dot,.bigcd{font:800 calc(var(--u)*8)/.9 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;margin:.12em 0 .15em}
+.bigcd.ten{font-size:calc(var(--u)*10)}
+.next.hot .bigcd{animation:bl 1s steps(2) infinite}
+.cd b.long{font-size:calc(var(--u)*3.6)}
 .next.hot .cd b{animation:none}}
 @media (max-aspect-ratio:1/1){html,body{overflow:auto}.tv{height:auto;grid-template-columns:1fr}.left{grid-template-rows:auto auto}:root{--u:2.4vw}}
 </style>
@@ -148,7 +154,10 @@ function draw(){
   /* další start a vlna po ní */
   const nxt=R.phase==='pre'?1:R.phase==='done'?null:(R.n+2<=W?R.n+2:null);
   const nEl=$('next');
-  if(nxt){const left=(R.startOf(nxt)-t)/1000;nEl.className='card next'+(left<=60?' hot':'');
+  if(nxt&&R.phase==='pre'){const left=(R.startOf(nxt)-t)/1000;nEl.className='card next'+(left<=60?' hot':'');
+    nEl.innerHTML='<div class="lab">Do startu závodu · '+day(R.startOf(nxt))+' · '+HG.hhmm(R.startOf(nxt))+'</div><div class="bigcd'+(left<=10?' ten':'')+'">'+(left<=10?Math.ceil(left):HG.cdLong(left))+'</div>'+
+      '<div class="call">'+(left<=60?'Na start! Vlna '+nxt+' ke stanovišti A':'Jako první startuje vlna '+nxt+(catOf(nxt)?' · '+catOf(nxt):''))+'</div>'+lanesHtml(nxt)}
+  else if(nxt){const left=(R.startOf(nxt)-t)/1000;nEl.className='card next'+(left<=60?' hot':'');
     nEl.innerHTML='<div class="lab">Na řadě · start na stanovišti A v '+HG.hms(R.startOf(nxt))+'</div><div class="row"><strong>Vlna '+nxt+(catOf(nxt)?' · '+catOf(nxt):'')+'</strong><div class="cd"><small>start za</small><b'+(left>=3600?' class="long"':'')+'>'+cdTxt(left)+'</b></div></div>'+
       '<div class="call">'+(left<=60?'Na start! Postavte se ke stanovišti A':left<=330?'Připravte se, jdete na řadu':R.phase==='pre'&&left>3600?day(R.startOf(nxt))+' · start závodu':'Rozcvičte se a sledujte čas')+'</div>'+lanesHtml(nxt)}
   else{nEl.className='card next';nEl.innerHTML='<div class="lab">Start</div><div class="msg">'+(R.phase==='done'?'Závod skončil. Díky všem!':'Všechny vlny už jsou na trati')+'</div>'}
