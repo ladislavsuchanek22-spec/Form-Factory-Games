@@ -157,7 +157,8 @@ textarea:focus{outline:none;border-color:var(--gold)}
 }
 @media (min-width:900px) and (min-aspect-ratio:3/2){
   .stage{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}
-  .next{flex:0 1 460px;min-width:240px;padding:20px 24px}
+  .now{flex:1 1 0}
+  .next{flex:0 0 clamp(230px,28%,460px);padding:20px 24px}
   .clock{font-size:min(30vw,50vh)}
   .clock.long{font-size:min(22vw,50vh)}
 }
@@ -168,7 +169,8 @@ textarea:focus{outline:none;border-color:var(--gold)}
 }
 @media (max-height:460px){
   .stage{flex-direction:row;align-items:center;gap:16px}
-  .next{flex:0 1 210px;padding:8px 12px}
+  .now{flex:1 1 0}
+  .next{flex:0 0 clamp(170px,28%,230px);padding:8px 12px}
   .next b{font-size:26px}
   .stats{display:none}
   .timer{--pt:8px;--pb:10px;gap:8px}
@@ -723,6 +725,25 @@ function timeline(blocks,prep){
   var elPhase=$('phase'),elClock=$('clock'),elSub=$('sub'),elFill=$('fill'),elRes=$('res'),elBt=$('btitle');
   var last={};
   function set(el,key,v){if(last[key]!==v){last[key]=v;el.textContent=v;}}
+  /* The clock is sized by measurement, so it always fits the space left beside or above the Next panel. */
+  var stageEl=elClock.parentNode.parentNode,nowEl=elClock.parentNode,nextEl=$('next');
+  function fit(){
+    if(timerEl.hidden)return;
+    var cs=getComputedStyle(stageEl),row=cs.flexDirection==='row';
+    var W=nowEl.clientWidth,H=stageEl.clientHeight;
+    if(!W||!H)return;
+    var others=0,n=0;
+    [].forEach.call(nowEl.children,function(c){if(c.hidden)return;n++;if(c!==elClock)others+=c.offsetHeight;});
+    others+=Math.max(0,n-1)*6;
+    if(!row&&!nextEl.hidden)others+=nextEl.offsetHeight+(parseFloat(cs.rowGap)||14);
+    elClock.style.fontSize='100px';
+    var r=document.createRange();r.selectNodeContents(elClock);
+    var w=r.getBoundingClientRect().width||230;
+    var fs=Math.min(W/w*100*0.94,(H-others)/0.84);
+    elClock.style.fontSize=Math.max(36,Math.floor(fs))+'px';
+  }
+  try{var ro=new ResizeObserver(function(){fit();});ro.observe(stageEl);ro.observe(nextEl);}catch(e){window.addEventListener('resize',fit);}
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}catch(e){}
   function desc(s,prev){
     if(!s)return {t:'Finish',m:'Workout complete'};
     var nb=prev.phase==='prep'||s.bi!==prev.bi,m=[];
@@ -748,6 +769,7 @@ function timeline(blocks,prep){
       set($('sRound'),'round','—');set($('sEl'),'el',tt);set($('sRem'),'rem','0:00');
       set($('toggle'),'tg','Again');$('done').hidden=true;
       set(elBt,'bt','Workout complete');
+      if(last.fit!=='d'+tt.length){last.fit='d'+tt.length;fit();}
       return;
     }
     elRes.hidden=true;
@@ -765,6 +787,7 @@ function timeline(blocks,prep){
     set($('nxT'),'nxT',d1.t);set($('nxM'),'nxM',d1.m);
     if(nx){var d2=desc(th,nx);set($('nxThen'),'nxThen','Then · '+d2.t+(th&&d2.m?' · '+d2.m:''));}
     $('nxThen').hidden=!nx;
+    if(last.fit!==txt.length+'|'+T.i){last.fit=txt.length+'|'+T.i;fit();}
     elFill.style.width=(seg.dur?Math.min(100,e/(seg.dur*10)):0)+'%';
     set($('sRound'),'round',seg.phase==='prep'?'—':(seg.round+' / '+seg.rounds));
     set($('sEl'),'el',fmt(Math.floor((T.past+(seg.phase==='prep'?0:e))/1000)));
