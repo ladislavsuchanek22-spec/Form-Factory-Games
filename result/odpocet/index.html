@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Odpočet · Form Factory Hybrid Games</title>
+<meta property="og:title" content="Form Factory Hybrid Games · odpočet">
+<meta property="og:description" content="Sobota 5. 12. 2026, 9:30, Form Factory Vinohradská. Odpočet do startu a živá časomíra.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&family=Barlow+Condensed:ital,wght@1,900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Odpočet pro mobil (odkaz z Instagramu): do startu velký odpočet, během závodu živá časomíra. */
+:root{--bg:#000;--p1:#111;--p2:#1c1c1c;--line:#2a2a2a;--fg:#fff;--mut:#A4A4A4;--red:#C41D3E;--gold:#C9A950;
+--f:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--fm:"Barlow Condensed","Arial Narrow",sans-serif;--fj:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:400 16px/1.4 var(--f);padding:0 max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:560px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 0 16px;border-bottom:1px solid var(--line)}
+h1{margin:0;line-height:1}
+h1 span{display:block;font:800 clamp(17px,4.6vw,22px)/1 var(--f);letter-spacing:.06em;text-transform:uppercase}
+h1 strong{display:block;font:italic 900 clamp(32px,9.5vw,46px)/.88 var(--fm);text-transform:uppercase;margin-top:3px}
+.s2g{display:flex;align-items:center;gap:7px;flex:none}
+.s2g .by{font:500 10px/1 var(--fj);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.s2g svg{width:30px;height:30px;border:1px solid #262521;border-radius:6px;display:block}
+.s2g b{font:italic 900 26px/.8 var(--fm);color:#fff}
+.s2g b i{font-style:inherit;color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;font:700 13px/1.3 var(--fj);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.meta b{color:#fff;font-weight:500}
+/* hlavní karta */
+.main{margin-top:14px;background:var(--red);border-radius:0 14px 14px 14px;padding:18px 18px 20px}
+.main.run{background:var(--p1)}
+.lab{font:500 12px/1.3 var(--fj);letter-spacing:.16em;text-transform:uppercase;color:#FFE1E7}
+.main.run .lab{color:var(--mut)}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.boxes div{background:rgba(0,0,0,.22);border-radius:0 8px 8px 8px;padding:10px 4px 9px;text-align:center}
+.boxes b{display:block;font:800 clamp(38px,12vw,60px)/1 var(--f);font-variant-numeric:tabular-nums}
+.boxes small{display:block;margin-top:5px;font:500 10px/1 var(--fj);letter-spacing:.14em;text-transform:uppercase;color:#FFE1E7}
+.big{font:800 clamp(84px,30vw,150px)/.9 var(--f);font-variant-numeric:tabular-nums;text-align:center;margin:10px 0 4px;letter-spacing:-.01em}
+.big.ten{color:#fff}
+.main.run .big.move{color:var(--mut)}
+.main.run .big.last{color:var(--red)}
+.ph{font:italic 900 clamp(30px,9vw,40px)/1 var(--fm);text-transform:uppercase;margin-top:6px}
+.sub{font:700 15px/1.35 var(--f);margin-top:8px}
+.main.run .sub{color:var(--mut)}
+.prog{height:8px;background:#2a2a2a;border-radius:99px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+.prog.move i{background:#777}
+/* sekce */
+h2{margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline;font:italic 900 24px/1 var(--fm);text-transform:uppercase}
+h2 span{font:500 11px/1 var(--fj);font-style:normal;letter-spacing:.12em;color:var(--gold)}
+.card{background:var(--p1);border-radius:0 10px 10px 10px;padding:12px 14px}
+.nx .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.nx .t b{font:italic 900 26px/1 var(--fm);text-transform:uppercase}
+.nx .t span{font:800 26px/1 var(--f);font-variant-numeric:tabular-nums}
+.names{list-style:none;margin:8px 0 0;padding:0}
+.names li{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font:700 16px/1.2 var(--f);text-transform:uppercase;min-width:0}
+.names li i{flex:none;width:26px;font:500 11px/1 var(--fj);font-style:normal;color:var(--mut)}
+.names li small{color:var(--mut);font-weight:400;margin-right:4px}
+.stn{display:grid;gap:6px}
+.stn>div{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--p1);border-radius:0 8px 8px 8px;padding:8px 10px}
+.stn .L{width:34px;height:34px;background:var(--red);border-radius:0 6px 6px 6px;display:grid;place-items:center;font:800 20px/1 var(--f)}
+.stn .off .L{background:var(--p2);color:#666}
+.stn p{margin:0;font:700 15px/1.2 var(--f);text-transform:uppercase;min-width:0}
+.stn p small{display:block;font:400 13px/1.25 var(--f);text-transform:none;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stn em{font:800 15px/1 var(--f);font-style:normal;white-space:nowrap}
+.stn .off em{color:#555;font-weight:700}
+.wod{display:grid;gap:6px}
+.wod>div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--p1);border-radius:0 8px 8px 8px;padding:10px 12px}
+.wod .L{width:34px;height:34px;background:var(--red);border-radius:0 6px 6px 6px;display:grid;place-items:center;font:800 20px/1 var(--f)}
+.wod h3{margin:0;font:800 16px/1.15 var(--f);text-transform:uppercase}
+.wod p{margin:3px 0 0;font:400 15px/1.3 var(--f);color:#ddd}
+.wod p b{color:#fff}
+.wod em{display:block;margin-top:4px;font:500 11.5px/1 var(--fj);font-style:normal;color:var(--gold)}
+.btn{display:block;margin-top:14px;text-align:center;text-decoration:none;color:#fff;background:var(--red);border-radius:0 10px 10px 10px;padding:15px;font:800 16px/1 var(--f);letter-spacing:.08em;text-transform:uppercase}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.foot{margin-top:22px;font:500 11px/1.5 var(--fj);letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center}
+@media (min-width:700px){body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <h1><span>Form Factory</span><strong>Hybrid Games</strong></h1>
+    <div class="s2g" aria-label="by STR2G"><span class="by">by</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#050505"/><path fill="#C9A950" transform="translate(16.48 55.00) scale(0.06497 -0.06497)" d="M244 161H425Q432 161 435.5 157.0Q439 153 438 146L422 15Q421 8 416.5 4.0Q412 0 405 0H13Q6 0 2.5 4.0Q-1 8 0 15L16 150Q18 161 26 169L100 244Q193 337 232 385Q262 423 277.5 455.0Q293 487 293 517Q293 532 287.5 539.5Q282 547 272 547Q260 547 251.5 537.5Q243 528 241 512L236 470Q235 463 231.0 459.0Q227 455 220 455H65Q58 455 54.5 459.0Q51 463 52 470L58 520Q74 605 141.0 656.5Q208 708 300 708Q382 708 430.0 661.0Q478 614 478 536Q478 526 476 504Q469 448 448.5 404.5Q428 361 386 312Q343 262 260 185L242 167Q239 165 240.0 163.0Q241 161 244 161Z"/></svg><b>STR<i>2</i>G</b></div>
+  </header>
+  <p class="meta"><span><b>So 5. 12. 2026</b></span><span><b>9:30</b></span><span>Form Factory Vinohradská</span></p>
+
+  <section class="main" id="main" aria-live="polite"><p class="lab">Načítám…</p></section>
+
+  <div id="next"></div>
+  <div id="stations"></div>
+
+  <h2>Workout <span>Ž / M = ženy / muži</span></h2>
+  <div class="wod" id="wod"></div>
+
+  <a class="btn" href="/result/">Průběžné výsledky</a>
+  <a class="btn ghost" href="/result/vlny/">Soupiska vln</a>
+  <p class="foot">Pořádá Form Factory × Stronger Together</p>
+</div>
+<script src="/result/app.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),esc=HG.esc,ST=HG.ST;
+const SHORT=['SkiErg · Wall balls','Echo Bike · DB snatch','Sled push · pull','RowErg · Burpees','Shuttle · Lunges'];
+const WOD=[
+ ['A','SkiErg + Wall balls','<b>10 / 12 cal</b> SkiErg + <b>15</b> wall balls','1 kolo = Ž 25 · M 27'],
+ ['B','Echo Bike + DB snatch','<b>7 / 10 cal</b> Echo Bike + <b>15</b> DB snatchů','1 kolo = Ž 22 · M 25'],
+ ['C','Sled push + pull','<b>12,5 m</b> push + <b>12,5 m</b> pull','1 kolo = 2 úseky'],
+ ['D','RowErg + Burpees','<b>10 / 12 cal</b> RowErg + <b>15</b> burpees','1 kolo = Ž 25 · M 27'],
+ ['E','Shuttle run + Lunges','<b>6 × 12,5 m</b> shuttle + <b>2 × 12,5 m</b> lunges se sandbagem','1 kolo = 8 úseků']];
+$('wod').innerHTML=WOD.map(s=>'<div><span class="L">'+s[0]+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><em>'+s[3]+'</em></div></div>').join('');
+let S=null,key='';
+const p2=n=>String(n).padStart(2,'0');
+const catOf=w=>{const c=[...new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat))];return c.length===1?(c[0]==='W'?'Ženy':'Muži'):c.length?'Mix':''};
+const names=w=>{const L=S.athletes.filter(a=>a.wave===w).sort((p,q)=>p.lane-q.lane);return L.length?'<ul class="names">'+L.map(a=>'<li><i>D'+a.lane+'</i><span><small>'+a.no+'</small>'+esc(a.name)+'</span></li>').join('')+'</ul>':''};
+function draw(){
+  if(!S)return;
+  const t=HG.now(),R=HG.race(S,t),m=$('main');
+  if(R.phase==='pre'){
+    const s=Math.max(0,Math.ceil(R.left));
+    if(s>10){const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),x=s%60;
+      m.className='main';m.innerHTML='<p class="lab">Do startu závodu</p><div class="boxes"><div><b>'+d+'</b><small>dny</small></div><div><b>'+p2(h)+'</b><small>hod</small></div><div><b>'+p2(mi)+'</b><small>min</small></div><div><b>'+p2(x)+'</b><small>sek</small></div></div><p class="sub">Start vlny 1 v '+HG.hhmm(S.timer.t0)+'. Pak každých 5:30 nová vlna.</p>'}
+    else{m.className='main';m.innerHTML='<p class="lab">Start za</p><div class="big ten">'+s+'</div>'}
+  } else if(R.phase==='done'){
+    m.className='main run';m.innerHTML='<p class="lab">Konec</p><div class="ph">Závod skončil</div><p class="sub">Díky všem! Konečné pořadí najdeš ve výsledcích.</p>';
+  } else {
+    const work=R.phase==='work',sinceWork=HG.WORK-R.left,sinceMove=(HG.GAP-HG.WORK)-R.left;
+    let big=HG.mmss(R.left),cls='';
+    if(work&&sinceWork<2)big='GO';else if(!work&&sinceMove<2)big='REST';else if(!work)cls=' move';else if(R.left<=15)cls=' last';
+    m.className='main run';m.innerHTML='<p class="lab">Závod běží · blok '+(R.n+1)+' z '+(R.waves+4)+'</p><div class="ph">'+(work?'Práce':'Přesun')+'</div><div class="big'+cls+'">'+big+'</div><div class="prog'+(work?'':' move')+'"><i style="width:'+Math.min(100,R.frac*100)+'%"></i></div>';
+  }
+  /* další vlna a stanoviště: překreslit jen při změně bloku nebo dat */
+  const nxt=R.phase==='pre'?1:R.phase==='done'?null:(R.n+2<=R.waves?R.n+2:null);
+  const left=nxt?(R.startOf(nxt)-t)/1000:0;
+  $('next').innerHTML=nxt&&S.athletes.length?'<h2>'+(R.phase==='pre'?'Startuje první':'Na řadě')+' <span>start '+HG.hms(R.startOf(nxt))+'</span></h2><div class="card nx"><div class="t"><b>Vlna '+nxt+(catOf(nxt)?' · '+catOf(nxt):'')+'</b><span>'+(R.phase==='pre'?'':HG.cdLong(left))+'</span></div>'+names(nxt)+'</div>':'';
+  const k=R.phase+'|'+R.n+'|'+S.updated;if(k===key)return;key=k;
+  if(R.phase==='work'||R.phase==='move'){
+    $('stations').innerHTML='<h2>Na stanovištích</h2><div class="stn">'+ST.map((s,i)=>{const w=R.st[i];if(!w)return '<div class="off"><span class="L">'+s.k+'</span><p>'+SHORT[i]+'</p><em>volno</em></div>';
+      const L=S.athletes.filter(a=>a.wave===w).sort((p,q)=>p.lane-q.lane);
+      return '<div><span class="L">'+s.k+'</span><p>'+SHORT[i]+'<small>'+(L.map(a=>esc(a.name)).join(', ')||'')+'</small></p><em>Vlna '+w+'</em></div>'}).join('')+'</div>';
+  } else $('stations').innerHTML='';
+}
+async function tick(){try{S=await HG.load()}catch(e){}}
+setInterval(draw,250);setInterval(tick,5000);tick().then(draw);
+})();
+</script>
+</body>
+</html>

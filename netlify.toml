@@ -56,3 +56,11 @@
   from = "/tv2"
   to = "/result/tv2/"
   status = 301
+[[redirects]]
+  from = "/odpocet"
+  to = "/result/odpocet/"
+  status = 301
+[[redirects]]
+  from = "/countdown"
+  to = "/result/odpocet/"
+  status = 301
