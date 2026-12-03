@@ -31,6 +31,7 @@
   --gold:#C9A950;
   --on-gold:#050505;
   --signal:#E5484D;
+  --ok:#7BC47F;
   --font-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
   --font-body:Archivo,"Helvetica Neue",Arial,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -181,6 +182,14 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .timer[data-phase="prep"] .clock,.timer[data-phase="trans"] .clock{color:var(--gold)}
 .timer[data-phase="trans"] .phase{color:var(--fg)}
 .timer[data-phase="trans"] .bar b{background:var(--muted)}
+/* rest = green, transition = red, both pulse so the room sees it is not work time */
+.timer[data-phase="rest"] .clock,.timer[data-phase="rest"] .phase{color:var(--ok)}
+.timer[data-phase="rest"] .bar b{background:var(--ok)}
+.timer[data-phase="trans"] .clock,.timer[data-phase="trans"] .phase{color:var(--signal)}
+.timer[data-phase="trans"] .bar b{background:var(--signal)}
+@keyframes pulse{from{opacity:1}to{opacity:.35}}
+.timer[data-phase="rest"][data-paused="0"] .clock,.timer[data-phase="trans"][data-paused="0"] .clock{animation:pulse .6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.timer .clock{animation:none!important}}
 .timer[data-flash="1"] .phase{align-self:flex-start;background:var(--gold);color:var(--on-gold);padding:.25em .6em}
 .timer[data-paused="1"] .phase{color:var(--signal)}
 
