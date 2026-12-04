@@ -570,6 +570,15 @@ var DURPAT="\\d+:\\d{2}|\\d+(?:[.,]\\d+)?\\s*(?:min[a-z]*|sec[a-z]*|sek[a-z]*|s(
 var SWAP_RE=new RegExp("(?:swap|switch|st[řr][íi]d[aá]n[íi]|v[ýy]m[ěe]n[au])[a-zá-ž ]{0,24}?\\s(every|ka[zž]d[a-zá-ž]*|po|at|v)\\s+("+DURPAT+")");
 var TRANS_A=new RegExp("(?:[,+/]\\s*)?(?:transition|trans|p[řr]echod)(?![a-zá-ž])\\s*:?\\s*("+DURPAT+")");
 var TRANS_B=new RegExp("("+DURPAT+")\\s*(?:transition|trans|p[řr]echod)(?![a-zá-ž])");
+var TRANS_SLASH=new RegExp("/\\s*(?:("+DURPAT+")\\s*(?:transition|trans|p[řr]echod)(?![a-zá-ž])(?!\\s*:?\\s*\\d)|(?:transition|trans|p[řr]echod)(?![a-zá-ž])\\s*:?\\s*("+DURPAT+"))");
+/* "6x 1:00 work / 15s transition": the transition sits where the rest would be, so it runs between rounds */
+function betweenRounds(b,tb){
+  var w=b.segs.filter(function(x){return x.phase==='work';});
+  if(!w.length||b.segs.length!==w.length||w.some(function(x){return x.label!=='Work'||x.dur!==w[0].dur||x.dur==null;}))return b;
+  var out=[];
+  w.forEach(function(x,i){out.push(x);if(i<w.length-1)out.push({phase:'trans',label:'Transition',dur:tb,round:x.round,rounds:x.rounds});});
+  return block(w.length+' × '+fmt(w[0].dur)+' / '+fmt(tb)+' TRANSITION',kol(w.length)+' · '+fmt(w[0].dur)+' práce / '+fmt(tb)+' přechod · celkem '+fmt(sumSegs(out)),out);
+}
 function addCues(b,c){
   b.cues=b.cues||{every:0,at:[]};
   if(c.every)b.cues.every=c.every;
@@ -590,11 +599,17 @@ function parseLine(raw){
     if(t){var v=val(t,'auto');if(/^(?:every|ka|po)/.test(m[1]))cues.every=v;else cues.at.push(v);any=true;}
     s=s.replace(m[0],' ');
   }
-  if((m=s.match(TRANS_A)||s.match(TRANS_B))){
+  var tb=0;
+  if(!/\+/.test(s)&&(m=s.match(TRANS_SLASH))){
+    t=tokens(m[1]||m[2])[0];
+    if(t){tb=val(t,'auto');s=s.replace(m[0],' ');}
+  }
+  if(!tb&&(m=s.match(TRANS_A)||s.match(TRANS_B))){
     t=tokens(m[1])[0];
     if(t){tr=val(t,'auto');s=s.replace(m[0],' ');}
   }
   var b=parseCore(s,tr);
+  if(tb&&b&&!b.error)b=betweenRounds(b,tb);
   if(any){
     if(b&&hasWork(b))addCues(b,cues);
     else if(!b)return {mod:true,cues:cues};
@@ -635,7 +650,7 @@ function timeline(blocks,prep){
   if(!(snd>=0&&snd<=2))snd=2;
   var blocks=[];
 
-  var presets=['AMRAP 12','EMOM 20','E2MOM 16','For time, cap 15','Tabata','5x 3:00 / 1:00','10x 40/20','8x 5:00 / 0:30, transition 0:20','8x 4:30 / 0:30, swap every 1:00','4x 800 m run / rest 2 min'];
+  var presets=['AMRAP 12','EMOM 20','E2MOM 16','For time, cap 15','Tabata','5x 3:00 / 1:00','10x 40/20','8x 5:00 / 0:30, transition 0:20','8x 4:30 / 0:30, swap every 1:00','6x 1:00 work / 15s transition','4x 800 m run / rest 2 min'];
   presets.forEach(function(p){
     var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p;
     b.addEventListener('click',function(){wod.value=p;refresh();});
