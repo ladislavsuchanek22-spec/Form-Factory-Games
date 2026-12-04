@@ -140,7 +140,7 @@ $('pinform').addEventListener('submit',async e=>{e.preventDefault();$('pinmsg').
 if(PIN)login(PIN).catch(()=>{PIN=''});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function show(v){['vlny','soupiska','casomira'].forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(v==='casomira')tm();else if(v==='vlny')drawVlny();else if(!$('csv').value&&S.athletes.length)$('csv').value=S.athletes.slice().sort((p,q)=>p.no-q.no).map(a=>[a.no,a.name,a.cat==='W'?'Ž':'M',a.wave,a.lane].join(';')).join('\n')}
+  if(v==='casomira')tm();else if(v==='vlny')drawVlny();else if(!$('csv').value&&S.athletes.length)$('csv').value=S.athletes.slice().sort((p,q)=>p.no-q.no).map(a=>[a.no,a.anon?'':a.name,a.cat==='W'?'Ž':'M',a.wave,a.lane].join(';')).join('\n')}
 const waves=()=>[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
 function drawVlny(){
   const W=waves();$('prog').textContent=S.athletes.filter(a=>S.scores[a.no]).length+' / '+S.athletes.length;
@@ -171,7 +171,7 @@ function parse(txt){const out=[],errs=[];txt.split(/\r?\n/).forEach((line,i)=>{i
   if(i===0&&!/^\d/.test(c[0]))return; /* hlavička */
   const cat=(c[2]||'').toLowerCase();const k=/^(ž|z|w|ženy|zeny|žena)/.test(cat)?'W':/^(m|muži|muzi|muž)/.test(cat)?'M':null;
   const a={no:+c[0],name:c[1]||'',cat:k,wave:+c[3],lane:+c[4]};
-  if(!Number.isInteger(a.no)||a.no<1||!a.name||!k||!Number.isInteger(a.wave)||a.wave<1||!Number.isInteger(a.lane)||a.lane<1||a.lane>8)errs.push('Řádek '+(i+1)+': '+line);else out.push(a)});
+  if(!Number.isInteger(a.no)||a.no<1||!k||!Number.isInteger(a.wave)||a.wave<1||!Number.isInteger(a.lane)||a.lane<1||a.lane>8)errs.push('Řádek '+(i+1)+': '+line);else out.push(a)});
   const nos=out.map(a=>a.no);nos.forEach((n,i)=>{if(nos.indexOf(n)!==i)errs.push('Číslo '+n+' je tam dvakrát.')});
   const slots=out.map(a=>a.wave+'-'+a.lane);slots.forEach((s,i)=>{if(slots.indexOf(s)!==i)errs.push('Vlna/dráha '+s.replace('-','/')+' je obsazená dvakrát.')});
   return {out,errs}}

@@ -67,6 +67,8 @@ window.HG = (function () {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     if (j.now) skew = j.now - (t1 + Date.now()) / 2;
+    /* atlet zapsaný jen číslem (přišel bez přihlášení) */
+    (j.athletes || []).forEach((a) => { if (!a.name) { a.anon = true; a.name = 'bez jména'; } });
     return j;
   }
   const now = () => Date.now() + skew;
@@ -95,5 +97,11 @@ window.HG = (function () {
   const hms = (ms) => { const d = new Date(ms); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
   /* dlouhý odpočet: 3 d 23:59:59, pod den 23:59:59, pod hodinu 59:59 */
   const cdLong = (s) => { s = Math.max(0, Math.ceil(s)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60, p = (n) => String(n).padStart(2, '0'); return d ? d + ' d ' + p(h) + ':' + p(m) + ':' + p(x) : h ? h + ':' + p(m) + ':' + p(x) : m + ':' + p(x); };
-  return { cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
+  /* rezervní místa do kapacity 40: nejdřív volné dráhy ve stávajících vlnách, pak nové vlny po 4 */
+  const reserve = (state, cap = 40) => { const A = state.athletes, used = new Set(A.map((a) => a.no)); let n = 0; const next = () => { do n++; while (used.has(n)); return n; };
+    const out = [], W = A.length ? Math.max(...A.map((a) => a.wave)) : 0, room = () => A.length + out.length < cap;
+    for (let w = 1; w <= W && room(); w++) for (let d = 1; d <= 4 && room(); d++) if (!A.some((a) => a.wave === w && a.lane === d)) { const c = [...new Set(A.filter((a) => a.wave === w).map((a) => a.cat))]; out.push({ no: next(), wave: w, lane: d, cat: c.length === 1 ? c[0] : null }); }
+    for (let w = W + 1; room(); w++) for (let d = 1; d <= 4 && room(); d++) out.push({ no: next(), wave: w, lane: d, cat: null });
+    return out; };
+  return { reserve, cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
 })();

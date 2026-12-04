@@ -40,7 +40,7 @@ export default async (req) => {
     if (!list || list.length > 200) return json({ error: "Soupiska chybí nebo je moc dlouhá." }, 400);
     const seen = new Set();
     for (const a of list) {
-      if (!int(a.no, 1, 9999) || typeof a.name !== "string" || !a.name.trim() || !["W", "M"].includes(a.cat) || !int(a.wave, 1, 99) || !int(a.lane, 1, 8))
+      if (!int(a.no, 1, 9999) || typeof a.name !== "string" || !["W", "M"].includes(a.cat) || !int(a.wave, 1, 99) || !int(a.lane, 1, 8))
         return json({ error: `Chybný řádek soupisky: ${JSON.stringify(a)}` }, 400);
       if (seen.has(a.no)) return json({ error: `Startovní číslo ${a.no} je v soupisce dvakrát.` }, 400);
       seen.add(a.no);

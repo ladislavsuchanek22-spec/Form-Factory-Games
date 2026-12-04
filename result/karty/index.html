@@ -84,7 +84,7 @@ td.st em{display:block;font:700 5.8pt/1.2 var(--f);font-style:normal;margin-top:
 <div class="tool" id="tool">
   <b>Score cards</b>
   <span id="info">Načítám soupisku…</span>
-  <a id="swap" href="?prazdne">Prázdné karty</a>
+  <a id="swap" href="?rezerva">Rezervní karty</a><a href="?prazdne">Prázdné karty</a>
   <button class="red" type="button" onclick="print()">Tisknout</button>
 </div>
 <div id="pages"></div>
@@ -95,7 +95,7 @@ const ST=[['A','SkiErg / Wall balls','kalorie + opakování','1 kolo = Ž 25 · 
 const esc=HG.esc,q=new URLSearchParams(location.search);
 function card(o){
   const L=o.lanes;
-  const lanes=L.map((l,i)=>'<th class="lane" colspan="2"><div class="lh"><b>Dráha '+(i+1)+'</b><span class="cat"><span><i class="box">'+(l.cat==='W'?'✕':'')+'</i>Ž</span><span><i class="box">'+(l.cat==='M'?'✕':'')+'</i>M</span></span></div><div class="lf"><div><small>Číslo</small><span class="v">'+(l.no||'')+'</span></div><div><small>Jméno</small>'+(l.free?'<span class="v free">volno</span>':'<span class="v'+(!l.name?'':l.name.length>20?' xs':l.name.length>13?' sm':'')+'">'+esc(l.name||'')+'</span>')+'</div></div></th>').join('');
+  const lanes=L.map((l,i)=>'<th class="lane" colspan="2"><div class="lh"><b>Dráha '+(i+1)+'</b><span class="cat"><span><i class="box">'+(l.cat==='W'?'✕':'')+'</i>Ž</span><span><i class="box">'+(l.cat==='M'?'✕':'')+'</i>M</span></span></div><div class="lf"><div><small>Číslo</small><span class="v'+(l.free?' free':'')+'">'+(l.no||'')+'</span></div><div><small>Jméno</small>'+(l.free?'<span class="v free">'+(l.res?'rezerva':'volno')+'</span>':'<span class="v'+(!l.name||l.anon?'':l.name.length>20?' xs':l.name.length>13?' sm':'')+'">'+(l.anon?'':esc(l.name||''))+'</span>')+'</div></div></th>').join('');
   const rows=ST.map(s=>'<tr><td class="st"><span class="l">'+s[0]+'</span><span class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small><em>'+s[3]+'</em></span></td>'+L.map(()=>'<td class="k lane-l"></td><td class="x lane-r"></td>').join('')+'<td></td></tr>').join('');
   return '<section class="card"><div class="hd"><div class="lg">'+HG.LOGO+'<div class="by">BY <b>STR<i>2</i>G</b></div></div>'+
    '<div class="ttl"><b>Hybrid Games · Score card vlny</b><span>So 5. 12. 2026 · Form Factory Vinohradská · 1 judge na stanovišti</span></div>'+
@@ -117,7 +117,12 @@ async function go(){
   let S;try{S=await HG.load()}catch(e){info.textContent='Nepodařilo se načíst soupisku. Zkus obnovit stránku.';return}
   const W=[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
   if(!W.length){info.textContent='Soupiska je zatím prázdná, proto ukazuju prázdné karty. Po nahrání soupisky v zápisu se tu karty předvyplní.';render(Array.from({length:10},()=>({lanes:blank4()})));return}
-  const list=W.map(w=>{const L=[1,2,3,4].map(()=>({free:1}));S.athletes.filter(a=>a.wave===w).forEach(a=>{if(a.lane>=1&&a.lane<=4)L[a.lane-1]=a});return {wave:w,time:HG.hms(HG.waveStart(S,w)),lanes:L}});
+  const R=HG.reserve(S),rez=q.has('rezerva');
+  const lanesFor=w=>{const L=[1,2,3,4].map(()=>({free:1}));R.filter(r=>r.wave===w).forEach(r=>L[r.lane-1]={free:1,res:1,no:r.no,cat:r.cat});S.athletes.filter(a=>a.wave===w).forEach(a=>{if(a.lane>=1&&a.lane<=4)L[a.lane-1]=a});return L};
+  const RW=[...new Set(R.map(r=>r.wave))].filter(w=>!W.includes(w));
+  const list=(rez?RW:W).map(w=>({wave:w,time:HG.hms(HG.waveStart(S,w)),lanes:lanesFor(w)}));
+  swap.textContent=rez?'Karty ze soupisky':'Rezervní karty';swap.href=rez?'./':'?rezerva';
+  if(rez){render(list);info.textContent=list.length+' rezervních karet pro lidi bez přihlášení (vlny '+RW.join(', ')+', čísla '+(R.find(r=>RW.includes(r.wave))||{}).no+'–'+R[R.length-1].no+'). Jméno a kategorii dopíšeš na místě. Tiskni A4 na výšku, 100 %.';return}
   render(list);
   info.textContent=list.length+' karet ('+Math.ceil(list.length/2)+' listů A4), předvyplněné ze soupisky. Časy startu jsou podle časomíry ('+HG.hhmm(S.timer.t0)+'). Tiskni na A4 na výšku, měřítko 100 %, a rozstřihni podle čáry.';
 }
