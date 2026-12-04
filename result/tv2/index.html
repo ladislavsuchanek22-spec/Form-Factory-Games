@@ -164,7 +164,7 @@ const day=ms=>{const d=new Date(ms);return DAYS[d.getDay()][0].toUpperCase()+DAY
 const far=s=>{const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+' d '+h+' h':h+' h '+m+' min'};
 const cdTxt=s=>HG.cdLong(s);
 const lanesOf=w=>{const L=S.athletes.filter(a=>a.wave===w);return [1,2,3,4].map(d=>L.find(a=>a.lane===d)||null)};
-const catOf=w=>{const c=[...new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat))];return c.length===1?(c[0]==='W'?'Ženy':'Muži'):c.length?'Mix':''};
+const catOf=w=>{const c=[...new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat))];return c.length===1?(c[0]==='W'?'Ženy':c[0]==='M'?'Muži':''):c.length?'Mix':''};
 function lanesHtml(w){const L=lanesOf(w);if(!L.some(Boolean))return '<div class="msg">Soupiska se připravuje</div>';
   return '<div class="ln">'+L.map((a,i)=>a?'<div><i>D'+(i+1)+'</i><b><small>'+a.no+'</small>'+esc(a.name)+'</b></div>':'<div class="free"><i>D'+(i+1)+'</i><b>volno</b></div>').join('')+'</div>'}
 function draw(){
@@ -194,7 +194,7 @@ function drawSL(R,nxt){
   $('slc').textContent=S.athletes.length?S.athletes.length+' atletů · '+ws.length+' vln':'';
   if(!ws.length){box.innerHTML='<p class="empty">Startovní listina se připravuje</p>';return}
   let h='',lastCat='';
-  ws.forEach(w=>{const c=catOf(w);if(c!==lastCat){h+='<div class="slg">'+c+'</div>';lastCat=c}
+  ws.forEach(w=>{const c=catOf(w);if(c!==lastCat){h+='<div class="slg">'+(c||'Další vlny')+'</div>';lastCat=c}
     const pos=R.phase==='pre'?-1:R.n-w+1;let cls='',st='start '+HG.hms(R.startOf(w));
     if(R.phase==='done'||pos>4){cls='done';st='dojeli'}else if(pos>=0){cls='run';st='stanoviště '+'ABCDE'[pos]}else if(w===nxt){cls='nx';st='na řadě · '+HG.hms(R.startOf(w))}
     h+='<div class="wv '+cls+'"><div class="wh"><b>Vlna '+w+'</b><span>'+st+'</span></div><ol>'+lanesOf(w).map(a=>a?'<li><small>'+a.no+'</small>'+esc(a.name)+'</li>':'').join('')+'</ol></div>'});

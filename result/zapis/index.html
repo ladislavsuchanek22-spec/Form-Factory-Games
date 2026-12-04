@@ -44,6 +44,14 @@ table.wg{border-collapse:collapse;width:100%;min-width:860px}
 .wg th.lh b{display:block;font:800 16px/1.2 var(--f);text-transform:uppercase;margin-top:3px;white-space:nowrap}
 .wg th.lh b small{color:var(--mut);margin-right:6px;font-weight:400}
 .wg .ct{font:400 12px/1 var(--f);color:var(--mut)}
+.wg input.pn{display:block;width:100%;min-width:150px;height:34px;margin:4px 0;text-align:left;padding:0 8px;font:800 15px/1 var(--f);text-transform:uppercase;letter-spacing:.02em}
+.wg .pc{display:flex;gap:4px}
+.wg .pc button{flex:1;height:28px;border:2px solid #555;background:#111;border-radius:0 6px 6px;font:800 13px/1 var(--f);cursor:pointer}
+.wg .pc button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.wg .pc.need button{border-color:var(--warn)}
+.wg .pc button.dns{flex:.9;font-size:11px;letter-spacing:.06em}
+.wg .pc button.dns[aria-pressed="true"]{background:#444;border-color:#888}
+.wg td.off input{opacity:.25}
 .wg tr.sub th{font:700 9px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .wg tr.sub th:nth-child(3n+2),.wg td:nth-child(3n+2){border-left:2px solid #555}
 .wg td.stc,.wg th.stc{text-align:left;white-space:nowrap}
@@ -133,51 +141,59 @@ const ST=HG.ST,esc=HG.esc,$=id=>document.getElementById(id);
 let PIN='',S=null,cur=1,parsed=null;
 try{PIN=sessionStorage.getItem('hg-pin')||''}catch(e){}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
-async function api(body){const r=await fetch('/api/results',{method:'POST',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify(body)});const j=await r.json().catch(()=>({error:'Server neodpověděl.'}));if(!r.ok)throw new Error(j.error||('Chyba '+r.status));return j}
+async function api(body){const r=await fetch('/api/results',{method:'POST',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify(body)});const j=await r.json().catch(()=>({error:'Server neodpověděl.'}));if(!r.ok)throw new Error(j.error||('Chyba '+r.status));return HG.norm(j)}
 async function login(p){PIN=p;await api({action:'check'});try{sessionStorage.setItem('hg-pin',p)}catch(e){}
-  $('pinform').hidden=true;$('tabs').hidden=false;S=await HG.load();const w=waves();cur=w.find(x=>!S.athletes.filter(a=>a.wave===x).every(a=>S.scores[a.no]))||w[0]||1;show('vlny')}
+  $('pinform').hidden=true;$('tabs').hidden=false;S=await HG.load();const w=waves();cur=w.find(x=>!S.athletes.filter(a=>a.wave===x).every(a=>S.scores[a.no]||S.dns[a.no]))||w[0]||1;show('vlny')}
 $('pinform').addEventListener('submit',async e=>{e.preventDefault();$('pinmsg').textContent='';try{await login($('pin').value.trim())}catch(err){$('pinmsg').textContent=err.message}});
 if(PIN)login(PIN).catch(()=>{PIN=''});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function show(v){['vlny','soupiska','casomira'].forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(v==='casomira')tm();else if(v==='vlny')drawVlny();else if(!$('csv').value&&S.athletes.length)$('csv').value=S.athletes.slice().sort((p,q)=>p.no-q.no).map(a=>[a.no,a.anon?'':a.name,a.cat==='W'?'Ž':'M',a.wave,a.lane].join(';')).join('\n')}
+  if(v==='casomira')tm();else if(v==='vlny')drawVlny();else if(!$('csv').value&&S.athletes.length)$('csv').value=S.athletes.slice().sort((p,q)=>p.no-q.no).map(a=>[a.no,a.anon?'':a.name,a.cat==='W'?'Ž':a.cat==='M'?'M':'X',a.wave,a.lane].join(';')).join('\n')}
 const waves=()=>[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
 function drawVlny(){
-  const W=waves();$('prog').textContent=S.athletes.filter(a=>S.scores[a.no]).length+' / '+S.athletes.length;
+  const W=waves();$('prog').textContent=S.athletes.filter(a=>S.scores[a.no]||S.dns[a.no]).length+' / '+S.athletes.length;
   const wel=$('waves');wel.innerHTML='';
   if(!W.length){$('sheet').innerHTML='<div class="sheet"><p>Soupiska je zatím prázdná. Nahraj ji v záložce <b>Soupiska</b>.</p></div>';return}
   if(!W.includes(cur))cur=W[0];
-  W.forEach(w=>{const all=S.athletes.filter(a=>a.wave===w),d=all.filter(a=>S.scores[a.no]).length;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',w===cur);if(d===all.length)b.classList.add('done');b.innerHTML='V'+w+'<small>'+d+'/'+all.length+'</small>';b.onclick=()=>{cur=w;drawVlny()};wel.appendChild(b)});
-  const L=S.athletes.filter(a=>a.wave===cur).sort((p,q)=>p.lane-q.lane);const saved=L.every(a=>S.scores[a.no]);
+  W.forEach(w=>{const all=S.athletes.filter(a=>a.wave===w),d=all.filter(a=>S.scores[a.no]||S.dns[a.no]).length;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',w===cur);if(d===all.length)b.classList.add('done');b.innerHTML='V'+w+'<small>'+d+'/'+all.length+'</small>';b.onclick=()=>{cur=w;drawVlny()};wel.appendChild(b)});
+  const L=S.athletes.filter(a=>a.wave===cur).sort((p,q)=>p.lane-q.lane);const saved=L.every(a=>S.scores[a.no]||S.dns[a.no]);
   let h='<div class="sheet'+(saved?' saved':'')+'"><div class="sh-top"><b>Vlna '+cur+'</b><span class="pill'+(saved?' ok':'')+'">'+(saved?'Zapsáno':'Čeká na kartu')+'</span></div><div class="gridw"><table class="wg"><thead><tr><th class="stc">Stanoviště</th>';
-  L.forEach(a=>h+='<th colspan="3" class="lh"><span class="ln">Dráha '+a.lane+'</span><b><small>'+a.no+'</small>'+esc(a.name)+'</b><span class="ct">'+(a.cat==='W'?'Ženy':'Muži')+'</span></th>');
+  L.forEach(a=>h+='<th colspan="3" class="lh"><span class="ln">Dráha '+a.lane+' · č. '+a.no+'</span><input class="pn" data-a="'+a.no+'" value="'+esc(a.anon?'':a.name)+'" placeholder="Jméno" aria-label="Jméno, dráha '+a.lane+'"><span class="pc" data-a="'+a.no+'">'+[['W','Ž'],['M','M']].map(([c,l])=>'<button type="button" data-c="'+c+'" aria-pressed="'+(a.cat===c)+'">'+l+'</button>').join('')+'<button type="button" class="dns" data-dns="'+a.no+'" aria-pressed="'+!!S.dns[a.no]+'" title="Nestartoval">DNS</button></span></th>');
   h+='</tr><tr class="sub"><th></th>'+L.map(()=>'<th>Kola</th><th>Navíc</th><th>Skóre</th>').join('')+'</tr></thead><tbody>';
   ST.forEach((s,i)=>{h+='<tr><td class="stc"><span class="l">'+s.k+'</span><span class="stn">'+s.n+'<small>'+(s.v.W===s.v.M?'1 kolo = '+s.v.W:'1 kolo = Ž '+s.v.W+' · M '+s.v.M)+'</small></span></td>';
     L.forEach(a=>{const r=S.scores[a.no],id='w'+a.no+s.k;h+='<td><input id="'+id+'k" aria-label="'+esc(a.name)+' '+s.k+' kola" inputmode="numeric" data-a="'+a.no+'" data-i="'+i+'" data-t="k" value="'+(r?r[i].k:'')+'"></td><td><input id="'+id+'x" aria-label="'+esc(a.name)+' '+s.k+' navíc" inputmode="numeric" data-a="'+a.no+'" data-i="'+i+'" data-t="x" value="'+(r?r[i].x:'')+'"></td><td class="sc" id="'+id+'s">'+(r?HG.score(a,r,i):'–')+'</td>'});h+='</tr>'});
   h+='</tbody></table></div><div class="cf"><span class="msg" id="msg"></span><button class="btn red" type="button" id="save">'+(saved?'Uložit opravu':'Uložit vlnu '+cur)+'</button></div></div>';
   $('sheet').innerHTML=h;
-  const ins=[...$('sheet').querySelectorAll('input')],msg=$('msg'),by=n=>S.athletes.find(a=>a.no===+n);
+  const ins=[...$('sheet').querySelectorAll('tbody input')],msg=$('msg'),by=n=>S.athletes.find(a=>a.no===+n);
+  const P={};L.forEach(a=>P[a.no]={name:a.anon?'':a.name,cat:a.cat,dns:false});
+  $('sheet').querySelectorAll('input.pn').forEach(n=>n.addEventListener('input',()=>{P[n.dataset.a].name=n.value}));
+  $('sheet').querySelectorAll('.pc').forEach(g=>g.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{P[g.dataset.a].cat=b.dataset.c;g.classList.remove('need');g.querySelectorAll('button[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));msg.className='msg';msg.textContent=read().bad}));
+  const setDns=(no,on)=>{P[no].dns=on;$('sheet').querySelector('[data-dns="'+no+'"]').setAttribute('aria-pressed',on);ins.filter(n=>n.dataset.a==no).forEach(n=>{n.disabled=on;n.closest('td').classList.toggle('off',on)})};
+  $('sheet').querySelectorAll('[data-dns]').forEach(b=>{b.onclick=()=>{setDns(b.dataset.dns,!P[b.dataset.dns].dns);msg.className='msg';msg.textContent=read().bad};if(b.getAttribute('aria-pressed')==='true')setTimeout(()=>setDns(b.dataset.dns,true))});
+  const catOfA=a=>P[a.no].cat;
   const read=()=>{let bad='',empty=false;const out={};L.forEach(a=>out[a.no]=ST.map(()=>({k:null,x:0})));
-    ins.forEach(n=>{const a=by(n.dataset.a),i=+n.dataset.i,v=n.value.trim();
+    ins.forEach(n=>{const a=by(n.dataset.a),i=+n.dataset.i,v=n.value.trim();if(P[a.no].dns)return;
       if(n.dataset.t==='k'){if(v===''||!/^\d+$/.test(v))empty=true;else out[a.no][i].k=+v}
-      else{if(v!==''&&!/^\d+$/.test(v)){bad='Dráha '+a.lane+', stanoviště '+ST[i].k+': jen celá čísla.';return}const x=v===''?0:+v;out[a.no][i].x=x;const over=x>=ST[i].v[a.cat];n.classList.toggle('bad',over);if(over)bad='Dráha '+a.lane+', stanoviště '+ST[i].k+': „Navíc“ musí být menší než hodnota kola ('+ST[i].v[a.cat]+').'}});
-    L.forEach(a=>ST.forEach((s,i)=>{const r=out[a.no][i];$('w'+a.no+s.k+'s').textContent=r.k===null?'–':r.k*s.v[a.cat]+r.x}));return {out,bad,empty}};
+      else{if(v!==''&&!/^\d+$/.test(v)){bad='Dráha '+a.lane+', stanoviště '+ST[i].k+': jen celá čísla.';return}const x=v===''?0:+v;out[a.no][i].x=x;const vv=ST[i].v[catOfA(a)];const over=vv!==undefined&&x>=vv;n.classList.toggle('bad',over);if(over)bad='Dráha '+a.lane+', stanoviště '+ST[i].k+': „Navíc“ musí být menší než hodnota kola ('+vv+').'}});
+    L.forEach(a=>ST.forEach((s,i)=>{const r=out[a.no][i],vv=s.v[catOfA(a)];$('w'+a.no+s.k+'s').textContent=r.k===null||vv===undefined?'–':r.k*vv+r.x}));return {out,bad,empty}};
   ins.forEach(n=>n.addEventListener('input',()=>{msg.className='msg';msg.textContent=read().bad}));
   $('save').onclick=async()=>{const o=read();msg.className='msg';if(o.empty){msg.textContent='Vyplň kola u všech drah a stanovišť (0 je taky číslo).';return}if(o.bad){msg.textContent=o.bad;return}
-    $('save').disabled=true;try{S=await api({action:'wave',wave:cur,entries:o.out});toast('Vlna '+cur+' uložena, výsledky jsou na TV');const W=waves(),i=W.indexOf(cur);if(i<W.length-1)cur=W[i+1];drawVlny()}catch(err){msg.textContent=err.message+' Zkus to znovu, data ve formuláři zůstala.';$('save').disabled=false}};
+    L.forEach(a=>{if(P[a.no].dns)o.out[a.no]='dns'});const noCat=L.filter(a=>!P[a.no].dns&&P[a.no].cat!=='W'&&P[a.no].cat!=='M');if(noCat.length){noCat.forEach(a=>$('sheet').querySelector('.pc[data-a="'+a.no+'"]').classList.add('need'));msg.textContent='Vyber kategorii Ž nebo M u dráhy '+noCat.map(a=>a.lane).join(', ')+'.';return}
+    const people={};L.forEach(a=>{const p=P[a.no],nm=p.name.trim();if(nm!==(a.anon?'':a.name)||p.cat!==a.cat)people[a.no]={name:nm,cat:p.cat}});
+    $('save').disabled=true;try{S=await api({action:'wave',wave:cur,entries:o.out,people});toast('Vlna '+cur+' uložena, výsledky jsou na TV');const W=waves(),i=W.indexOf(cur);if(i<W.length-1)cur=W[i+1];drawVlny()}catch(err){msg.textContent=err.message+' Zkus to znovu, data ve formuláři zůstala.';$('save').disabled=false}};
 }
 /* soupiska */
 function parse(txt){const out=[],errs=[];txt.split(/\r?\n/).forEach((line,i)=>{if(!line.trim())return;const c=line.split(/\t|;|,/).map(x=>x.trim());
   if(i===0&&!/^\d/.test(c[0]))return; /* hlavička */
-  const cat=(c[2]||'').toLowerCase();const k=/^(ž|z|w|ženy|zeny|žena)/.test(cat)?'W':/^(m|muži|muzi|muž)/.test(cat)?'M':null;
+  const cat=(c[2]||'').toLowerCase();const k=/^(ž|z|w|ženy|zeny|žena)/.test(cat)?'W':/^(m|muži|muzi|muž)/.test(cat)?'M':/^(x|\?|-)$/.test(cat)?'X':null;
   const a={no:+c[0],name:c[1]||'',cat:k,wave:+c[3],lane:+c[4]};
   if(!Number.isInteger(a.no)||a.no<1||!k||!Number.isInteger(a.wave)||a.wave<1||!Number.isInteger(a.lane)||a.lane<1||a.lane>8)errs.push('Řádek '+(i+1)+': '+line);else out.push(a)});
   const nos=out.map(a=>a.no);nos.forEach((n,i)=>{if(nos.indexOf(n)!==i)errs.push('Číslo '+n+' je tam dvakrát.')});
   const slots=out.map(a=>a.wave+'-'+a.lane);slots.forEach((s,i)=>{if(slots.indexOf(s)!==i)errs.push('Vlna/dráha '+s.replace('-','/')+' je obsazená dvakrát.')});
   return {out,errs}}
 $('check').onclick=()=>{const {out,errs}=parse($('csv').value);parsed=errs.length?null:out;$('saveRoster').disabled=!parsed;
-  $('rmsg').className='msg'+(errs.length?'':' ok');$('rmsg').textContent=errs.length?errs.slice(0,4).join(' · '):'V pořádku: '+out.length+' atletů ('+out.filter(a=>a.cat==='W').length+' Ž, '+out.filter(a=>a.cat==='M').length+' M).';
-  $('prev').innerHTML=out.length?'<table><tr><th>Č.</th><th>Jméno</th><th>Kat.</th><th>Vlna</th><th>Dráha</th></tr>'+out.slice().sort((p,q)=>p.wave-q.wave||p.lane-q.lane).map(a=>'<tr><td>'+a.no+'</td><td>'+esc(a.name)+'</td><td>'+(a.cat==='W'?'Ž':'M')+'</td><td>'+a.wave+'</td><td>'+a.lane+'</td></tr>').join('')+'</table>':''};
+  $('rmsg').className='msg'+(errs.length?'':' ok');$('rmsg').textContent=errs.length?errs.slice(0,4).join(' · '):'V pořádku: '+out.length+' atletů ('+out.filter(a=>a.cat==='W').length+' Ž, '+out.filter(a=>a.cat==='M').length+' M'+(out.some(a=>a.cat==='X')?', '+out.filter(a=>a.cat==='X').length+' bez kategorie':'')+').';
+  $('prev').innerHTML=out.length?'<table><tr><th>Č.</th><th>Jméno</th><th>Kat.</th><th>Vlna</th><th>Dráha</th></tr>'+out.slice().sort((p,q)=>p.wave-q.wave||p.lane-q.lane).map(a=>'<tr><td>'+a.no+'</td><td>'+esc(a.name)+'</td><td>'+(a.cat==='W'?'Ž':a.cat==='M'?'M':'X')+'</td><td>'+a.wave+'</td><td>'+a.lane+'</td></tr>').join('')+'</table>':''};
 $('split').onclick=()=>{const m=$('qmsg'),W=[],M=[],bad=[];
   $('quick').value.split(/\r?\n/).forEach((line,i)=>{if(!line.trim())return;const c=line.split(/\t|;|,/).map(x=>x.trim()).filter(Boolean);
     const last=(c[c.length-1]||'').toLowerCase();const k=/^(ž|z|w|ženy|zeny|žena|zena|f)$/.test(last)?'W':/^(m|muži|muzi|muž|muz)$/.test(last)?'M':null;

@@ -116,7 +116,7 @@ const WOD=[
 $('wod').innerHTML=WOD.map(s=>'<div><span class="L">'+s[0]+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><em>'+s[3]+'</em></div></div>').join('');
 let S=null,key='';
 const p2=n=>String(n).padStart(2,'0');
-const catOf=w=>{const c=[...new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat))];return c.length===1?(c[0]==='W'?'Ženy':'Muži'):c.length?'Mix':''};
+const catOf=w=>{const c=[...new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat))];return c.length===1?(c[0]==='W'?'Ženy':c[0]==='M'?'Muži':''):c.length?'Mix':''};
 const names=w=>{const L=S.athletes.filter(a=>a.wave===w).sort((p,q)=>p.lane-q.lane);return L.length?'<ul class="names">'+L.map(a=>'<li><i>D'+a.lane+'</i><span><small>'+a.no+'</small>'+esc(a.name)+'</span></li>').join('')+'</ul>':''};
 function draw(){
   if(!S)return;

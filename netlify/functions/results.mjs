@@ -40,7 +40,7 @@ export default async (req) => {
     if (!list || list.length > 200) return json({ error: "Soupiska chybí nebo je moc dlouhá." }, 400);
     const seen = new Set();
     for (const a of list) {
-      if (!int(a.no, 1, 9999) || typeof a.name !== "string" || !["W", "M"].includes(a.cat) || !int(a.wave, 1, 99) || !int(a.lane, 1, 8))
+      if (!int(a.no, 1, 9999) || typeof a.name !== "string" || !["W", "M", "X"].includes(a.cat) || !int(a.wave, 1, 99) || !int(a.lane, 1, 8))
         return json({ error: `Chybný řádek soupisky: ${JSON.stringify(a)}` }, 400);
       if (seen.has(a.no)) return json({ error: `Startovní číslo ${a.no} je v soupisce dvakrát.` }, 400);
       seen.add(a.no);
@@ -50,9 +50,17 @@ export default async (req) => {
   } else if (body.action === "wave") {
     const e = body.entries;
     if (!e || typeof e !== "object") return json({ error: "Chybí výsledky vlny." }, 400);
+    /* oprava jména a kategorie přímo při zápisu vlny (lidé bez přihlášení) */
+    const ppl = body.people && typeof body.people === "object" ? body.people : {};
+    for (const [no, p] of Object.entries(ppl)) {
+      const a = s.athletes.find((x) => x.no === +no);
+      if (!a || !p || typeof p.name !== "string" || !["W", "M", "X"].includes(p.cat)) return json({ error: `Chybné údaje atleta ${no}.` }, 400);
+      a.name = p.name.trim().slice(0, 60); a.cat = p.cat;
+    }
     for (const [no, r] of Object.entries(e)) {
       if (!s.athletes.some((a) => a.no === +no)) return json({ error: `Atlet ${no} není v soupisce.` }, 400);
       if (r === null) { delete s.scores[no]; continue; }
+      if (r === "dns") { s.scores[no] = "dns"; continue; }
       if (!Array.isArray(r) || r.length !== 5 || !r.every((x) => x && int(x.k, 0, 200) && int(x.x, 0, 200)))
         return json({ error: `Chybné skóre u atleta ${no}.` }, 400);
       s.scores[no] = r.map((x) => ({ k: x.k, x: x.x }));

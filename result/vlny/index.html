@@ -67,7 +67,7 @@ tr.free td{color:#aaa}
     return h+'</table></div>'};
   const catOf=w=>{const c=new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat));return c.size>1?'X':[...c][0]};
   let h='';
-  [['W','Ženy'],['M','Muži'],['X','Smíšené vlny']].forEach(([c,l])=>{const ws=W.filter(w=>catOf(w)===c);if(!ws.length)return;
+  [['W','Ženy'],['M','Muži'],['X','Další vlny']].forEach(([c,l])=>{const ws=W.filter(w=>catOf(w)===c);if(!ws.length)return;
     const n=S.athletes.filter(a=>ws.includes(a.wave)).length;
     h+='<h2>'+l+'<span>'+n+' atletů · vlny '+ws[0]+(ws.length>1?'–'+ws[ws.length-1]:'')+'</span></h2><div class="grid">'+ws.map(block).join('')+'</div>'});
   $('out').innerHTML=h;

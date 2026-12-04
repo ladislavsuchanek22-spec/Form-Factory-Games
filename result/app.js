@@ -13,7 +13,7 @@ window.HG = (function () {
 
   /* body za stanoviště = 100 × (N − pořadí) / (N − 1); shoda = průměrné pořadí; při shodě celku rozhoduje E, pak C */
   function rank(state, cat) {
-    const L = state.athletes.filter((a) => a.cat === cat);
+    const L = state.athletes.filter((a) => a.cat === cat && !(state.dns && state.dns[a.no]));
     const done = L.filter((a) => state.scores[a.no]);
     const N = done.length;
     const pts = new Map(done.map((a) => [a.no, [0, 0, 0, 0, 0]]));
@@ -61,6 +61,8 @@ window.HG = (function () {
 
   /* rozdíl hodin TV a serveru, aby všechny obrazovky ukazovaly stejný čas */
   let skew = 0;
+  /* atlet zapsaný jen číslem (přišel bez přihlášení) */
+  const norm = (j) => { (j.athletes || []).forEach((a) => { if (!a.name) { a.anon = true; a.name = 'bez jména'; } }); j.dns = {}; for (const k of Object.keys(j.scores || {})) if (j.scores[k] === 'dns') { j.dns[k] = 1; delete j.scores[k]; } return j; };
   async function load() {
     const t1 = Date.now();
     const r = await fetch('/api/results', { cache: 'no-store' });
@@ -68,8 +70,7 @@ window.HG = (function () {
     const j = await r.json();
     if (j.now) skew = j.now - (t1 + Date.now()) / 2;
     /* atlet zapsaný jen číslem (přišel bez přihlášení) */
-    (j.athletes || []).forEach((a) => { if (!a.name) { a.anon = true; a.name = 'bez jména'; } });
-    return j;
+    return norm(j);
   }
   const now = () => Date.now() + skew;
 
@@ -103,5 +104,5 @@ window.HG = (function () {
     for (let w = 1; w <= W && room(); w++) for (let d = 1; d <= 4 && room(); d++) if (!A.some((a) => a.wave === w && a.lane === d)) { const c = [...new Set(A.filter((a) => a.wave === w).map((a) => a.cat))]; out.push({ no: next(), wave: w, lane: d, cat: c.length === 1 ? c[0] : null }); }
     for (let w = W + 1; room(); w++) for (let d = 1; d <= 4 && room(); d++) out.push({ no: next(), wave: w, lane: d, cat: null });
     return out; };
-  return { reserve, cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
+  return { norm, reserve, cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
 })();
