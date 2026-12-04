@@ -63,7 +63,11 @@ thead th.cap{font:700 5pt/1.15 var(--f);letter-spacing:.1em;text-transform:upper
 tr.sub th{font:700 4.8pt/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:1mm 1.2mm;background:var(--soft);text-align:left}
 tr.sub th.x{text-align:center}
 tbody td{padding:0 1.2mm;vertical-align:middle}
-td.k{background:repeating-linear-gradient(90deg,transparent 0 6mm,#E6E6E6 6mm 6.25mm)}
+td.k{padding:1mm .8mm!important}
+.rb{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:.7mm;height:100%;min-height:12mm}
+.rb span{border:.9px solid #9a9a9a;border-radius:0 1.4mm 1.4mm 1.4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 6.4pt/1 var(--f);font-variant-numeric:tabular-nums;color:#222}
+.rb span b{font:700 5.6pt/1 var(--f)}
+.rb span i{font-style:normal;font-weight:400;font-size:4.8pt;line-height:1.1;color:#666;border-top:.5px solid #bbb;padding-top:.2mm;margin-top:.2mm}
 .lane-l{border-left:2px solid #000!important}
 .lane-r{border-right:2px solid #000!important}
 tbody tr:last-child td.k,tbody tr:last-child td.x{border-bottom:2px solid #000}
@@ -93,16 +97,20 @@ td.st em{display:block;font:700 5.8pt/1.2 var(--f);font-style:normal;margin-top:
 (function(){
 const ST=[['A','SkiErg / Wall balls','kalorie + opakování','1 kolo = Ž 25 · M 27'],['B','Echo Bike / Snatch','kalorie + opakování','1 kolo = Ž 22 · M 25'],['C','Sled push / pull','úseky po 12,5 m','1 kolo = 2 úseky'],['D','RowErg / Burpees','kalorie + opakování','1 kolo = Ž 25 · M 27'],['E','Shuttle / Lunges','úseky po 12,5 m','1 kolo = 8 úseků']];
 const esc=HG.esc,q=new URLSearchParams(location.search);
+/* políčka kol: v každém je součet opakování po tomto kole; judge přeškrtne každé hotové kolo */
+function boxes(si,cat){const v=HG.ST[si].v;let h='<div class="rb">';
+  for(let n=1;n<=10;n++)h+='<span>'+(cat==='W'||cat==='M'||v.W===v.M?(n*v[cat==='M'?'M':'W']):'<b>'+n*v.W+'</b><i>'+n*v.M+'</i>')+'</span>';
+  return h+'</div>'}
 function card(o){
   const L=o.lanes;
   const lanes=L.map((l,i)=>'<th class="lane" colspan="2"><div class="lh"><b>Dráha '+(i+1)+'</b><span class="cat"><span><i class="box">'+(l.cat==='W'?'✕':'')+'</i>Ž</span><span><i class="box">'+(l.cat==='M'?'✕':'')+'</i>M</span></span></div><div class="lf"><div><small>Číslo</small><span class="v'+(l.free?' free':'')+'">'+(l.no||'')+'</span></div><div><small>Jméno</small>'+(l.free?'<span class="v free">'+(l.res?'rezerva':'volno')+'</span>':'<span class="v'+(!l.name||l.anon?'':l.name.length>20?' xs':l.name.length>13?' sm':'')+'">'+(l.anon?'':esc(l.name||''))+'</span>')+'</div></div></th>').join('');
-  const rows=ST.map(s=>'<tr><td class="st"><span class="l">'+s[0]+'</span><span class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small><em>'+s[3]+'</em></span></td>'+L.map(()=>'<td class="k lane-l"></td><td class="x lane-r"></td>').join('')+'<td></td></tr>').join('');
+  const rows=ST.map((s,si)=>'<tr><td class="st"><span class="l">'+s[0]+'</span><span class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small><em>'+s[3]+'</em></span></td>'+L.map(l=>'<td class="k lane-l">'+boxes(si,l.cat)+'</td><td class="x lane-r"></td>').join('')+'<td></td></tr>').join('');
   return '<section class="card"><div class="hd"><div class="lg">'+HG.LOGO+'<div class="by">BY <b>STR<i>2</i>G</b></div></div>'+
    '<div class="ttl"><b>Hybrid Games · Score card vlny</b><span>So 5. 12. 2026 · Form Factory Vinohradská · 1 judge na stanovišti</span></div>'+
    '<div class="bx"><small>Vlna</small><span class="v">'+(o.wave||'')+'</span></div><div class="bx t"><small>Start na A</small><span class="v">'+(o.time||'')+'</span></div></div>'+
    '<table><colgroup><col class="st">'+'<col class="k"><col class="x">'.repeat(4)+'<col class="j"></colgroup><thead><tr><th class="cap">Stanoviště<br>a hodnota kola</th>'+lanes+'<th class="cap" style="text-align:center">Judge</th></tr>'+
-   '<tr class="sub"><th></th>'+L.map(()=>'<th class="lane-l">Kola · čárky</th><th class="x lane-r">Navíc</th>').join('')+'<th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
-   '<div class="ft"><p class="rule"><b>Judge:</b> čárka za každé hotové kolo. Po signálu zapiš do „Navíc“, co atlet stihl v rozjetém kole, a dej iniciály. Kartu předej s vlnou dál. Skóre dopočítá zapisovatel.</p>'+
+   '<tr class="sub"><th></th>'+L.map(l=>'<th class="lane-l">Kola · přeškrtni hotové'+(l.cat==='W'||l.cat==='M'?'':' · nahoře Ž, dole M')+'</th><th class="x lane-r">Navíc</th>').join('')+'<th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div class="ft"><p class="rule"><b>Judge:</b> přeškrtni každé hotové kolo (číslo = součet opakování). Po signálu zapiš do „Navíc“ opakování z rozjetého kola a dej iniciály. Kartu předej s vlnou dál. Skóre dopočítá zapisovatel.</p>'+
    L.map((l,i)=>'<div class="sig"><small>Podpis · dráha '+(i+1)+'</small></div>').join('')+'<div class="ok"><small>Zapsáno</small><span class="box"></span>v systému</div></div></section>';
 }
 function render(list){
