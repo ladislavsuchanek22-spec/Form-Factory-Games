@@ -9,6 +9,13 @@
 <meta property="og:title" content="Form Factory Hybrid Games · odpočet">
 <meta property="og:description" content="Sobota 5. 12. 2026, 9:30, Form Factory Vinohradská. Odpočet do startu a živá časomíra.">
 <link rel="icon" href="/favicon.png">
+<link rel="manifest" href="/result/app/odpocet.webmanifest">
+<link rel="apple-touch-icon" href="/result/app/odpocet-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HG odpočet">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&family=Barlow+Condensed:ital,wght@1,900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -148,6 +155,11 @@ function draw(){
 async function tick(){try{S=await HG.load()}catch(e){}}
 setInterval(draw,250);setInterval(tick,5000);tick().then(draw);
 })();
+</script>
+<script>
+/* obrazovka nezhasne, dokud je stránka otevřená (TV, tablet) */
+(function(){let l=null;async function k(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!l){l=await navigator.wakeLock.request('screen');l.addEventListener('release',()=>{l=null})}}catch(e){}}
+k();document.addEventListener('visibilitychange',k);addEventListener('click',k,{once:true});addEventListener('touchend',k,{once:true})})();
 </script>
 </body>
 </html>

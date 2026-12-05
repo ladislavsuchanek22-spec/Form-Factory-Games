@@ -1,0 +1,29 @@
+{
+ "name": "Hybrid Games · TV časomíra",
+ "short_name": "TV časomíra",
+ "start_url": "/result/tv/",
+ "scope": "/result/tv/",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "lang": "cs",
+ "icons": [
+  {
+   "src": "/result/app/tv-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/result/app/tv-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/result/app/tv-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
