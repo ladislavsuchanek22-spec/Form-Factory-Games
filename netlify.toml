@@ -64,3 +64,8 @@
   from = "/countdown"
   to = "/result/odpocet/"
   status = 301
+
+[[headers]]
+  for = "/result/app/*.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
