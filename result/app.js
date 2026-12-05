@@ -3,13 +3,13 @@ window.HG = (function () {
   const ST = [
     { k: 'A', n: 'SkiErg / Wall balls', v: { W: 25, M: 27 } },
     { k: 'B', n: 'Echo Bike / Snatch', v: { W: 22, M: 25 } },
-    { k: 'C', n: 'Sled push / pull', v: { W: 2, M: 2 } },
+    { k: 'C', n: 'Sled push / pull', v: { W: 25, M: 25 }, m: 1 },
     { k: 'D', n: 'RowErg / Burpees', v: { W: 25, M: 27 } },
-    { k: 'E', n: 'Shuttle / Lunges', v: { W: 8, M: 8 } }
+    { k: 'E', n: 'Shuttle / Lunges', v: { W: 100, M: 100 }, m: 1 }
   ];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f1 = (n) => (Math.round(n * 10) / 10).toLocaleString('cs-CZ', { maximumFractionDigits: 1 });
-  const score = (a, r, i) => r[i].k * ST[i].v[a.cat] + r[i].x;
+  const score = (a, r, i) => Math.round((r[i].k * ST[i].v[a.cat] + r[i].x) * 10) / 10;
 
   /* body za stanoviště = 100 × (N − pořadí) / (N − 1); shoda = průměrné pořadí; při shodě celku rozhoduje E, pak C */
   function rank(state, cat) {

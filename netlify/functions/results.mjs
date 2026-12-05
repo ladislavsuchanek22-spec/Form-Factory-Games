@@ -61,9 +61,9 @@ export default async (req) => {
       if (!s.athletes.some((a) => a.no === +no)) return json({ error: `Atlet ${no} není v soupisce.` }, 400);
       if (r === null) { delete s.scores[no]; continue; }
       if (r === "dns") { s.scores[no] = "dns"; continue; }
-      if (!Array.isArray(r) || r.length !== 5 || !r.every((x) => x && int(x.k, 0, 200) && int(x.x, 0, 200)))
+      if (!Array.isArray(r) || r.length !== 5 || !r.every((x) => x && int(x.k, 0, 200) && typeof x.x === "number" && Number.isFinite(x.x) && x.x >= 0 && x.x <= 200))
         return json({ error: `Chybné skóre u atleta ${no}.` }, 400);
-      s.scores[no] = r.map((x) => ({ k: x.k, x: x.x }));
+      s.scores[no] = r.map((x) => ({ k: x.k, x: Math.round(x.x * 10) / 10 }));
     }
     s.lastWave = int(body.wave, 1, 99) ? body.wave : s.lastWave;
   } else if (body.action === "timer") {
