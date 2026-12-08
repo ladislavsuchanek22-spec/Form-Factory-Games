@@ -605,3 +605,49 @@ wv_lead='In Brünn laufen Heats zu zweit, in Ostrava zu dritt. Alle starten auf 
 wv_note='Heat 1 ist in Minute 26 fertig. Brünn: 26 Plätze, 13 Heats zu zweit, der letzte startet um 10:36 und ist um 11:02 fertig. Ostrava: 30 Plätze, 10 Heats zu dritt, der letzte startet um 10:19:30 und ist um 10:45:30 fertig.',
 s4='Alle 5:30 ein neuer Heat. Brünn 13 Heats zu zweit (bis 11:02), Ostrava 10 Heats zu dritt (bis 10:46).',
 )
+
+# --- Praha VOL 2: workouty zveřejněné 8. 12. 2026, finále v den závodu ---
+T['cz'].update(
+p2_h='Tři workouty. Pak finále.',
+p2_lead='Všichni jedou tři workouty, body se sčítají jako na VOL 1. Nejlepší čtyři ženy a čtyři muži jdou do finále. Zátěže: ženy / muži.',
+p2_fk='Finále · top 4 ženy a top 4 muži', p2_fh='Tajný workout', p2_fp='Finálový workout zveřejníme až v den závodu. Dvě vlny, nejdřív ženy, pak muži.', p2_fs='Stay tuned',
+p2_note='Vlny po čtyřech, 60 míst, startovné 549 Kč. Celodenní akce 9:00–16:00 s občerstvením, jídlem a zázemím na regeneraci. Přesný časový rozpis vln pošleme po registraci.',
+zp_st='Workouty venku · finále v den závodu',
+zp_p='Nový formát: tři workouty a finále pro top 4. Celodenní akce s občerstvením, jídlem a zázemím pro atlety na regeneraci a odpočinek.',
+a7='Tři workouty pro všechny (for time s limitem 10 min, AMRAP 7 min, for time s limitem 12 min) a finále pro nejlepší čtyři ženy a čtyři muži. Workouty najdeš v sekci Praha VOL 2, finálový workout zveřejníme až v den závodu. Celodenní akce s občerstvením, jídlem a zázemím pro regeneraci.',
+hero_lead='Po prosincové premiéře v Praze jedeme dál. Brno a Ostrava dostanou svůj VOL 1 ve stejném stylu: pět stanovišť, čtyři minuty na každém, malé vlny. Praha VOL 2 pojede celý den v novém formátu: tři workouty a finále pro nejlepší čtyři.',
+pg_note='Program končí ve 12:00. Kdo nezávodí, může přijít fandit. Praha VOL 2 má vlastní celodenní program 9:00–16:00.',
+)
+T['en'].update(
+p2_h='Three workouts. Then a final.',
+p2_lead='Everyone races three workouts, points add up like at VOL 1. The top four women and top four men go to the final. Loads: women / men.',
+p2_fk='Final · top 4 women and top 4 men', p2_fh='Secret workout', p2_fp='The final workout is revealed on race day. Two heats, women first, then men.', p2_fs='Stay tuned',
+p2_note='Heats of four, 60 spots, entry CZK 549. Full-day event 9:00–16:00 with snacks, food and a recovery area. Exact heat times by email after registration.',
+zp_st='Workouts out · final revealed on race day',
+zp_p='New format: three workouts and a final for the top 4. A full-day event with snacks, food and an athlete area for recovery and rest.',
+a7='Three workouts for everyone (for time with a 10 min cap, AMRAP 7 min, for time with a 12 min cap) and a final for the top four women and men. The workouts are in the Prague VOL 2 section; the final workout is revealed on race day. Full-day event with snacks, food and a recovery area.',
+hero_lead='After the December premiere in Prague, we keep going. Brno and Ostrava get their VOL 1 in the same style: five stations, four minutes on each, small heats. Prague VOL 2 runs all day in a new format: three workouts and a final for the top four.',
+pg_note='The programme ends at 12:00. Not racing? Come and cheer. Prague VOL 2 has its own full-day schedule, 9:00–16:00.',
+)
+T['pl'].update(
+p2_h='Trzy workouty. Potem finał.',
+p2_lead='Wszyscy robią trzy workouty, punkty sumują się jak na VOL 1. Cztery najlepsze kobiety i czterech najlepszych mężczyzn wchodzi do finału. Obciążenia: kobiety / mężczyźni.',
+p2_fk='Finał · top 4 kobiety i top 4 mężczyźni', p2_fh='Tajny workout', p2_fp='Workout finałowy ujawnimy w dniu zawodów. Dwie serie, najpierw kobiety, potem mężczyźni.', p2_fs='Stay tuned',
+p2_note='Serie po cztery osoby, 60 miejsc, wpisowe 549 CZK. Całodniowe wydarzenie 9:00–16:00 z przekąskami, jedzeniem i strefą regeneracji. Dokładne godziny serii wyślemy po rejestracji.',
+zp_st='Workouty opublikowane · finał w dniu zawodów',
+zp_p='Nowy format: trzy workouty i finał dla top 4. Całodniowe wydarzenie z przekąskami, jedzeniem i strefą dla zawodników do regeneracji i odpoczynku.',
+a7='Trzy workouty dla wszystkich (for time z limitem 10 min, AMRAP 7 min, for time z limitem 12 min) i finał dla czterech najlepszych kobiet i mężczyzn. Workouty znajdziesz w sekcji Praga VOL 2, workout finałowy ujawnimy w dniu zawodów. Całodniowe wydarzenie z przekąskami, jedzeniem i strefą regeneracji.',
+hero_lead='Po grudniowej premierze w Pradze jedziemy dalej. Brno i Ostrawa dostają swój VOL 1 w tym samym stylu: pięć stanowisk, cztery minuty na każdym, małe serie. Praga VOL 2 to cały dzień w nowym formacie: trzy workouty i finał dla najlepszej czwórki.',
+pg_note='Program kończy się o 12:00. Nie startujesz? Przyjdź kibicować. Praga VOL 2 ma własny całodniowy program 9:00–16:00.',
+)
+T['de'].update(
+p2_h='Drei Workouts. Dann das Finale.',
+p2_lead='Alle absolvieren drei Workouts, die Punkte werden wie bei VOL 1 addiert. Die besten vier Frauen und vier Männer kommen ins Finale. Gewichte: Frauen / Männer.',
+p2_fk='Finale · Top 4 Frauen und Top 4 Männer', p2_fh='Geheimes Workout', p2_fp='Das Finalworkout verraten wir erst am Wettkampftag. Zwei Heats, zuerst Frauen, dann Männer.', p2_fs='Stay tuned',
+p2_note='Heats zu viert, 60 Plätze, Startgebühr 549 CZK. Ganztägig 9:00–16:00 mit Snacks, Essen und Regenerationsbereich. Die genauen Heat-Zeiten schicken wir nach der Anmeldung.',
+zp_st='Workouts veröffentlicht · Finale am Wettkampftag',
+zp_p='Neues Format: drei Workouts und ein Finale für die Top 4. Ein ganzer Tag mit Snacks, Essen und einem Athletenbereich für Regeneration und Pause.',
+a7='Drei Workouts für alle (for time mit 10 min Zeitlimit, AMRAP 7 min, for time mit 12 min Zeitlimit) und ein Finale für die besten vier Frauen und Männer. Die Workouts findest du im Abschnitt Prag VOL 2, das Finalworkout verraten wir am Wettkampftag. Ganztägig mit Snacks, Essen und Regenerationsbereich.',
+hero_lead='Nach der Premiere im Dezember in Prag geht es weiter. Brünn und Ostrava bekommen ihr VOL 1 im selben Stil: fünf Stationen, vier Minuten pro Station, kleine Heats. Prag VOL 2 läuft den ganzen Tag in einem neuen Format: drei Workouts und ein Finale für die besten vier.',
+pg_note='Das Programm endet um 12:00. Du startest nicht? Komm zum Anfeuern. Prag VOL 2 hat ein eigenes Tagesprogramm von 9:00 bis 16:00.',
+)

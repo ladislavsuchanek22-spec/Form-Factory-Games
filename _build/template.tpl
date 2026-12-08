@@ -6,6 +6,7 @@
     </a>
     <ul>
       <li><a href="#zavody">${nav_zv}</a></li>
+      <li><a href="#praha-vol2">Praha VOL 2</a></li>
       <li><a href="#workouty">${nav_wo}</a></li>
             <li><a href="#vlny">${nav_wv}</a></li>
       <li><a href="#program">${nav_pg}</a></li>
@@ -89,6 +90,47 @@
         </article>
       </div>
       <p class="note arch">${ar_t} <a href="/result/">${ar_res} ›</a> <a href="/praha/vol1/">${ar_arch} ›</a></p>
+    </div>
+  </section>
+
+  <section class="alt" id="praha-vol2">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Praha · VOL 2 · ${hs1d}</p>
+        <h2>${p2_h}</h2>
+        <p class="lead">${p2_lead}</p>
+      </div>
+      <div class="races p2w">
+        <article class="race">
+          <span class="race-k">WOD 1</span>
+          <h3>For time</h3>
+          <p class="race-t">TC 10 min</p>
+          <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>25 m</b> Sled push</li><li><b>15</b> Burpees</li><li><b>10/15 cal</b> Row</li><li><b>12,5 m</b> Sled push</li><li><b>10</b> Burpees</li></ul>
+          <p class="race-f"><span>Sled 120/170 kg</span></p>
+        </article>
+        <article class="race">
+          <span class="race-k">WOD 2</span>
+          <h3>AMRAP</h3>
+          <p class="race-t">7 min</p>
+          <ul class="wl"><li><b>20/30 cal</b> Echo Bike</li><li><b>25 m</b> DB overhead walking lunges</li></ul>
+          <p class="race-f"><span>DB 7,5/12,5 kg</span></p>
+        </article>
+        <article class="race">
+          <span class="race-k">WOD 3</span>
+          <h3>For time</h3>
+          <p class="race-t">TC 12 min</p>
+          <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>20</b> Slamball squats</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
+          <p class="race-f"><span>KB 16/24 kg</span><span>Slamball 20/30 kg</span></p>
+        </article>
+        <article class="race race-hl">
+          <span class="race-k">${p2_fk}</span>
+          <h3>${p2_fh}</h3>
+          <p class="race-t">TC 10 min</p>
+          <p>${p2_fp}</p>
+          <p class="race-st">${p2_fs}</p>
+        </article>
+      </div>
+      <p class="note">${p2_note}</p>
     </div>
   </section>
 

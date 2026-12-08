@@ -737,6 +737,13 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 .race-hl .race-st{color:#FFF}
 .arch a{color:var(--fg);font-weight:700;margin-left:8px}
 .venue .ev-d a{color:var(--fg);font-weight:700;white-space:nowrap}
+
+.p2w{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.p2w{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.p2w{grid-template-columns:1fr}}
+.wl{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.wl li{font-size:16px;line-height:1.35;color:#DDD;padding-left:12px;border-left:3px solid var(--red,#C41D3E)}
+.wl b{color:var(--fg);font-family:var(--f-display)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#praha-vol2", "name": "Form Factory Hybrid Games Praha VOL 2", "description": "Form Factory Hybrid Games im Januar 2027: Prag VOL 2 (Sa. 23.1., Vinohradská), Brünn VOL 1 (So. 24.1., Campus) und Ostrava VOL 1 (So. 31.1., Hrabová). Einzelwettkampf, Frauen und Männer.", "url": "https://formfactorygames.cz/de/", "inLanguage": "de", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-23T09:00:00+01:00", "endDate": "2027-01-23T16:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 60, "offers": {"@type": "Offer", "price": "549", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/de/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#brno-vol1", "name": "Form Factory Hybrid Games Brno VOL 1", "description": "Form Factory Hybrid Games im Januar 2027: Prag VOL 2 (Sa. 23.1., Vinohradská), Brünn VOL 1 (So. 24.1., Campus) und Ostrava VOL 1 (So. 31.1., Hrabová). Einzelwettkampf, Frauen und Männer.", "url": "https://formfactorygames.cz/de/", "inLanguage": "de", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-24T09:00:00+01:00", "endDate": "2027-01-24T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 26, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/de/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Campus", "address": {"@type": "PostalAddress", "streetAddress": "Palachovo nám. 726/2", "postalCode": "625 00", "addressLocality": "Brno", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#ostrava-vol1", "name": "Form Factory Hybrid Games Ostrava VOL 1", "description": "Form Factory Hybrid Games im Januar 2027: Prag VOL 2 (Sa. 23.1., Vinohradská), Brünn VOL 1 (So. 24.1., Campus) und Ostrava VOL 1 (So. 31.1., Hrabová). Einzelwettkampf, Frauen und Männer.", "url": "https://formfactorygames.cz/de/", "inLanguage": "de", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-31T09:00:00+01:00", "endDate": "2027-01-31T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 30, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/de/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Hrabová", "address": {"@type": "PostalAddress", "streetAddress": "Krmelínská", "postalCode": "720 00", "addressLocality": "Ostrava-Hrabová", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
 </head>
@@ -749,6 +756,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </a>
     <ul>
       <li><a href="#zavody">Wettkämpfe</a></li>
+      <li><a href="#praha-vol2">Praha VOL 2</a></li>
       <li><a href="#workouty">Workout</a></li>
             <li><a href="#vlny">Heats</a></li>
       <li><a href="#program">Ablauf</a></li>
@@ -769,7 +777,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <div class="hero-main">
       <p class="when"><b>Prag 23.1. · Brünn 24.1. · Ostrava 31.1.2027</b> <span>·</span> <span>Frauen und Männer</span></p>
       <h1><span class="h1-s">Form Factory Hybrid</span><span class="h1-l">Games</span></h1>
-      <p class="lead">Nach der Premiere im Dezember in Prag geht es weiter. Brünn und Ostrava bekommen ihr VOL 1 im selben Stil: fünf Stationen, vier Minuten pro Station, kleine Heats. Prag VOL 2 läuft den ganzen Tag in einem neuen Format. Format und Standards veröffentlichen wir am 20. Dezember.</p>
+      <p class="lead">Nach der Premiere im Dezember in Prag geht es weiter. Brünn und Ostrava bekommen ihr VOL 1 im selben Stil: fünf Stationen, vier Minuten pro Station, kleine Heats. Prag VOL 2 läuft den ganzen Tag in einem neuen Format: drei Workouts und ein Finale für die besten vier.</p>
       <div class="hero-cta">
         <a class="btn btn-red" href="#zavody">Wettkampf wählen →</a>
         <a class="btn btn-ghost" href="#workouty">Was mich erwartet ›</a>
@@ -808,9 +816,9 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
           <h3>Samstag, 23.1.2027</h3>
           <p class="race-t">9:00–16:00</p>
           <p class="race-v"><b>Form Factory Vinohradská</b>Vinohradská 190, Prag 3</p>
-          <p>Neues Wettkampfformat und ein ganzer Tag. Snacks und Essen sowie ein Athletenbereich für Regeneration und Pause.</p>
+          <p>Neues Format: drei Workouts und ein Finale für die Top 4. Ein ganzer Tag mit Snacks, Essen und einem Athletenbereich für Regeneration und Pause.</p>
           <p class="race-f"><span>60 Plätze</span><span>549 CZK</span></p>
-          <p class="race-st">Format und Standards 20.12. · Stay tuned</p>
+          <p class="race-st">Workouts veröffentlicht · Finale am Wettkampftag</p>
         </article>
         <article class="race">
           <span class="race-k">Brno · VOL 1</span>
@@ -832,6 +840,47 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         </article>
       </div>
       <p class="note arch">Prag VOL 1 fand am Samstag, 5. Dezember 2026 statt. <a href="/result/">Endergebnisse ›</a> <a href="/praha/vol1/">Wettkampfarchiv (CZ) ›</a></p>
+    </div>
+  </section>
+
+  <section class="alt" id="praha-vol2">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Praha · VOL 2 · Samstag, 23.1.2027</p>
+        <h2>Drei Workouts. <strong>Dann das Finale.</strong></h2>
+        <p class="lead">Alle absolvieren drei Workouts, die Punkte werden wie bei VOL 1 addiert. Die besten vier Frauen und vier Männer kommen ins Finale. Gewichte: Frauen / Männer.</p>
+      </div>
+      <div class="races p2w">
+        <article class="race">
+          <span class="race-k">WOD 1</span>
+          <h3>For time</h3>
+          <p class="race-t">TC 10 min</p>
+          <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>25 m</b> Sled push</li><li><b>15</b> Burpees</li><li><b>10/15 cal</b> Row</li><li><b>12,5 m</b> Sled push</li><li><b>10</b> Burpees</li></ul>
+          <p class="race-f"><span>Sled 120/170 kg</span></p>
+        </article>
+        <article class="race">
+          <span class="race-k">WOD 2</span>
+          <h3>AMRAP</h3>
+          <p class="race-t">7 min</p>
+          <ul class="wl"><li><b>20/30 cal</b> Echo Bike</li><li><b>25 m</b> DB overhead walking lunges</li></ul>
+          <p class="race-f"><span>DB 7,5/12,5 kg</span></p>
+        </article>
+        <article class="race">
+          <span class="race-k">WOD 3</span>
+          <h3>For time</h3>
+          <p class="race-t">TC 12 min</p>
+          <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>20</b> Slamball squats</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
+          <p class="race-f"><span>KB 16/24 kg</span><span>Slamball 20/30 kg</span></p>
+        </article>
+        <article class="race race-hl">
+          <span class="race-k">Finale · Top 4 Frauen und Top 4 Männer</span>
+          <h3>Geheimes Workout</h3>
+          <p class="race-t">TC 10 min</p>
+          <p>Das Finalworkout verraten wir erst am Wettkampftag. Zwei Heats, zuerst Frauen, dann Männer.</p>
+          <p class="race-st">Stay tuned</p>
+        </article>
+      </div>
+      <p class="note">Heats zu viert, 60 Plätze, Startgebühr 549 CZK. Ganztägig 9:00–16:00 mit Snacks, Essen und Regenerationsbereich. Die genauen Heat-Zeiten schicken wir nach der Anmeldung.</p>
     </div>
   </section>
 
@@ -997,7 +1046,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
           <li><span class="t">11:05–11:15</span><div><b>Ergebnisse</b><p>Veröffentlichung der Wertung und 5 Minuten für Einsprüche.</p></div></li>
           <li class="key"><span class="t">11:15–11:25</span><div><b>Siegerehrung</b><p>Zwei Kategorien und ein gemeinsames Foto.</p></div></li>
         </ul>
-        <p class="note">Das Programm endet um 12:00. Du startest nicht? Komm zum Anfeuern. Prag VOL 2 hat ein eigenes Tagesprogramm von 9:00 bis 16:00, wir veröffentlichen es am 20. Dezember.</p>
+        <p class="note">Das Programm endet um 12:00. Du startest nicht? Komm zum Anfeuern. Prag VOL 2 hat ein eigenes Tagesprogramm von 9:00 bis 16:00.</p>
       </div>
     </div>
   </section>
@@ -1079,7 +1128,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <details><summary>Wann erfahre ich meinen Heat?</summary><p>Vor dem Wettkampf schicken wir dir Heat und Bahn per E-Mail. Deine genaue Zeit findest du dann im Abschnitt Heats.</p></details>
         <details><summary>Was soll ich mitbringen?</summary><p>Schuhe zum Laufen und für den Schlitten, etwas zu trinken, ein Handtuch und Wechselkleidung. Die Startnummer gibt es beim Check-in.</p></details>
         <details><summary>Wo sehe ich die Ergebnisse?</summary><p>Live-Wertung auf der Website per QR-Code beim Check-in und in der Halle. Endergebnisse nach der Siegerehrung.</p></details>
-        <details><summary>Welches Format hat Prag VOL 2?</summary><p>Ein anderes als VOL 1. Format und Standards veröffentlichen wir am 20. Dezember 2026. Es wird ein ganzer Tag mit Snacks, Essen und einem Athletenbereich für Regeneration und Pause. Stay tuned.</p></details>
+        <details><summary>Welches Format hat Prag VOL 2?</summary><p>Drei Workouts für alle (for time mit 10 min Zeitlimit, AMRAP 7 min, for time mit 12 min Zeitlimit) und ein Finale für die besten vier Frauen und Männer. Die Workouts findest du im Abschnitt Prag VOL 2, das Finalworkout verraten wir am Wettkampftag. Ganztägig mit Snacks, Essen und Regenerationsbereich.</p></details>
       </div>
     </div>
   </section>
