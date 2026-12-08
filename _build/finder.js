@@ -7,7 +7,7 @@
 
   /* Hybrid Challenge 5. 12. 2026: první vlna 9:30, nová vlna každých 5:30, 4:00 práce, call-up 6 min před startem */
   function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return pad(h)+':'+pad(m)+(x?':'+pad(x):'');}
-  var FIRST=9*3600+30*60, GAP=330, WORK=240, CALL=360, WAVES=8;
+  var FIRST=9*3600+30*60, GAP=330, WORK=240, CALL=360, WAVES=13;
 
   /* kdy startuju */
   document.querySelectorAll('.finder').forEach(function(f){

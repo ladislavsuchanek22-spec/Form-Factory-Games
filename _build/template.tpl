@@ -74,7 +74,7 @@
           <h3>${zb_date}</h3>
           <p class="race-t">9:00–12:00</p>
           <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
-          <p>${zv1_p}</p>
+          <p>${zb_p}</p>
           <p class="race-f"><span>26 ${z_spots}</span><span>${z1_fee}</span></p>
           <p class="race-st">${z_reg}</p>
         </article>
@@ -83,7 +83,7 @@
           <h3>${zo_date}</h3>
           <p class="race-t">9:00–12:00</p>
           <p class="race-v"><b>Form Factory Hrabová</b>Krmelínská, Ostrava-Hrabová</p>
-          <p>${zv1_p}</p>
+          <p>${zo_p}</p>
           <p class="race-f"><span>30 ${z_spots}</span><span>${z1_fee}</span></p>
           <p class="race-st">${z_reg}</p>
         </article>
@@ -211,7 +211,7 @@
             <label for="wave">${fd_wave}</label>
             <div class="ctl">
               <button type="button" class="wm" aria-label="−1">−</button>
-              <input id="wave" class="wi" type="number" min="1" max="8" value="1" inputmode="numeric">
+              <input id="wave" class="wi" type="number" min="1" max="13" value="1" inputmode="numeric">
               <button type="button" class="wp" aria-label="+1">+</button>
             </div>
           </div>
@@ -221,7 +221,6 @@
               <button type="button" data-lane="1" aria-pressed="true">1</button>
               <button type="button" data-lane="2" aria-pressed="false">2</button>
               <button type="button" data-lane="3" aria-pressed="false">3</button>
-              <button type="button" data-lane="4" aria-pressed="false">4</button>
             </div>
           </div>
           <small>${fd_small}</small>
@@ -250,10 +249,10 @@
           <li><span class="t">09:00</span><div><b>${s1h}</b><p>${s1}</p></div></li>
           <li><span class="t">09:10</span><div><b>Briefing</b><p>${s2}</p></div></li>
           <li><span class="t">09:15–09:30</span><div><b>${s3h}</b><p>${s3}</p></div></li>
-          <li class="key"><span class="t">09:30–10:35</span><div><b>Hybrid Games</b><p>${s4}</p></div></li>
+          <li class="key"><span class="t">09:30–11:02</span><div><b>Hybrid Games</b><p>${s4}</p></div></li>
           <li><span class="t">09:45–09:55</span><div><b>${s5h}</b><p>${s5}</p></div></li>
-          <li><span class="t">10:40–10:50</span><div><b>${s6h}</b><p>${s6}</p></div></li>
-          <li class="key"><span class="t">10:50–11:00</span><div><b>${s7h}</b><p>${s7}</p></div></li>
+          <li><span class="t">11:05–11:15</span><div><b>${s6h}</b><p>${s6}</p></div></li>
+          <li class="key"><span class="t">11:15–11:25</span><div><b>${s7h}</b><p>${s7}</p></div></li>
         </ul>
         <p class="note">${pg_note}</p>
       </div>
@@ -316,7 +315,7 @@
           <dl>
             <dt>09:00</dt><dd>${ven_r1}</dd>
             <dt>09:30</dt><dd>${ven_r2}</dd>
-            <dt>10:50</dt><dd>${ven_r3}</dd>
+            <dt>11:15</dt><dd>${ven_r3}</dd>
             <dt>12:00</dt><dd>${ven_r4}</dd>
           </dl>
         </div>

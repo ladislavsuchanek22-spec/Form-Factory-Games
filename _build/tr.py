@@ -559,3 +559,49 @@ cta_h='Drei Städte.<br>Wähl deinen Wettkampf.',
 cta_lead='Prag 23.1., Brünn 24.1., Ostrava 31.1. Die Anmeldelinks veröffentlichen wir hier und auf Instagram @hyroxprague. Du willst sofort einen Platz? Schreib uns.',
 cta_btn='Wettkampf wählen',
 )
+
+# --- Vlny: Brno po 2 (13 vln), Ostrava po 3 (10 vln) ---
+T['cz'].update(
+hero_lead='Po prosincové premiéře v Praze jedeme dál. Brno a Ostrava dostanou svůj VOL 1 ve stejném stylu: pět stanovišť, čtyři minuty na každém, malé vlny. Praha VOL 2 pojede celý den v novém formátu. Formát a standardy zveřejníme 20. 12.',
+zb_p='Hybrid Games jako na Praze VOL 1: 5 stanovišť A–E, 4:00 AMRAP, 1:30 přesun. Vlny po dvou.',
+zo_p='Hybrid Games jako na Praze VOL 1: 5 stanovišť A–E, 4:00 AMRAP, 1:30 přesun. Vlny po třech.',
+f_four='Brno 2 · Ostrava 3 ve vlně',
+wt_note='Hmotnost u sledu je včetně saní. Lunges se jdou se sandbagem, způsob nesení upřesníme v propozicích. Zátěže se na dráze nachystají podle kategorie. Výšku wall ball targetu a přesné standardy zveřejníme před závodem.',
+wv_h='Malé vlny. Každých 5:30.',
+wv_lead='V Brně jedou vlny po dvou, v Ostravě po třech. Všichni začínají na A, každý na své dráze, a číslo dráhy si drží celý workout. Další vlna nastupuje na A, jakmile předchozí odejde na B.',
+wv_note='Vlna 1 končí v 26. minutě. Brno: 26 míst, 13 vln po dvou, poslední startuje v 10:36 a dobíhá v 11:02. Ostrava: 30 míst, 10 vln po třech, poslední startuje v 10:19:30 a dobíhá v 10:45:30.',
+s4='Nová vlna každých 5:30. Brno 13 vln po dvou (do 11:02), Ostrava 10 vln po třech (do 10:46).',
+)
+T['en'].update(
+hero_lead='After the December premiere in Prague, we keep going. Brno and Ostrava get their VOL 1 in the same style: five stations, four minutes on each, small heats. Prague VOL 2 runs all day in a new format. Format and standards drop on 20 December.',
+zb_p='Hybrid Games like Prague VOL 1: 5 stations A–E, 4:00 AMRAP, 1:30 transition. Heats of two.',
+zo_p='Hybrid Games like Prague VOL 1: 5 stations A–E, 4:00 AMRAP, 1:30 transition. Heats of three.',
+f_four='Brno 2 · Ostrava 3 per heat',
+wt_note='Sled weight includes the sled. Lunges are done with a sandbag; how it is carried will be in the rulebook. Weights are set up in each lane by division. Wall ball target height and full standards will be published before the race.',
+wv_h='Small heats. Every 5:30.',
+wv_lead='Brno runs heats of two, Ostrava heats of three. Everyone starts on A, each in their own lane, and keeps that lane number for the whole workout. The next heat steps onto A as soon as the previous one moves to B.',
+wv_note='Heat 1 finishes at minute 26. Brno: 26 spots, 13 heats of two, the last starts at 10:36 and finishes at 11:02. Ostrava: 30 spots, 10 heats of three, the last starts at 10:19:30 and finishes at 10:45:30.',
+s4='A new heat every 5:30. Brno 13 heats of two (until 11:02), Ostrava 10 heats of three (until 10:46).',
+)
+T['pl'].update(
+hero_lead='Po grudniowej premierze w Pradze jedziemy dalej. Brno i Ostrawa dostają swój VOL 1 w tym samym stylu: pięć stanowisk, cztery minuty na każdym, małe serie. Praga VOL 2 to cały dzień w nowym formacie. Format i standardy opublikujemy 20 grudnia.',
+zb_p='Hybrid Games jak Praga VOL 1: 5 stanowisk A–E, 4:00 AMRAP, 1:30 przejście. Serie po dwie osoby.',
+zo_p='Hybrid Games jak Praga VOL 1: 5 stanowisk A–E, 4:00 AMRAP, 1:30 przejście. Serie po trzy osoby.',
+f_four='Brno 2 · Ostrawa 3 w serii',
+wt_note='Waga sań zawiera sanie. Wykroki robisz z sandbagiem, sposób noszenia podamy w regulaminie. Obciążenia na torze przygotujemy według kategorii. Wysokość celu do wall balls i pełne standardy opublikujemy przed zawodami.',
+wv_h='Małe serie. Co 5:30.',
+wv_lead='W Brnie serie po dwie osoby, w Ostrawie po trzy. Wszyscy zaczynają na A, każdy na swoim torze, i trzyma ten numer przez cały workout. Kolejna seria wchodzi na A, gdy poprzednia przechodzi na B.',
+wv_note='Seria 1 kończy w 26. minucie. Brno: 26 miejsc, 13 serii po dwie osoby, ostatnia startuje o 10:36 i kończy o 11:02. Ostrawa: 30 miejsc, 10 serii po trzy osoby, ostatnia startuje o 10:19:30 i kończy o 10:45:30.',
+s4='Nowa seria co 5:30. Brno 13 serii po dwie osoby (do 11:02), Ostrawa 10 serii po trzy (do 10:46).',
+)
+T['de'].update(
+hero_lead='Nach der Premiere im Dezember in Prag geht es weiter. Brünn und Ostrava bekommen ihr VOL 1 im selben Stil: fünf Stationen, vier Minuten pro Station, kleine Heats. Prag VOL 2 läuft den ganzen Tag in einem neuen Format. Format und Standards veröffentlichen wir am 20. Dezember.',
+zb_p='Hybrid Games wie Prag VOL 1: 5 Stationen A–E, 4:00 AMRAP, 1:30 Wechsel. Heats zu zweit.',
+zo_p='Hybrid Games wie Prag VOL 1: 5 Stationen A–E, 4:00 AMRAP, 1:30 Wechsel. Heats zu dritt.',
+f_four='Brünn 2 · Ostrava 3 pro Heat',
+wt_note='Das Schlittengewicht ist inklusive Schlitten. Lunges werden mit Sandbag gemacht, die Trageweise steht im Regelwerk. Die Gewichte werden auf jeder Bahn nach Kategorie vorbereitet. Wall-Ball-Zielhöhe und genaue Standards veröffentlichen wir vor dem Wettkampf.',
+wv_h='Kleine Heats. Alle 5:30.',
+wv_lead='In Brünn laufen Heats zu zweit, in Ostrava zu dritt. Alle starten auf A, jeder auf seiner Bahn, und behalten diese Bahnnummer das ganze Workout. Der nächste Heat geht auf A, sobald der vorherige auf B wechselt.',
+wv_note='Heat 1 ist in Minute 26 fertig. Brünn: 26 Plätze, 13 Heats zu zweit, der letzte startet um 10:36 und ist um 11:02 fertig. Ostrava: 30 Plätze, 10 Heats zu dritt, der letzte startet um 10:19:30 und ist um 10:45:30 fertig.',
+s4='Alle 5:30 ein neuer Heat. Brünn 13 Heats zu zweit (bis 11:02), Ostrava 10 Heats zu dritt (bis 10:46).',
+)
