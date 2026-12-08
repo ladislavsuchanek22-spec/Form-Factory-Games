@@ -3,14 +3,13 @@ window.HG = (function () {
   /* závody: každý má vlastní data na serveru (?ev=), počet drah a kapacitu */
   const EVENTS = {
     'praha-vol1': { city: 'Praha', vol: 'VOL 1', day: 'So 5. 12. 2026', date: 'Sobota 5. 12. 2026', place: 'Form Factory Vinohradská', lanes: 4, cap: 40, t0: '2026-12-05T09:30:00+01:00', base: '/result/', ro: true },
-    'brno-vol1': { city: 'Brno', vol: 'VOL 1', day: 'Ne 24. 1. 2027', date: 'Neděle 24. 1. 2027', place: 'Form Factory Campus', lanes: 2, cap: 26, t0: '2027-01-24T09:30:00+01:00', base: '/brno/vol1/' },
-    'ostrava-vol1': { city: 'Ostrava', vol: 'VOL 1', day: 'Ne 31. 1. 2027', date: 'Neděle 31. 1. 2027', place: 'Form Factory Hrabová', lanes: 3, cap: 30, t0: '2027-01-31T09:30:00+01:00', base: '/ostrava/vol1/' }
+    'brno-vol1': { city: 'Brno', vol: 'VOL 1', day: 'Ne 24. 1. 2027', date: 'Neděle 24. 1. 2027', place: 'Form Factory Campus', lanes: 2, cap: 26, t0: '2027-01-24T09:30:00+01:00', base: '/brno/vol1/' }
   };
   /* /brno/vol1/tv → brno-vol1 · /result/… → archiv Praha VOL 1 · krátké odkazy (/tv, /tv2, /vlny, /odpocet) → nejbližší nadcházející závod */
   const evOf = () => {
     const q = new URLSearchParams(location.search).get('ev');
     if (q && EVENTS[q]) return q;
-    const m = location.pathname.match(/^\/(praha|brno|ostrava)\/(vol\d+)\//);
+    const m = location.pathname.match(/^\/(praha|brno)\/(vol\d+)\//);
     if (m && EVENTS[m[1] + '-' + m[2]]) return m[1] + '-' + m[2];
     if (/^\/result\//.test(location.pathname)) return 'praha-vol1';
     const live = Object.keys(EVENTS).filter((k) => !EVENTS[k].ro).sort((a, b) => Date.parse(EVENTS[a].t0) - Date.parse(EVENTS[b].t0));

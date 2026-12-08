@@ -75,7 +75,7 @@
   to = "/result/index.html"
   status = 200
 
-# stránky závodů: /brno/vol1/tv, /ostrava/vol1/zapis … (stejné nástroje, vlastní data podle adresy)
+# stránky závodů: /brno/vol1/tv, /brno/vol1/zapis … (stejné nástroje, vlastní data podle adresy)
 [[redirects]]
   from = "/brno/vol1/tv"
   to = "/result/tv/index.html"
@@ -140,77 +140,9 @@
   from = "/brno/vol1/"
   to = "/brno/vol1/vysledky/"
   status = 302
-[[redirects]]
-  from = "/ostrava/vol1/tv"
-  to = "/result/tv/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/tv/*"
-  to = "/result/tv/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/tv2"
-  to = "/result/tv2/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/tv2/*"
-  to = "/result/tv2/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/vlny"
-  to = "/result/vlny/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/vlny/*"
-  to = "/result/vlny/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/odpocet"
-  to = "/result/odpocet/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/odpocet/*"
-  to = "/result/odpocet/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/karty"
-  to = "/result/karty/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/karty/*"
-  to = "/result/karty/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/zapis"
-  to = "/result/zapis/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/zapis/*"
-  to = "/result/zapis/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/vysledky"
-  to = "/result/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1/vysledky/*"
-  to = "/result/index.html"
-  status = 200
-[[redirects]]
-  from = "/ostrava/vol1"
-  to = "/ostrava/vol1/vysledky/"
-  status = 302
-[[redirects]]
-  from = "/ostrava/vol1/"
-  to = "/ostrava/vol1/vysledky/"
-  status = 302
 
 [[headers]]
   for = "/brno/*"
-  [headers.values]
-    Cache-Control = "no-cache, must-revalidate"
-[[headers]]
-  for = "/ostrava/*"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
@@ -221,9 +153,5 @@
 
 [[headers]]
   for = "/brno/vol1/app/*"
-  [headers.values]
-    Content-Type = "application/manifest+json; charset=utf-8"
-[[headers]]
-  for = "/ostrava/vol1/app/*"
   [headers.values]
     Content-Type = "application/manifest+json; charset=utf-8"

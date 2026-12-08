@@ -7,8 +7,7 @@ import { getStore } from "@netlify/blobs";
 // Každý závod má vlastní data (?ev=…). Praha VOL 1 zůstává pod původním klíčem "state" a je jen pro čtení (archiv).
 const EVENTS = {
   "praha-vol1": { key: "state", t0: "2026-12-05T09:30:00+01:00", ro: true },
-  "brno-vol1": { key: "state:brno-vol1", t0: "2027-01-24T09:30:00+01:00" },
-  "ostrava-vol1": { key: "state:ostrava-vol1", t0: "2027-01-31T09:30:00+01:00" },
+  "brno-vol1": { key: "state:brno-vol1", t0: "2027-01-24T09:30:00+01:00" }
 };
 const DEFAULT_EV = "praha-vol1";
 const json = (o, status = 200) =>

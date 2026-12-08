@@ -710,3 +710,5 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 .wl{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
 .wl li{font-size:16px;line-height:1.35;color:#DDD;padding-left:12px;border-left:3px solid var(--red,#C41D3E)}
 .wl b{color:var(--fg);font-family:var(--f-display)}
+.races2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.races2{grid-template-columns:1fr}}

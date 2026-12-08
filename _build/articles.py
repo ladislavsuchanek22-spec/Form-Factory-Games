@@ -14,9 +14,9 @@ ARTICLES = {
     "jak-se-pripravit": dict(
         draft=False,
         title="Jak se připravit na Form Factory Hybrid Games: 5 × 4 minuty",
-        desc="Form Factory Hybrid Games Brno a Ostrava VOL 1 (24. a 31. 1. 2027): jak se připravit. Pět stanovišť po 4 minutách, tempo, trénink na AMRAP, sled a shuttle runy a co v den závodu.",
+        desc="Form Factory Hybrid Games Brno VOL 1 (24. 1. 2027): jak se připravit. Pět stanovišť po 4 minutách, tempo, trénink na AMRAP, sled a shuttle runy a co v den závodu.",
         h1="Jak se připravit na Form Factory Hybrid Games",
-        lead="Pět stanovišť, na každém čtyři minuty naplno. Hybrid Games netestují jeden maximální výkon, ale jestli udržíš tempo i na pátém stanovišti. Tenhle formát jedou Brno (24. 1.) a Ostrava (31. 1.). Tady je, jak se na to připravit.",
+        lead="Pět stanovišť, na každém čtyři minuty naplno. Hybrid Games netestují jeden maximální výkon, ale jestli udržíš tempo i na pátém stanovišti. Tenhle formát jede Brno VOL 1 (24. 1.). Tady je, jak se na to připravit.",
         body="""
 <h2>Co tě čeká</h2>
 <p>Jedeš stanoviště A až E. Na každém je AMRAP na 4:00: opakuješ dvojici cviků dokola, dokud nezazní signál. Pak máš 1:30 na zápis a přesun. Celý workout ti zabere 26 minut.</p>
@@ -57,8 +57,8 @@ ARTICLES = {
 <p>Lekce ve <a href="https://www.formfactory.cz/">Form Factory</a> jsou přesně ten typ tréninku: stanice, intervaly a práce pod únavou. Individuální přípravu nabízí <a href="https://www.ladislavsuchanek.cz/kontakt/">Ladislav Suchánek</a>.</p>
 """,
         faq=[
-            ("Kdy a kde jsou Form Factory Hybrid Games?", "Praha VOL 2 v sobotu 23. 1. 2027 ve Form Factory Vinohradská (9:00–16:00), Brno VOL 1 v neděli 24. 1. ve Form Factory Campus a Ostrava VOL 1 v neděli 31. 1. ve Form Factory Hrabová (obojí 9:00–12:00)."),
-            ("Jaký workout je na Form Factory Hybrid Games?", "V Brně a Ostravě jeden workout: pět stanovišť po 4 minutách AMRAP (SkiErg a wall balls, Echo Bike a DB snatch, sled push a pull, veslo a burpees, shuttle runy a lunges se sandbagem). Mezi stanovišti je 1:30 na přesun."),
+            ("Kdy a kde jsou Form Factory Hybrid Games?", "Praha VOL 2 v sobotu 23. 1. 2027 ve Form Factory Vinohradská (9:00–16:00), Brno VOL 1 v neděli 24. 1. ve Form Factory Campus (9:00–12:00)."),
+            ("Jaký workout je na Form Factory Hybrid Games?", "V Brně jeden workout: pět stanovišť po 4 minutách AMRAP (SkiErg a wall balls, Echo Bike a DB snatch, sled push a pull, veslo a burpees, shuttle runy a lunges se sandbagem). Mezi stanovišti je 1:30 na přesun."),
             ("Jak se na Hybrid Games připravit?", "Udělej jednu simulaci 5 × 4 minuty, natrénuj techniku DB snatche, burpees přes veslo a obrátek na shuttle runech a poslední týden uber objem."),
         ],
     ),

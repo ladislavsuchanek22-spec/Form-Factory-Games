@@ -51,8 +51,6 @@ EVENTS = [
      "Form Factory Vinohradská", "Vinohradská 190", "130 00", "Praha 3"),
     ("brno-vol1", "Form Factory Hybrid Games Brno VOL 1", "2027-01-24T09:00:00+01:00", "2027-01-24T12:00:00+01:00", 26, "349",
      "Form Factory Campus", "Palachovo nám. 726/2", "625 00", "Brno"),
-    ("ostrava-vol1", "Form Factory Hybrid Games Ostrava VOL 1", "2027-01-31T09:00:00+01:00", "2027-01-31T12:00:00+01:00", 30, "349",
-     "Form Factory Hrabová", "Krmelínská", "720 00", "Ostrava-Hrabová"),
 ]
 
 
