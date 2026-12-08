@@ -7,7 +7,7 @@
     <ul>
       <li><a href="#zavody">${nav_zv}</a></li>
       <li><a href="#praha-vol2">Praha VOL 2</a></li>
-      <li><a href="#workouty">${nav_wo}</a></li>
+      <li><a href="#workouty">Brno VOL 1</a></li>
             <li><a href="#vlny">${nav_wv}</a></li>
       <li><a href="#program">${nav_pg}</a></li>
       <li><a href="#priprava">${prep_eb}</a></li>
@@ -120,6 +120,16 @@
           <p>${p2_fp}</p>
           <p class="race-st">${p2_fs}</p>
         </article>
+      </div>
+      <div class="p2day">
+        <h3>${p2_dh}</h3>
+        <ol>
+          <li><span>9:00</span><b>${p2_d1}</b></li>
+          <li><span>${p2_t2}</span><b>${p2_d2}</b></li>
+          <li><span>${p2_t3}</span><b>${p2_d3}</b></li>
+          <li><span>${p2_t4}</span><b>${p2_d4}</b></li>
+          <li><span>16:00</span><b>${p2_d5}</b></li>
+        </ol>
       </div>
       <p class="note">${p2_note}</p>
     </div>

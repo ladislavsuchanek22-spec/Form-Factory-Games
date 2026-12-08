@@ -737,3 +737,9 @@ a3='Brünn 349 CZK, Prag VOL 2 549 CZK. Plätze: Prag 60, Brünn 26.',
 cta_h='Zwei Städte.<br>Wähl deinen Wettkampf.',
 cta_lead='Prag 23.1., Brünn 24.1. Die Anmeldelinks veröffentlichen wir hier und auf Instagram @hyroxprague. Du willst sofort einen Platz? Schreib uns.',
 )
+
+# --- Praha VOL 2: den v kostce ---
+T['cz'].update(p2_dh='Den v kostce · Praha VOL 2', p2_d1='Check-in, briefing, rozcvička', p2_t2='Dopoledne', p2_d2='WOD 1 a WOD 2 ve vlnách po čtyřech', p2_t3='Odpoledne', p2_d3='WOD 3, mezi workouty jídlo a regenerace', p2_t4='Finále', p2_d4='Top 4 ženy a top 4 muži, workout odhalíme na místě', p2_d5='Vyhlášení a konec')
+T['en'].update(p2_dh='The day at a glance · Prague VOL 2', p2_d1='Check-in, briefing, warm-up', p2_t2='Morning', p2_d2='WOD 1 and WOD 2 in heats of four', p2_t3='Afternoon', p2_d3='WOD 3, food and recovery between workouts', p2_t4='Final', p2_d4='Top 4 women and top 4 men, workout revealed on the spot', p2_d5='Awards and wrap-up')
+T['pl'].update(p2_dh='Dzień w skrócie · Praga VOL 2', p2_d1='Check-in, odprawa, rozgrzewka', p2_t2='Rano', p2_d2='WOD 1 i WOD 2 w seriach po cztery osoby', p2_t3='Po południu', p2_d3='WOD 3, między workoutami jedzenie i regeneracja', p2_t4='Finał', p2_d4='Top 4 kobiety i top 4 mężczyźni, workout ujawnimy na miejscu', p2_d5='Dekoracja i koniec')
+T['de'].update(p2_dh='Der Tag im Überblick · Prag VOL 2', p2_d1='Check-in, Briefing, Warm-up', p2_t2='Vormittag', p2_d2='WOD 1 und WOD 2 in Heats zu viert', p2_t3='Nachmittag', p2_d3='WOD 3, dazwischen Essen und Regeneration', p2_t4='Finale', p2_d4='Top 4 Frauen und Top 4 Männer, Workout wird vor Ort verraten', p2_d5='Siegerehrung und Ende')
