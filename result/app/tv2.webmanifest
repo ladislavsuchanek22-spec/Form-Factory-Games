@@ -1,8 +1,8 @@
 {
  "name": "Hybrid Games · TV vlny",
  "short_name": "TV vlny",
- "start_url": "/result/tv2/",
- "scope": "/result/tv2/",
+ "start_url": "/tv2",
+ "scope": "/",
  "display": "fullscreen",
  "orientation": "landscape",
  "background_color": "#000000",

@@ -1,8 +1,8 @@
 {
  "name": "Hybrid Games · Zápis",
  "short_name": "HG zápis",
- "start_url": "/result/zapis/",
- "scope": "/result/zapis/",
+ "start_url": "/zapis",
+ "scope": "/",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#000000",

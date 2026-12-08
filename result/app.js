@@ -1,5 +1,39 @@
 /* Form Factory Hybrid Games · výpočet bodů a vykreslení výsledků (sdílí /result/ i /result/zapis/) */
 window.HG = (function () {
+  /* závody: každý má vlastní data na serveru (?ev=), počet drah a kapacitu */
+  const EVENTS = {
+    'praha-vol1': { city: 'Praha', vol: 'VOL 1', day: 'So 5. 12. 2026', date: 'Sobota 5. 12. 2026', place: 'Form Factory Vinohradská', lanes: 4, cap: 40, t0: '2026-12-05T09:30:00+01:00', base: '/result/', ro: true },
+    'brno-vol1': { city: 'Brno', vol: 'VOL 1', day: 'Ne 24. 1. 2027', date: 'Neděle 24. 1. 2027', place: 'Form Factory Campus', lanes: 2, cap: 26, t0: '2027-01-24T09:30:00+01:00', base: '/brno/vol1/' },
+    'ostrava-vol1': { city: 'Ostrava', vol: 'VOL 1', day: 'Ne 31. 1. 2027', date: 'Neděle 31. 1. 2027', place: 'Form Factory Hrabová', lanes: 3, cap: 30, t0: '2027-01-31T09:30:00+01:00', base: '/ostrava/vol1/' }
+  };
+  /* /brno/vol1/tv → brno-vol1 · /result/… → archiv Praha VOL 1 · krátké odkazy (/tv, /tv2, /vlny, /odpocet) → nejbližší nadcházející závod */
+  const evOf = () => {
+    const q = new URLSearchParams(location.search).get('ev');
+    if (q && EVENTS[q]) return q;
+    const m = location.pathname.match(/^\/(praha|brno|ostrava)\/(vol\d+)\//);
+    if (m && EVENTS[m[1] + '-' + m[2]]) return m[1] + '-' + m[2];
+    if (/^\/result\//.test(location.pathname)) return 'praha-vol1';
+    const live = Object.keys(EVENTS).filter((k) => !EVENTS[k].ro).sort((a, b) => Date.parse(EVENTS[a].t0) - Date.parse(EVENTS[b].t0));
+    return live.find((k) => Date.parse(EVENTS[k].t0) + 12 * 3600e3 > Date.now()) || live[live.length - 1] || 'praha-vol1';
+  };
+  const EV = evOf(), E = EVENTS[EV], LANES = E.lanes;
+  /* odkaz na stránku téhož závodu: link('tv'), link('vysledky') */
+  const link = (pg) => (E.base === '/result/' ? (pg === 'vysledky' ? '/result/' : '/result/' + pg + '/') : E.base + pg + '/');
+  const API = '/api/results?ev=' + EV;
+  /* odkazy /result/… v HTML přepíšu na stránky aktuálního závodu, data-e="city|vol|day|date|place" doplní údaje závodu */
+  /* aplikace na plochu: na adrese závodu (/brno/vol1/…) manifest téhož závodu */
+  if (location.pathname.indexOf(E.base) === 0 && E.base !== '/result/') {
+    const mf = document.querySelector('link[rel="manifest"]');
+    if (mf) mf.setAttribute('href', mf.getAttribute('href').replace('/result/app/', E.base + 'app/'));
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('a[href^="/result/"]').forEach((a) => {
+      const m = a.getAttribute('href').match(/^\/result\/([a-z0-9]*)\/?$/);
+      if (m && m[1] !== 'app') a.setAttribute('href', link(m[1] || 'vysledky'));
+    });
+    document.querySelectorAll('[data-e]').forEach((el) => { el.textContent = el.dataset.e.split('|').map((k) => E[k]).join(' '); });
+    if (!/·/.test(document.title.split('Hybrid Games')[1] || '')) document.title = document.title + ' · ' + E.city + ' ' + E.vol;
+  });
   const ST = [
     { k: 'A', n: 'SkiErg / Wall balls', v: { W: 25, M: 27 } },
     { k: 'B', n: 'Echo Bike / Snatch', v: { W: 22, M: 25 } },
@@ -65,7 +99,7 @@ window.HG = (function () {
   const norm = (j) => { (j.athletes || []).forEach((a) => { if (!a.name) { a.anon = true; a.name = 'bez jména'; } }); j.dns = {}; for (const k of Object.keys(j.scores || {})) if (j.scores[k] === 'dns') { j.dns[k] = 1; delete j.scores[k]; } return j; };
   async function load() {
     const t1 = Date.now();
-    const r = await fetch('/api/results', { cache: 'no-store' });
+    const r = await fetch(API, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     if (j.now) skew = j.now - (t1 + Date.now()) / 2;
@@ -98,11 +132,11 @@ window.HG = (function () {
   const hms = (ms) => { const d = new Date(ms); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
   /* dlouhý odpočet: 3 d 23:59:59, pod den 23:59:59, pod hodinu 59:59 */
   const cdLong = (s) => { s = Math.max(0, Math.ceil(s)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60, p = (n) => String(n).padStart(2, '0'); return d ? d + ' d ' + p(h) + ':' + p(m) + ':' + p(x) : h ? h + ':' + p(m) + ':' + p(x) : m + ':' + p(x); };
-  /* rezervní místa do kapacity 40: nejdřív volné dráhy ve stávajících vlnách, pak nové vlny po 4 */
-  const reserve = (state, cap = 40) => { const A = state.athletes, used = new Set(A.map((a) => a.no)); let n = 0; const next = () => { do n++; while (used.has(n)); return n; };
+  /* rezervní místa do kapacity závodu: nejdřív volné dráhy ve stávajících vlnách, pak nové vlny */
+  const reserve = (state, cap = E.cap) => { const A = state.athletes, used = new Set(A.map((a) => a.no)); let n = 0; const next = () => { do n++; while (used.has(n)); return n; };
     const out = [], W = A.length ? Math.max(...A.map((a) => a.wave)) : 0, room = () => A.length + out.length < cap;
-    for (let w = 1; w <= W && room(); w++) for (let d = 1; d <= 4 && room(); d++) if (!A.some((a) => a.wave === w && a.lane === d)) { const c = [...new Set(A.filter((a) => a.wave === w).map((a) => a.cat))]; out.push({ no: next(), wave: w, lane: d, cat: c.length === 1 ? c[0] : null }); }
-    for (let w = W + 1; room(); w++) for (let d = 1; d <= 4 && room(); d++) out.push({ no: next(), wave: w, lane: d, cat: null });
+    for (let w = 1; w <= W && room(); w++) for (let d = 1; d <= LANES && room(); d++) if (!A.some((a) => a.wave === w && a.lane === d)) { const c = [...new Set(A.filter((a) => a.wave === w).map((a) => a.cat))]; out.push({ no: next(), wave: w, lane: d, cat: c.length === 1 ? c[0] : null }); }
+    for (let w = W + 1; room(); w++) for (let d = 1; d <= LANES && room(); d++) out.push({ no: next(), wave: w, lane: d, cat: null });
     return out; };
-  return { norm, reserve, cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
+  return { EV, E, EVENTS, LANES, API, link, norm, reserve, cdLong, hms, LOGO, waveStart, ST, esc, f1, score, rank, boards, load, now, race, mmss, hhmm, GAP, WORK };
 })();

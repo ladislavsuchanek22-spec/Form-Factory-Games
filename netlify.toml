@@ -41,29 +41,189 @@
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
-# krátké odkazy
+# krátké odkazy: vedou na nejbližší nadcházející závod (rozhoduje result/app.js podle data)
 [[redirects]]
   from = "/tv"
-  to = "/result/tv/"
-  status = 301
-[[redirects]]
-  from = "/vlny"
-  to = "/result/vlny/"
-  status = 301
+  to = "/result/tv/index.html"
+  status = 200
 [[redirects]]
   from = "/tv2"
-  to = "/result/tv2/"
-  status = 301
+  to = "/result/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/vlny"
+  to = "/result/vlny/index.html"
+  status = 200
 [[redirects]]
   from = "/odpocet"
-  to = "/result/odpocet/"
-  status = 301
+  to = "/result/odpocet/index.html"
+  status = 200
 [[redirects]]
   from = "/countdown"
-  to = "/result/odpocet/"
-  status = 301
+  to = "/result/odpocet/index.html"
+  status = 200
+[[redirects]]
+  from = "/karty"
+  to = "/result/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/zapis"
+  to = "/result/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/vysledky"
+  to = "/result/index.html"
+  status = 200
+
+# stránky závodů: /brno/vol1/tv, /ostrava/vol1/zapis … (stejné nástroje, vlastní data podle adresy)
+[[redirects]]
+  from = "/brno/vol1/tv"
+  to = "/result/tv/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/tv/*"
+  to = "/result/tv/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/tv2"
+  to = "/result/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/tv2/*"
+  to = "/result/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/vlny"
+  to = "/result/vlny/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/vlny/*"
+  to = "/result/vlny/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/odpocet"
+  to = "/result/odpocet/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/odpocet/*"
+  to = "/result/odpocet/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/karty"
+  to = "/result/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/karty/*"
+  to = "/result/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/zapis"
+  to = "/result/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/zapis/*"
+  to = "/result/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/vysledky"
+  to = "/result/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1/vysledky/*"
+  to = "/result/index.html"
+  status = 200
+[[redirects]]
+  from = "/brno/vol1"
+  to = "/brno/vol1/vysledky/"
+  status = 302
+[[redirects]]
+  from = "/brno/vol1/"
+  to = "/brno/vol1/vysledky/"
+  status = 302
+[[redirects]]
+  from = "/ostrava/vol1/tv"
+  to = "/result/tv/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/tv/*"
+  to = "/result/tv/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/tv2"
+  to = "/result/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/tv2/*"
+  to = "/result/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/vlny"
+  to = "/result/vlny/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/vlny/*"
+  to = "/result/vlny/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/odpocet"
+  to = "/result/odpocet/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/odpocet/*"
+  to = "/result/odpocet/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/karty"
+  to = "/result/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/karty/*"
+  to = "/result/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/zapis"
+  to = "/result/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/zapis/*"
+  to = "/result/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/vysledky"
+  to = "/result/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1/vysledky/*"
+  to = "/result/index.html"
+  status = 200
+[[redirects]]
+  from = "/ostrava/vol1"
+  to = "/ostrava/vol1/vysledky/"
+  status = 302
+[[redirects]]
+  from = "/ostrava/vol1/"
+  to = "/ostrava/vol1/vysledky/"
+  status = 302
+
+[[headers]]
+  for = "/brno/*"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+[[headers]]
+  for = "/ostrava/*"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
 
 [[headers]]
   for = "/result/app/*.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/brno/vol1/app/*"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+[[headers]]
+  for = "/ostrava/vol1/app/*"
   [headers.values]
     Content-Type = "application/manifest+json; charset=utf-8"

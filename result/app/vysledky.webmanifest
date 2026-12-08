@@ -1,8 +1,8 @@
 {
  "name": "Hybrid Games · Výsledky",
  "short_name": "Výsledky",
- "start_url": "/result/",
- "scope": "/result/",
+ "start_url": "/vysledky",
+ "scope": "/",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#000000",

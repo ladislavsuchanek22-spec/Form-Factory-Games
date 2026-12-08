@@ -106,7 +106,7 @@ function card(o){
   const lanes=L.map((l,i)=>'<th class="lane" colspan="2"><div class="lh"><b>Dráha '+(i+1)+'</b><span class="cat"><span><i class="box">'+(l.cat==='W'?'✕':'')+'</i>Ž</span><span><i class="box">'+(l.cat==='M'?'✕':'')+'</i>M</span></span></div><div class="lf"><div><small>Číslo</small><span class="v'+(l.free?' free':'')+'">'+(l.no||'')+'</span></div><div><small>Jméno</small>'+(l.free?'<span class="v free">'+(l.res?'rezerva':'volno')+'</span>':'<span class="v'+(!l.name||l.anon?'':l.name.length>20?' xs':l.name.length>13?' sm':'')+'">'+(l.anon?'':esc(l.name||''))+'</span>')+'</div></div></th>').join('');
   const rows=ST.map((s,si)=>'<tr><td class="st"><span class="l">'+s[0]+'</span><span class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small><em>'+s[3]+'</em></span></td>'+L.map(l=>'<td class="k lane-l">'+boxes(si,l.cat)+'</td><td class="x lane-r"></td>').join('')+'<td></td></tr>').join('');
   return '<section class="card"><div class="hd"><div class="lg">'+HG.LOGO+'<div class="by">BY <b>STR<i>2</i>G</b></div></div>'+
-   '<div class="ttl"><b>Hybrid Games · Score card vlny</b><span>So 5. 12. 2026 · Form Factory Vinohradská · 1 judge na stanovišti</span></div>'+
+   '<div class="ttl"><b>Hybrid Games · Score card vlny</b><span>'+HG.E.city+' '+HG.E.vol+' · '+HG.E.day+' · '+HG.E.place+' · 1 judge na stanovišti</span></div>'+
    '<div class="bx"><small>Vlna</small><span class="v">'+(o.wave||'')+'</span></div><div class="bx t"><small>Start na A</small><span class="v">'+(o.time||'')+'</span></div></div>'+
    '<table><colgroup><col class="st">'+'<col class="k"><col class="x">'.repeat(4)+'<col class="j"></colgroup><thead><tr><th class="cap">Stanoviště<br>a hodnota kola</th>'+lanes+'<th class="cap" style="text-align:center">Judge</th></tr>'+
    '<tr class="sub"><th></th>'+L.map(l=>'<th class="lane-l">Kola · přeškrtni hotové'+(l.cat==='W'||l.cat==='M'?'':' · nahoře Ž, dole M')+'</th><th class="x lane-r">Navíc</th>').join('')+'<th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
@@ -117,7 +117,7 @@ function render(list){
   let h='';for(let i=0;i<list.length;i+=2)h+='<div class="a4">'+card(list[i])+(list[i+1]?card(list[i+1]):'')+'</div>';
   document.getElementById('pages').innerHTML=h;
 }
-const blank4=()=>[{},{},{},{}];
+const blank4=()=>Array.from({length:HG.LANES},()=>({}));
 async function go(){
   const info=document.getElementById('info'),swap=document.getElementById('swap');
   if(q.has('prazdne')){const n=Math.min(40,Math.max(2,parseInt(q.get('prazdne'),10)||10));render(Array.from({length:n},()=>({lanes:blank4()})));
@@ -126,7 +126,7 @@ async function go(){
   const W=[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
   if(!W.length){info.textContent='Soupiska je zatím prázdná, proto ukazuju prázdné karty. Po nahrání soupisky v zápisu se tu karty předvyplní.';render(Array.from({length:10},()=>({lanes:blank4()})));return}
   const R=HG.reserve(S),rez=q.has('rezerva');
-  const lanesFor=w=>{const L=[1,2,3,4].map(()=>({free:1}));R.filter(r=>r.wave===w).forEach(r=>L[r.lane-1]={free:1,res:1,no:r.no,cat:r.cat});S.athletes.filter(a=>a.wave===w).forEach(a=>{if(a.lane>=1&&a.lane<=4)L[a.lane-1]=a});return L};
+  const lanesFor=w=>{const L=Array.from({length:HG.LANES},()=>({free:1}));R.filter(r=>r.wave===w).forEach(r=>L[r.lane-1]={free:1,res:1,no:r.no,cat:r.cat});S.athletes.filter(a=>a.wave===w).forEach(a=>{if(a.lane>=1&&a.lane<=HG.LANES)L[a.lane-1]=a});return L};
   const RW=[...new Set(R.map(r=>r.wave))].filter(w=>!W.includes(w));
   const list=(rez?RW:W).map(w=>({wave:w,time:HG.hms(HG.waveStart(S,w)),lanes:lanesFor(w)}));
   swap.textContent=rez?'Karty ze soupisky':'Rezervní karty';swap.href=rez?'./':'?rezerva';

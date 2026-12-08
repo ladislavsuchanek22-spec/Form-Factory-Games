@@ -1,0 +1,29 @@
+{
+ "name": "Brno · Hybrid Games · Odpočet",
+ "short_name": "Brno HG odpočet",
+ "start_url": "/brno/vol1/odpocet/",
+ "scope": "/brno/vol1/odpocet/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "lang": "cs",
+ "icons": [
+  {
+   "src": "/result/app/odpocet-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/result/app/odpocet-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/result/app/odpocet-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -57,7 +57,7 @@ tr.free td{color:#aaa}
   <header>
     <div class="lg" id="lg"></div>
     <h1>Hybrid Games · <b>soupiska vln</b></h1>
-    <p class="meta">Sobota 5. 12. 2026<br><b>Form Factory Vinohradská</b><br><span id="cnt"></span></p>
+    <p class="meta"><span data-e="city|vol">Hybrid Games</span> · <span data-e="date"></span><br><b data-e="place"></b><br><span id="cnt"></span></p>
   </header>
   <div id="out"><p class="empty">Načítám…</p></div>
   <p class="note" id="note"></p>
@@ -71,7 +71,7 @@ tr.free td{color:#aaa}
   if(!S.athletes.length){$('out').innerHTML='<p class="empty">Soupiska vln bude tady, jakmile ji nahrajeme.</p>';return}
   const W=[...new Set(S.athletes.map(a=>a.wave))].sort((a,b)=>a-b);
   const block=w=>{const L=S.athletes.filter(a=>a.wave===w);let h='<div class="w"><div class="wh"><b>Vlna '+w+'</b><span><small>start na A</small>'+HG.hms(HG.waveStart(S,w))+'</span></div><table>';
-    for(let d=1;d<=4;d++){const a=L.find(x=>x.lane===d);h+=a?'<tr><td class="d">D'+d+'</td><td class="n">'+a.no+'</td><td class="m">'+esc(a.name)+'</td></tr>':'<tr class="free"><td class="d">D'+d+'</td><td class="n">–</td><td class="m">volno</td></tr>'}
+    for(let d=1;d<=HG.LANES;d++){const a=L.find(x=>x.lane===d);h+=a?'<tr><td class="d">D'+d+'</td><td class="n">'+a.no+'</td><td class="m">'+esc(a.name)+'</td></tr>':'<tr class="free"><td class="d">D'+d+'</td><td class="n">–</td><td class="m">volno</td></tr>'}
     return h+'</table></div>'};
   const catOf=w=>{const c=new Set(S.athletes.filter(a=>a.wave===w).map(a=>a.cat));return c.size>1?'X':[...c][0]};
   let h='';

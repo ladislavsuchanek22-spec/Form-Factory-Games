@@ -4,9 +4,13 @@
 // timer.t0 = start vlny 1 na stanovišti A (ms), časomíra na TV se počítá z něj
 import { getStore } from "@netlify/blobs";
 
-const KEY = "state";
-const PLAN_T0 = Date.parse("2026-12-05T09:30:00+01:00");
-const empty = () => ({ athletes: [], scores: {}, lastWave: null, updated: null, timer: { t0: PLAN_T0 } });
+// Každý závod má vlastní data (?ev=…). Praha VOL 1 zůstává pod původním klíčem "state" a je jen pro čtení (archiv).
+const EVENTS = {
+  "praha-vol1": { key: "state", t0: "2026-12-05T09:30:00+01:00", ro: true },
+  "brno-vol1": { key: "state:brno-vol1", t0: "2027-01-24T09:30:00+01:00" },
+  "ostrava-vol1": { key: "state:ostrava-vol1", t0: "2027-01-31T09:30:00+01:00" },
+};
+const DEFAULT_EV = "praha-vol1";
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), {
     status,
@@ -16,6 +20,11 @@ const json = (o, status = 200) =>
 const int = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 
 export default async (req) => {
+  const evId = new URL(req.url).searchParams.get("ev") || DEFAULT_EV;
+  const EV = EVENTS[evId];
+  if (!EV) return json({ error: "Neznámý závod." }, 404);
+  const KEY = EV.key, PLAN_T0 = Date.parse(EV.t0);
+  const empty = () => ({ athletes: [], scores: {}, lastWave: null, updated: null, timer: { t0: PLAN_T0 } });
   const store = getStore({ name: "hybrid-games", consistency: "strong" });
   const load = async () => {
     const s = (await store.get(KEY, { type: "json" })) || empty();
@@ -33,7 +42,8 @@ export default async (req) => {
   try { body = await req.json(); } catch { return json({ error: "Neplatná data." }, 400); }
   const s = await load();
 
-  if (body.action === "check") return json({ ok: true });
+  if (body.action === "check") return json({ ok: true, ro: !!EV.ro });
+  if (EV.ro) return json({ error: "Tenhle závod je archiv, zápis je vypnutý." }, 403);
 
   if (body.action === "roster") {
     const list = Array.isArray(body.athletes) ? body.athletes : null;

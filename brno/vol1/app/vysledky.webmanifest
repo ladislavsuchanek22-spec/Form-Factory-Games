@@ -1,0 +1,29 @@
+{
+ "name": "Brno · Hybrid Games · Výsledky",
+ "short_name": "Brno Výsledky",
+ "start_url": "/brno/vol1/vysledky/",
+ "scope": "/brno/vol1/vysledky/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "lang": "cs",
+ "icons": [
+  {
+   "src": "/result/app/vysledky-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/result/app/vysledky-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/result/app/vysledky-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

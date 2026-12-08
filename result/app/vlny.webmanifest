@@ -1,8 +1,8 @@
 {
  "name": "Hybrid Games · Soupiska vln",
  "short_name": "Vlny",
- "start_url": "/result/vlny/",
- "scope": "/result/vlny/",
+ "start_url": "/vlny",
+ "scope": "/",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#000000",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<script>if(Math.min(screen.width,innerWidth)<700&&!/[?&]tv/.test(location.search))location.replace("/result/odpocet/")</script>
+<script>if(Math.min(screen.width,innerWidth)<700&&!/[?&]tv/.test(location.search)){var p=location.pathname,m=p.match(/^\/(praha|brno|ostrava)\/vol\d+\//);location.replace((m?m[0]+"odpocet/":/^\/result\//.test(p)?"/result/odpocet/":"/odpocet")+location.search)}</script>
 <title>TV · Form Factory Hybrid Games</title>
 <link rel="icon" href="/favicon.png">
 <link rel="manifest" href="/result/app/tv.webmanifest">

@@ -1,8 +1,8 @@
 {
  "name": "Hybrid Games · TV časomíra",
  "short_name": "TV časomíra",
- "start_url": "/result/tv/",
- "scope": "/result/tv/",
+ "start_url": "/tv",
+ "scope": "/",
  "display": "fullscreen",
  "orientation": "landscape",
  "background_color": "#000000",

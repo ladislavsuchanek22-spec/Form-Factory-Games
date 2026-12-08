@@ -1,8 +1,8 @@
 {
  "name": "Hybrid Games · Odpočet",
  "short_name": "HG odpočet",
- "start_url": "/result/odpocet/",
- "scope": "/result/odpocet/",
+ "start_url": "/odpocet",
+ "scope": "/",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#000000",
