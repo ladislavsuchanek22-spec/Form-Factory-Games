@@ -14,9 +14,9 @@ ARTICLES = {
     "jak-se-pripravit": dict(
         draft=False,
         title="Jak se připravit na Form Factory Hybrid Games: 5 × 4 minuty",
-        desc="Form Factory Hybrid Games 5. 12. 2026: jak se připravit na Hybrid Challenge. Pět stanovišť po 4 minutách, tempo, trénink na AMRAP, sled a shuttle runy a co v den závodu.",
+        desc="Form Factory Hybrid Games Brno a Ostrava VOL 1 (24. a 31. 1. 2027): jak se připravit. Pět stanovišť po 4 minutách, tempo, trénink na AMRAP, sled a shuttle runy a co v den závodu.",
         h1="Jak se připravit na Form Factory Hybrid Games",
-        lead="Pět stanovišť, na každém čtyři minuty naplno. Hybrid Challenge netestuje jeden maximální výkon, ale jestli udržíš tempo i na pátém stanovišti. Tady je, jak se na to připravit za dva týdny, které zbývají.",
+        lead="Pět stanovišť, na každém čtyři minuty naplno. Hybrid Games netestují jeden maximální výkon, ale jestli udržíš tempo i na pátém stanovišti. Tenhle formát jedou Brno (24. 1.) a Ostrava (31. 1.). Tady je, jak se na to připravit.",
         body="""
 <h2>Co tě čeká</h2>
 <p>Jedeš stanoviště A až E. Na každém je AMRAP na 4:00: opakuješ dvojici cviků dokola, dokud nezazní signál. Pak máš 1:30 na zápis a přesun. Celý workout ti zabere 26 minut.</p>
@@ -30,8 +30,8 @@ ARTICLES = {
 <p>První číslo platí pro ženy, druhé pro muže. Na každém stanovišti se počítá jedno číslo a víc je líp. Celý rozpis, vlny a program dne najdeš na <a href="/">hlavní stránce závodu</a>.</p>
 <h2>Tempo: na A nejeď naplno</h2>
 <p>Dvacet minut práce v pěti blocích je dlouhá doba. Kdo přepálí první stanoviště, zaplatí to na sledu a na shuttle runech. Jeď prvních 30 vteřin každého bloku o kousek pomaleji, než máš chuť, a zrychluj ke konci. Poslední minuta na stanovišti E má být ta nejrychlejší, ne ta, kde stojíš.</p>
-<h2>Jak trénovat za dva týdny</h2>
-<p>Na velkou formu už není čas. Jde o to naučit se formát a nezničit se před závodem.</p>
+<h2>Jak trénovat poslední týdny</h2>
+<p>Jde o to naučit se formát a nezničit se před závodem.</p>
 <ol>
 <li><strong>Jedna simulace:</strong> 5 × 4 min AMRAP s 1:30 pauzou, stejné dvojice cviků nebo co nejbližší náhrada. Zapiš si čísla z každého bloku. Na závodě budeš vědět, kde máš strop.</li>
 <li><strong>Intervaly 4 min / 1:30:</strong> jednou týdně na ergech (SkiErg, veslo, bike), tempo, které udržíš celé čtyři minuty.</li>
@@ -49,17 +49,17 @@ ARTICLES = {
 <h2>Den závodu</h2>
 <ul>
 <li><strong>Přijď v 9:00.</strong> Check-in, číslo, vlna a dráha. V 9:10 je briefing se standardy.</li>
-<li><strong>Rozcvičíš se s trenérem.</strong> Vlny 1–5 v 9:15, vlny 6–10 v 9:45. Čas své vlny dostaneš e-mailem po uzavření registrace.</li>
-<li><strong>Sbal se večer předem:</strong> boty na běh i na sled, pití, náhradní triko, ručník, magnézium na DB snatch a sled a oblečení na vánoční večírek.</li>
-<li><strong>Vyhlášení je v 10:52</strong>, pak společně končíme rok na vánočním večírku.</li>
+<li><strong>Rozcvičíš se s trenérem.</strong> První vlny v 9:15, další v 9:45. Čas své vlny dostaneš e-mailem před závodem.</li>
+<li><strong>Sbal se večer předem:</strong> boty na běh i na sled, pití, náhradní triko, ručník, magnézium na DB snatch a sled a teplé oblečení na po závodě.</li>
+<li><strong>Vyhlášení je kolem 10:50</strong>, program končí ve 12:00.</li>
 </ul>
 <h2>Chceš se připravit s námi?</h2>
-<p>Lekce <a href="https://hyroxtrainingclub.cz/praha/">HYROX Training Club</a> ve Form Factory jsou přesně ten typ tréninku: stanice, intervaly a práce pod únavou. Individuální přípravu nabízí <a href="https://www.ladislavsuchanek.cz/kontakt/">Ladislav Suchánek</a>.</p>
+<p>Lekce ve <a href="https://www.formfactory.cz/">Form Factory</a> jsou přesně ten typ tréninku: stanice, intervaly a práce pod únavou. Individuální přípravu nabízí <a href="https://www.ladislavsuchanek.cz/kontakt/">Ladislav Suchánek</a>.</p>
 """,
         faq=[
-            ("Kdy a kde jsou Form Factory Hybrid Games?", "V sobotu 5. 12. 2026 ve Form Factory Vinohradská 190, Praha 3. Sraz v 9:00, první vlna startuje v 9:30, vyhlášení je v 10:52."),
-            ("Jaký workout je na Form Factory Hybrid Games?", "Jeden workout, Hybrid Challenge: pět stanovišť po 4 minutách AMRAP (SkiErg a wall balls, Echo Bike a DB snatch, sled push a pull, veslo a burpees, shuttle runy a lunges se sandbagem). Mezi stanovišti je 1:30 na přesun."),
-            ("Jak se na Hybrid Challenge připravit za dva týdny?", "Udělej jednu simulaci 5 × 4 minuty, natrénuj techniku DB snatche, burpees přes veslo a obrátek na shuttle runech a poslední týden uber objem."),
+            ("Kdy a kde jsou Form Factory Hybrid Games?", "Praha VOL 2 v sobotu 23. 1. 2027 ve Form Factory Vinohradská (9:00–16:00), Brno VOL 1 v neděli 24. 1. ve Form Factory Campus a Ostrava VOL 1 v neděli 31. 1. ve Form Factory Hrabová (obojí 9:00–12:00)."),
+            ("Jaký workout je na Form Factory Hybrid Games?", "V Brně a Ostravě jeden workout: pět stanovišť po 4 minutách AMRAP (SkiErg a wall balls, Echo Bike a DB snatch, sled push a pull, veslo a burpees, shuttle runy a lunges se sandbagem). Mezi stanovišti je 1:30 na přesun."),
+            ("Jak se na Hybrid Games připravit?", "Udělej jednu simulaci 5 × 4 minuty, natrénuj techniku DB snatche, burpees přes veslo a obrátek na shuttle runech a poslední týden uber objem."),
         ],
     ),
 }
@@ -107,7 +107,6 @@ def page(slug, a, cs_html):
 <meta property="og:image" content="{SITE}/img/hero.jpg">
 <meta property="og:locale" content="cs_CZ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
 {tracking}
 {head_links}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>

@@ -33,7 +33,7 @@ LANGS = {
     "de": ("de", "/de/", "de_DE", "DE"),
 }
 VERIFY = "abf25QrYbQI8uNUvQ5bWpJksa7UN_hBxoRfm9DcwIHs"
-LASTMOD = "2026-11-18"
+LASTMOD = "2026-12-08"
 
 STYLE = (B / "style.css").read_text(encoding="utf-8")
 TPL = Template((B / "template.tpl").read_text(encoding="utf-8"))
@@ -46,43 +46,50 @@ CREW_CSS = (B / "crew.css").read_text(encoding="utf-8")
 CREW_JS = (B / "crew.js").read_text(encoding="utf-8")
 
 
+EVENTS = [
+    ("praha-vol2", "Form Factory Hybrid Games Praha VOL 2", "2027-01-23T09:00:00+01:00", "2027-01-23T16:00:00+01:00", 60, "549",
+     "Form Factory Vinohradská", "Vinohradská 190", "130 00", "Praha 3"),
+    ("brno-vol1", "Form Factory Hybrid Games Brno VOL 1", "2027-01-24T09:00:00+01:00", "2027-01-24T12:00:00+01:00", 26, "349",
+     "Form Factory Campus", "Palachovo nám. 726/2", "625 00", "Brno"),
+    ("ostrava-vol1", "Form Factory Hybrid Games Ostrava VOL 1", "2027-01-31T09:00:00+01:00", "2027-01-31T12:00:00+01:00", 30, "349",
+     "Form Factory Hrabová", "Krmelínská", "720 00", "Ostrava-Hrabová"),
+]
+
+
+def ev(hl, path, t, slug, name, start, end, cap, price, place, street, zipc, city):
+    return {
+        "@type": "SportsEvent",
+        "@id": SITE + "/#" + slug,
+        "name": name,
+        "description": t["meta"],
+        "url": SITE + path,
+        "inLanguage": hl,
+        "image": [SITE + "/img/hero2.jpg"],
+        "startDate": start,
+        "endDate": end,
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "maximumAttendeeCapacity": cap,
+        "offers": {"@type": "Offer", "price": price, "priceCurrency": "CZK", "url": SITE + path + "#zavody"},
+        "location": {
+            "@type": "SportsActivityLocation",
+            "name": place,
+            "address": {"@type": "PostalAddress", "streetAddress": street, "postalCode": zipc,
+                        "addressLocality": city, "addressCountry": "CZ"},
+        },
+        "organizer": [
+            {"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"},
+            {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"},
+        ],
+    }
+
+
 def jsonld(L, t):
     hl, path, _, _ = LANGS[L]
     data = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "SportsEvent",
-                "@id": SITE + "/#event",
-                "name": "Form Factory Hybrid Games",
-                "description": t["meta"],
-                "url": SITE + path,
-                "inLanguage": hl,
-                "image": [SITE + "/img/hero.jpg"],
-                "startDate": "2026-12-05T09:00:00+01:00",
-                "endDate": "2026-12-05T11:00:00+01:00",
-                "doorTime": "2026-12-05T09:00:00+01:00",
-                "eventStatus": "https://schema.org/EventScheduled",
-                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                "maximumAttendeeCapacity": 40,
-                "location": {
-                    "@type": "SportsActivityLocation",
-                    "name": "Form Factory Vinohradská",
-                    "url": "https://hyroxtrainingclub.cz/",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "streetAddress": "Vinohradská 190",
-                        "postalCode": "130 00",
-                        "addressLocality": "Praha 3",
-                        "addressCountry": "CZ",
-                    },
-                },
-                "organizer": [
-                    {"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G HYROX",
-                     "url": "https://str2g.com/"},
-                    {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"},
-                ],
-            },
+            *[ev(hl, path, t, *e) for e in EVENTS],
             {
                 "@type": "Person",
                 "@id": "https://www.ladislavsuchanek.cz/#person",
@@ -95,7 +102,7 @@ def jsonld(L, t):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
-def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero.webp"):
+def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero2.webp", robots=""):
     hl, path, locale, _ = LANGS[L]
     path += sub
     alts = "\n".join(f'<link rel="alternate" hreflang="{v[0]}" href="{SITE}{v[1]}{sub}">' for v in LANGS.values())
@@ -119,13 +126,12 @@ def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero.webp"):
 <meta property="og:title" content="{t["title"]}">
 <meta property="og:description" content="{t["meta"]}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/img/hero.jpg">
+<meta property="og:image" content="{SITE}/img/hero2.jpg">
 <meta property="og:locale" content="{locale}">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
-<script src="/js/tracking.js"></script>
+{robots}<script src="/js/tracking.js"></script>
 <link rel="icon" href="/favicon.png" type="image/png" sizes="160x160">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" as="image" href="{hero}" fetchpriority="high">
@@ -200,16 +206,17 @@ def page_crew(L):
     body = CREW_TPL.substitute(t)
     left = re.findall(r"\$\{\w+\}", body)
     assert not left, left
-    return ff_h2(head(L, t, sub=CREW, extra_css=CREW_CSS, ld=False, hero="/img/sled.webp") + body + CREW_JS + "\n</body>\n</html>\n")
+    return ff_h2(head(L, t, sub=CREW, extra_css=CREW_CSS, ld=False, hero="/img/sled.webp", robots='<meta name="robots" content="noindex">\n') + body + CREW_JS + "\n</body>\n</html>\n")
 
 
 def sitemap(extra=()):
     rows = []
-    for sub in ("", CREW):
+    for sub in ("",):
         for v in LANGS.values():
             alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{w[0]}" href="{SITE}{w[1]}{sub}"/>' for w in LANGS.values())
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{sub}"/>'
             rows.append(f"  <url>\n    <loc>{SITE}{v[1]}{sub}</loc>\n    <lastmod>{LASTMOD}</lastmod>{alts}\n  </url>")
+    extra = list(extra) + [SITE + "/praha/vol1/"]
     rows += [f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>" for u in extra]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

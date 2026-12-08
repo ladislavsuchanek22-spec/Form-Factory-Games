@@ -25,11 +25,9 @@
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
 
-# Web je zatím schovaný před vyhledávači (přání Ládi). Pro zpětné zapnutí smaž tenhle blok a meta robots noindex v _build/build.py a _build/articles.py.
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
     Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"

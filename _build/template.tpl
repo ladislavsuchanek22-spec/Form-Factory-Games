@@ -5,33 +5,33 @@
       <span class="brand-t"><b>Form Factory</b><i>Hybrid Games</i></span>
     </a>
     <ul>
+      <li><a href="#zavody">${nav_zv}</a></li>
       <li><a href="#workouty">${nav_wo}</a></li>
-      <li><a href="#zateze">${nav_wt}</a></li>
-      <li><a href="#vlny">${nav_wv}</a></li>
+            <li><a href="#vlny">${nav_wv}</a></li>
       <li><a href="#program">${nav_pg}</a></li>
       <li><a href="#priprava">${prep_eb}</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
       <nav class="lsw" aria-label="${lang_aria}">${LANGLINKS}</nav>
-      <a class="btn btn-ghost" href="#registrace">${nav_reg} ›</a>
+      <a class="btn btn-ghost" href="#zavody">${nav_reg} ›</a>
     </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="hero-img"><img src="/img/hero.webp" alt="${hero_alt}"></div>
+    <div class="hero-img"><img src="/img/hero2.webp" alt="${hero_alt}"></div>
     <div class="wrap hero-grid">
       <div class="hero-main">
-      <p class="when"><b>Form Factory Vinohradská</b> <span>·</span> <b>${when_date}</b> <span>·</span> <span>${when_time}</span></p>
+      <p class="when"><b>${when_date}</b> <span>·</span> <span>${when_time}</span></p>
       <h1><span class="h1-s">Form Factory Hybrid</span><span class="h1-l">Games</span></h1>
       <p class="lead">${hero_lead}</p>
       <div class="hero-cta">
-        <a class="btn btn-red" href="#registrace">${hero_cta1}</a>
+        <a class="btn btn-red" href="#zavody">${hero_cta1}</a>
         <a class="btn btn-ghost" href="#workouty">${hero_cta2} ›</a>
       </div>
-      <div class="cdown" data-t="2026-12-05T09:00:00+01:00" hidden>
+      <div class="cdown" data-t="2027-01-23T09:00:00+01:00" hidden>
         <span class="lbl">${cd_h}</span>
         <div class="cd-u"><b data-u="d">00</b><small>${cd_d}</small></div>
         <div class="cd-u"><b data-u="h">00</b><small>${cd_hh}</small></div>
@@ -39,18 +39,58 @@
         <div class="cd-u"><b data-u="s">00</b><small>${cd_s}</small></div>
       </div>
       </div>
-      <p class="hero-side"><b>Form Factory Hybrid Games</b><span>Vinohradská</span><span>${when_date}</span><span>40 × Hybrid Challenge</span></p>
+      <p class="hero-side"><b>Form Factory Hybrid Games</b><span>${hs1}</span><span>${hs2}</span><span>${hs3}</span></p>
     </div>
   </section>
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><strong>40</strong><span>${st1}</span></div>
+      <div class="stat"><strong>3</strong><span>${st1}</span></div>
+      <div class="stat"><strong>116</strong><span>${st4}</span></div>
       <div class="stat"><strong>5</strong><span>${st2}</span></div>
       <div class="stat"><strong>4:00</strong><span>${st3}</span></div>
-      <div class="stat"><strong>2 h</strong><span>${st4}</span></div>
     </div>
   </div>
+
+  <section class="races-sec" id="zavody">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">${nav_zv}</p>
+        <h2>${zv_h}</h2>
+        <p class="lead">${zv_lead}</p>
+      </div>
+      <div class="races">
+        <article class="race race-hl">
+          <span class="race-k">Praha · VOL 2</span>
+          <h3>${zp_date}</h3>
+          <p class="race-t">9:00–16:00</p>
+          <p class="race-v"><b>Form Factory Vinohradská</b>${addr}</p>
+          <p>${zp_p}</p>
+          <p class="race-f"><span>60 ${z_spots}</span><span>${zp_fee}</span></p>
+          <p class="race-st">${zp_st}</p>
+        </article>
+        <article class="race">
+          <span class="race-k">Brno · VOL 1</span>
+          <h3>${zb_date}</h3>
+          <p class="race-t">9:00–12:00</p>
+          <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
+          <p>${zv1_p}</p>
+          <p class="race-f"><span>26 ${z_spots}</span><span>${z1_fee}</span></p>
+          <p class="race-st">${z_reg}</p>
+        </article>
+        <article class="race">
+          <span class="race-k">Ostrava · VOL 1</span>
+          <h3>${zo_date}</h3>
+          <p class="race-t">9:00–12:00</p>
+          <p class="race-v"><b>Form Factory Hrabová</b>Krmelínská, Ostrava-Hrabová</p>
+          <p>${zv1_p}</p>
+          <p class="race-f"><span>30 ${z_spots}</span><span>${z1_fee}</span></p>
+          <p class="race-st">${z_reg}</p>
+        </article>
+      </div>
+      <p class="note arch">${ar_t} <a href="/result/">${ar_res} ›</a> <a href="/praha/vol1/">${ar_arch} ›</a></p>
+    </div>
+  </section>
 
   <section class="concept">
     <div class="wrap">
@@ -75,7 +115,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">${nav_wo}</p>
-        <h2>Hybrid<br>Challenge</h2>
+        <h2>Brno &amp; Ostrava<br>VOL 1</h2>
         <p class="lead">${wo_lead}</p>
       </div>
       <div class="catpick">
@@ -88,9 +128,9 @@
       </div>
       <div class="wods">
         <article class="wod wod-hl">
-          <figure class="wod-img"><img loading="lazy" decoding="async" src="/img/w2-wallball.webp" alt="Hybrid Challenge · RowErg" width="667" height="1000"></figure>
+          <figure class="wod-img"><img loading="lazy" decoding="async" src="/img/w2-wallball.webp" alt="Hybrid Games · Wall balls" width="667" height="1000"></figure>
           <div class="wod-id">
-            <span class="k">Hybrid Challenge · start 9:30</span>
+            <span class="k">Hybrid Games · start 9:30</span>
             <h3>5 × 4:00</h3>
             <div class="fmt"><span>${f_work}</span><span>${f_move}</span><span>${f_four}</span></div>
             <p class="t">${wod_t}</p>
@@ -171,7 +211,7 @@
             <label for="wave">${fd_wave}</label>
             <div class="ctl">
               <button type="button" class="wm" aria-label="−1">−</button>
-              <input id="wave" class="wi" type="number" min="1" max="10" value="1" inputmode="numeric">
+              <input id="wave" class="wi" type="number" min="1" max="8" value="1" inputmode="numeric">
               <button type="button" class="wp" aria-label="+1">+</button>
             </div>
           </div>
@@ -185,8 +225,6 @@
             </div>
           </div>
           <small>${fd_small}</small>
-          <button type="button" class="btn btn-ghost ics" data-sraz="${ics_sraz}" data-lane-word="${lane_w}" data-addr="Form Factory Vinohradská, ${addr}">${ics_btn}</button>
-          <small>${ics_small}</small>
         </div>
         <div class="finder-out" aria-live="polite">
           <div class="fo fo-h"><span class="w"><em data-o="wv" style="font-style:normal">${wave} 1</em><small data-o="wn">${lane_w} 1</small></span><div><span>Call-up</span><strong data-o="c">9:24</strong></div><div><span>${fd_fin}</span><strong data-o="f">9:56</strong></div></div>
@@ -202,7 +240,7 @@
 
   <section class="day" id="program">
     <div class="wrap">
-      <div class="day-img"><img loading="lazy" decoding="async" src="/img/ria-mic.webp" alt="${day_alt}"></div>
+      <div class="day-img"><img loading="lazy" decoding="async" src="/img/gym.webp" alt="${day_alt}"></div>
       <div>
         <div class="sec-head">
           <p class="eyebrow">${pg_eb}</p>
@@ -212,12 +250,11 @@
           <li><span class="t">09:00</span><div><b>${s1h}</b><p>${s1}</p></div></li>
           <li><span class="t">09:10</span><div><b>Briefing</b><p>${s2}</p></div></li>
           <li><span class="t">09:15–09:30</span><div><b>${s3h}</b><p>${s3}</p></div></li>
-          <li class="key"><span class="t">09:30–10:45</span><div><b>Hybrid Challenge</b><p>${s4}</p></div></li>
+          <li class="key"><span class="t">09:30–10:35</span><div><b>Hybrid Games</b><p>${s4}</p></div></li>
           <li><span class="t">09:45–09:55</span><div><b>${s5h}</b><p>${s5}</p></div></li>
-          <li><span class="t">10:46–10:52</span><div><b>${s6h}</b><p>${s6}</p></div></li>
-          <li class="key"><span class="t">10:52–11:00</span><div><b>${s7h}</b><p>${s7}</p></div></li>
+          <li><span class="t">10:40–10:50</span><div><b>${s6h}</b><p>${s6}</p></div></li>
+          <li class="key"><span class="t">10:50–11:00</span><div><b>${s7h}</b><p>${s7}</p></div></li>
         </ul>
-        <div class="xmas"><b>${xm_h}</b><p>${xm_p} <span class="ph">${xm_ph}</span></p></div>
         <p class="note">${pg_note}</p>
       </div>
     </div>
@@ -251,9 +288,6 @@
         <article><span class="role">Head Judge</span><h3>Michal Holotík</h3><p>${c3}</p></article>
       </div>
       <p class="note">${tm_more} <a href="${U_HTC}" target="_blank" rel="noopener">${tm_more_link}</a></p>
-      <div class="crew-band">
-        <a class="btn btn-white crew-link" href="${U_CREW}">${link_main}</a>
-      </div>
     </div>
   </section>
 
@@ -272,17 +306,18 @@
         </div>
         <div class="venue">
           <span class="lbl">${ven_h}</span>
-          <p class="ev-a">Form Factory Hybrid Games</p>
-          <p class="ev-b">5. 12. 2026</p>
-          <p class="ev-c">Vinohradská</p>
-          <p class="ev-d">${addr}</p>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Vinohradsk%C3%A1+190+Praha" target="_blank" rel="noopener">${ven_map} ›</a>
+          <p class="ev-a">Praha VOL 2 · ${hs1d}</p>
+          <p class="ev-d">Form Factory Vinohradská, ${addr} · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Vinohradsk%C3%A1+190+Praha" target="_blank" rel="noopener">${ven_map} ›</a></p>
+          <p class="ev-a">Brno VOL 1 · ${hs2d}</p>
+          <p class="ev-d">Form Factory Campus, Palachovo nám. 726/2, Brno · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Campus+Palachovo+n%C3%A1m.+726%2F2+Brno" target="_blank" rel="noopener">${ven_map} ›</a></p>
+          <p class="ev-a">Ostrava VOL 1 · ${hs3d}</p>
+          <p class="ev-d">Form Factory Hrabová, Krmelínská, Ostrava · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Hrabov%C3%A1+Krmel%C3%ADnsk%C3%A1+Ostrava" target="_blank" rel="noopener">${ven_map} ›</a></p>
           <span class="lbl">${ven_day}</span>
           <dl>
             <dt>09:00</dt><dd>${ven_r1}</dd>
             <dt>09:30</dt><dd>${ven_r2}</dd>
-            <dt>10:52</dt><dd>${ven_r3}</dd>
-            <dt>11:00</dt><dd>${ven_r4}</dd>
+            <dt>10:50</dt><dd>${ven_r3}</dd>
+            <dt>12:00</dt><dd>${ven_r4}</dd>
           </dl>
         </div>
       </div>
@@ -302,6 +337,7 @@
         <details><summary>${q4}</summary><p>${a4}</p></details>
         <details><summary>${q5}</summary><p>${a5}</p></details>
         <details><summary>${q6}</summary><p>${a6}</p></details>
+        <details><summary>${q7}</summary><p>${a7}</p></details>
       </div>
     </div>
   </section>
@@ -312,7 +348,7 @@
       <h2>${cta_h}</h2>
       <p class="lead">${cta_lead}</p>
       <div class="cta-row">
-        <a class="btn btn-red" href="#registrace">${cta_btn} <span class="ph">${ph_link}</span></a>
+        <a class="btn btn-red" href="#zavody">${cta_btn}</a>
         <span class="mail">${q_lbl} <b>info@hyrox-czech.cz</b> · <b>+420 722 077 070</b></span>
       </div>
     </div>
@@ -322,7 +358,7 @@
 <footer>
   <div class="wrap">
     ${NET}
-    <span>Form Factory Hybrid Games · Form Factory × STR2G · ${addr}</span>
+    <span>Form Factory Hybrid Games · Form Factory × STR2G · Praha · Brno · Ostrava</span>
     <span><a href="https://www.formfactory.cz/hyrox/" target="_blank" rel="noopener">formfactory.cz/hyrox</a> · <a href="https://www.instagram.com/hyroxprague/" target="_blank" rel="noopener">@hyroxprague</a> · <a href="#" onclick="window.cookieSettings&&cookieSettings();return false">Cookies</a></span>
   </div>
 </footer>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Form Factory Hybrid Games · 5 Dec 2026 · Prague</title>
-<meta name="description" content="Hybrid Challenge at Form Factory Vinohradská, Prague, Saturday 5 December 2026, 9:00–11:00. 5 stations, heats of 4, 40 spots. Race plus Christmas party.">
+<title>Form Factory Hybrid Games · Prague, Brno, Ostrava · January 2027</title>
+<meta name="description" content="Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská), Brno VOL 1 (Sun 24 Jan, Campus) and Ostrava VOL 1 (Sun 31 Jan, Hrabová). Individual race, women and men.">
 <meta name="google-site-verification" content="abf25QrYbQI8uNUvQ5bWpJksa7UN_hBxoRfm9DcwIHs" />
 <meta name="seznam-wmt" content="DXpLXl7dPPZGBov51k7ZHK86U0fSb2M2" />
 <meta name="seznam-wmt" content="l4XWDxHz6KgGcG8FAYYqRdjThqfF7rkB" />
@@ -15,19 +15,18 @@
 <link rel="alternate" hreflang="de" href="https://formfactorygames.cz/de/">
 <link rel="alternate" hreflang="x-default" href="https://formfactorygames.cz/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Form Factory Hybrid Games · 5 Dec 2026 · Prague">
-<meta property="og:description" content="Hybrid Challenge at Form Factory Vinohradská, Prague, Saturday 5 December 2026, 9:00–11:00. 5 stations, heats of 4, 40 spots. Race plus Christmas party.">
+<meta property="og:title" content="Form Factory Hybrid Games · Prague, Brno, Ostrava · January 2027">
+<meta property="og:description" content="Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská), Brno VOL 1 (Sun 24 Jan, Campus) and Ostrava VOL 1 (Sun 31 Jan, Hrabová). Individual race, women and men.">
 <meta property="og:url" content="https://formfactorygames.cz/en/">
-<meta property="og:image" content="https://formfactorygames.cz/img/hero.jpg">
+<meta property="og:image" content="https://formfactorygames.cz/img/hero2.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
 <script src="/js/tracking.js"></script>
 <link rel="icon" href="/favicon.png" type="image/png" sizes="160x160">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" as="image" href="/img/hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero2.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&display=swap">
@@ -277,7 +276,7 @@ tbody tr:hover td{background:var(--surface-2)}
 
 /* CTA */
 .cta{position:relative;overflow:hidden;isolation:isolate;border-top:6px solid var(--red)}
-.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:url("/img/sled.webp") center 60%/cover;filter:grayscale(1)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:url("/img/gym.webp") center 40%/cover;filter:grayscale(1)}
 .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,12,.96),rgba(11,11,12,.74))}
 .cta .wrap{display:grid;gap:24px}
 .cta h2{font-size:clamp(50px,9vw,120px)}
@@ -718,8 +717,28 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 @media (max-width:420px){.brand{padding-right:10px}.brand-t i{letter-spacing:.06em;font-size:11px}.lsw a{padding:8px 6px}.nav-r{gap:8px}}
 @media (max-width:380px){.brand-t b{font-size:15px}.brand-t{margin-left:8px}.brand-mark img{width:36px;height:36px}.lsw a{padding:7px 5px;font-size:12px}}
 .sum div{grid-template-columns:120px 1fr auto}
+/* Závody leden 2027 */
+.races{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.races{grid-template-columns:1fr}}
+.race{min-width:0;border-radius:var(--rc,0 8px 8px 8px);background:var(--ff-222,#1A1A1A);padding:26px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--red,#C41D3E)}
+.race-hl{background:var(--red,#C41D3E)}
+.race-k{font:700 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.race-hl .race-k{color:#FFE1E7}
+.race h3{font:800 clamp(24px,2.4vw,30px)/1.05 var(--f-display);text-transform:uppercase;margin:0}
+.race-t{font:700 18px/1 var(--f-display);letter-spacing:.06em;margin:0}
+.race-v{margin:0;color:var(--muted);font-size:15px;line-height:1.4}
+.race-v b{display:block;color:var(--fg);font:700 17px/1.3 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.race p{margin:0}
+.race>p:not([class]){color:#DDD;font-size:16px}
+.race-hl .race-v,.race-hl>p:not([class]){color:#FFF}
+.race-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto!important;padding-top:8px}
+.race-f span{font:700 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;border:2px solid currentColor;border-radius:0 8px 8px 8px;padding:8px 12px}
+.race-st{font:800 15px/1.2 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--red,#C41D3E)}
+.race-hl .race-st{color:#FFF}
+.arch a{color:var(--fg);font-weight:700;margin-left:8px}
+.venue .ev-d a{color:var(--fg);font-weight:700;white-space:nowrap}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#event", "name": "Form Factory Hybrid Games", "description": "Hybrid Challenge at Form Factory Vinohradská, Prague, Saturday 5 December 2026, 9:00–11:00. 5 stations, heats of 4, 40 spots. Race plus Christmas party.", "url": "https://formfactorygames.cz/en/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero.jpg"], "startDate": "2026-12-05T09:00:00+01:00", "endDate": "2026-12-05T11:00:00+01:00", "doorTime": "2026-12-05T09:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 40, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "url": "https://hyroxtrainingclub.cz/", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G HYROX", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#praha-vol2", "name": "Form Factory Hybrid Games Praha VOL 2", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská), Brno VOL 1 (Sun 24 Jan, Campus) and Ostrava VOL 1 (Sun 31 Jan, Hrabová). Individual race, women and men.", "url": "https://formfactorygames.cz/en/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-23T09:00:00+01:00", "endDate": "2027-01-23T16:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 60, "offers": {"@type": "Offer", "price": "549", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#brno-vol1", "name": "Form Factory Hybrid Games Brno VOL 1", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská), Brno VOL 1 (Sun 24 Jan, Campus) and Ostrava VOL 1 (Sun 31 Jan, Hrabová). Individual race, women and men.", "url": "https://formfactorygames.cz/en/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-24T09:00:00+01:00", "endDate": "2027-01-24T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 26, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Campus", "address": {"@type": "PostalAddress", "streetAddress": "Palachovo nám. 726/2", "postalCode": "625 00", "addressLocality": "Brno", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#ostrava-vol1", "name": "Form Factory Hybrid Games Ostrava VOL 1", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská), Brno VOL 1 (Sun 24 Jan, Campus) and Ostrava VOL 1 (Sun 31 Jan, Hrabová). Individual race, women and men.", "url": "https://formfactorygames.cz/en/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-31T09:00:00+01:00", "endDate": "2027-01-31T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 30, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Hrabová", "address": {"@type": "PostalAddress", "streetAddress": "Krmelínská", "postalCode": "720 00", "addressLocality": "Ostrava-Hrabová", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
 </head>
 <body>
 <header class="nav">
@@ -729,33 +748,33 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <span class="brand-t"><b>Form Factory</b><i>Hybrid Games</i></span>
     </a>
     <ul>
+      <li><a href="#zavody">Races</a></li>
       <li><a href="#workouty">Workout</a></li>
-      <li><a href="#zateze">Weights</a></li>
-      <li><a href="#vlny">Heats</a></li>
+            <li><a href="#vlny">Heats</a></li>
       <li><a href="#program">Schedule</a></li>
       <li><a href="#priprava">Prep</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
       <nav class="lsw" aria-label="Language"><a href="/" hreflang="cs" lang="cs">CZ</a><a href="/en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/" hreflang="pl" lang="pl">PL</a><a href="/de/" hreflang="de" lang="de">DE</a></nav>
-      <a class="btn btn-ghost" href="#registrace">Register ›</a>
+      <a class="btn btn-ghost" href="#zavody">Pick a race ›</a>
     </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="hero-img"><img src="/img/hero.webp" alt="Athletes running into the finish at a HYROX race"></div>
+    <div class="hero-img"><img src="/img/hero2.webp" alt="Hybrid class at Form Factory, coach with a mic leading the athletes"></div>
     <div class="wrap hero-grid">
       <div class="hero-main">
-      <p class="when"><b>Form Factory Vinohradská</b> <span>·</span> <b>Saturday 5 Dec 2026</b> <span>·</span> <span>9:00–11:00 · race and Christmas party</span></p>
+      <p class="when"><b>Prague 23 Jan · Brno 24 Jan · Ostrava 31 Jan 2027</b> <span>·</span> <span>Women and men</span></p>
       <h1><span class="h1-s">Form Factory Hybrid</span><span class="h1-l">Games</span></h1>
-      <p class="lead">A Hybrid Challenge to close out the year. Five stations, four minutes on each, heats of four. Two hours with zero standing around. And a Christmas party after the awards.</p>
+      <p class="lead">After the December premiere in Prague, we keep going. Brno and Ostrava get their VOL 1 in the same style: five stations, four minutes on each, heats of four. Prague VOL 2 runs all day in a new format. Format and standards drop on 20 December.</p>
       <div class="hero-cta">
-        <a class="btn btn-red" href="#registrace">I'm in →</a>
+        <a class="btn btn-red" href="#zavody">Pick a race →</a>
         <a class="btn btn-ghost" href="#workouty">What to expect ›</a>
       </div>
-      <div class="cdown" data-t="2026-12-05T09:00:00+01:00" hidden>
+      <div class="cdown" data-t="2027-01-23T09:00:00+01:00" hidden>
         <span class="lbl">Countdown to start</span>
         <div class="cd-u"><b data-u="d">00</b><small>days</small></div>
         <div class="cd-u"><b data-u="h">00</b><small>hrs</small></div>
@@ -763,26 +782,66 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <div class="cd-u"><b data-u="s">00</b><small>sec</small></div>
       </div>
       </div>
-      <p class="hero-side"><b>Form Factory Hybrid Games</b><span>Vinohradská</span><span>Saturday 5 Dec 2026</span><span>40 × Hybrid Challenge</span></p>
+      <p class="hero-side"><b>Form Factory Hybrid Games</b><span>Prague VOL 2 · 23 Jan</span><span>Brno VOL 1 · 24 Jan</span><span>Ostrava VOL 1 · 31 Jan</span></p>
     </div>
   </section>
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><strong>40</strong><span>athletes</span></div>
+      <div class="stat"><strong>3</strong><span>cities, three races</span></div>
+      <div class="stat"><strong>116</strong><span>spots in total</span></div>
       <div class="stat"><strong>5</strong><span>stations</span></div>
       <div class="stat"><strong>4:00</strong><span>work per station</span></div>
-      <div class="stat"><strong>2 h</strong><span>whole event</span></div>
     </div>
   </div>
+
+  <section class="races-sec" id="zavody">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Races</p>
+        <h2>Three cities. <strong>Three races.</strong></h2>
+        <p class="lead">Brno and Ostrava run VOL 1 exactly the way it worked in Prague. Prague goes up a level.</p>
+      </div>
+      <div class="races">
+        <article class="race race-hl">
+          <span class="race-k">Praha · VOL 2</span>
+          <h3>Saturday 23 Jan 2027</h3>
+          <p class="race-t">9:00–16:00</p>
+          <p class="race-v"><b>Form Factory Vinohradská</b>Vinohradská 190, Prague 3</p>
+          <p>A new race format and a full-day event. Snacks and food, plus an athlete area for recovery and rest.</p>
+          <p class="race-f"><span>60 spots</span><span>CZK 549</span></p>
+          <p class="race-st">Format and standards 20 Dec · Stay tuned</p>
+        </article>
+        <article class="race">
+          <span class="race-k">Brno · VOL 1</span>
+          <h3>Sunday 24 Jan 2027</h3>
+          <p class="race-t">9:00–12:00</p>
+          <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
+          <p>Hybrid Games like Prague VOL 1: 5 stations A–E, 4:00 AMRAP, 1:30 transition, heats of four.</p>
+          <p class="race-f"><span>26 spots</span><span>CZK 349</span></p>
+          <p class="race-st">Registration soon</p>
+        </article>
+        <article class="race">
+          <span class="race-k">Ostrava · VOL 1</span>
+          <h3>Sunday 31 Jan 2027</h3>
+          <p class="race-t">9:00–12:00</p>
+          <p class="race-v"><b>Form Factory Hrabová</b>Krmelínská, Ostrava-Hrabová</p>
+          <p>Hybrid Games like Prague VOL 1: 5 stations A–E, 4:00 AMRAP, 1:30 transition, heats of four.</p>
+          <p class="race-f"><span>30 spots</span><span>CZK 349</span></p>
+          <p class="race-st">Registration soon</p>
+        </article>
+      </div>
+      <p class="note arch">Prague VOL 1 took place on Saturday 5 December 2026. <a href="/result/">Final results ›</a> <a href="/praha/vol1/">Race archive (CZ) ›</a></p>
+    </div>
+  </section>
 
   <section class="concept">
     <div class="wrap">
       <div class="concept-text">
         <p class="eyebrow">The event</p>
         <h2>Five stations. <strong>One result.</strong></h2>
-        <p><strong>Form Factory Hybrid Games is an individual race.</strong> One workout, the Hybrid Challenge, built from five stations. Ergs, a heavy sled, DB snatches, wall balls, shuttle runs and sandbag lunges. Four minutes all-out on each station, then a minute and a half to log your score and move.</p>
-        <p>This is not a random hard session. What decides it is how you pace and whether you can still hold your output on station five. Sign up in the women's or men's division. There are 40 spots, first come, first served.</p>
+        <p><strong>Form Factory Hybrid Games is an individual race.</strong> One workout built from five stations. Ergs, a heavy sled, DB snatches, wall balls, shuttle runs and sandbag lunges. Four minutes all-out on each station, then a minute and a half to log your score and move.</p>
+        <p>This is not a random hard session. What decides it is how you pace and whether you can still hold your output on station five. Sign up in the women's or men's division. Spots are limited, first come, first served.</p>
         <div class="cats">
           <div><span>Women</span><b>Women</b></div>
           <div><span>Men</span><b>Men</b></div>
@@ -799,7 +858,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Workout</p>
-        <h2>Hybrid<br><strong>Challenge</strong></h2>
+        <h2>Brno &amp; Ostrava<br><strong>VOL 1</strong></h2>
         <p class="lead">You go through stations A → B → C → D → E. Each one is a 4:00 AMRAP: repeat the pair of movements until the signal. Then you get 1:30 to log your score, move and reset the monitor. Each station gives you one number. More is better.</p>
       </div>
       <div class="catpick">
@@ -812,9 +871,9 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       </div>
       <div class="wods">
         <article class="wod wod-hl">
-          <figure class="wod-img"><img loading="lazy" decoding="async" src="/img/w2-wallball.webp" alt="Hybrid Challenge · RowErg" width="667" height="1000"></figure>
+          <figure class="wod-img"><img loading="lazy" decoding="async" src="/img/w2-wallball.webp" alt="Hybrid Games · Wall balls" width="667" height="1000"></figure>
           <div class="wod-id">
-            <span class="k">Hybrid Challenge · start 9:30</span>
+            <span class="k">Hybrid Games · start 9:30</span>
             <h3>5 × 4:00</h3>
             <div class="fmt"><span>4:00 work</span><span>1:30 transition</span><span>4 athletes per heat</span></div>
             <p class="t">One run-through takes 26 minutes. A new heat starts every 5:30.</p>
@@ -822,9 +881,9 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
           <div class="stations st5">
             <div class="st"><span class="l">A</span><b>SkiErg / Wall balls</b><ul><li><i class="wn" data-w="10|12">10/12</i>cal SkiErg</li><li><i>15</i>Wall balls</li></ul><em class="wt" data-w="Wall ball 4 kg|Wall ball 6 kg"></em><span class="sc">Score: calories + reps</span></div>
             <div class="st"><span class="l">B</span><b>Echo Bike / DB Snatch</b><ul><li><i class="wn" data-w="7|10">7/10</i>cal Echo Bike</li><li><i>15</i>Alt. DB snatch</li></ul><em class="wt" data-w="DB 12,5 kg|DB 15 kg"></em><span class="sc">Score: calories + reps</span></div>
-            <div class="st"><span class="l">C</span><b>Sled</b><ul><li><i>12,5 m</i>Sled push</li><li><i>12,5 m</i>Sled pull</li></ul><em class="wt" data-w="150 kg|200 kg"></em><span class="sc">Score: 12.5 m lengths</span></div>
+            <div class="st"><span class="l">C</span><b>Sled</b><ul><li><i>12,5 m</i>Sled push</li><li><i>12,5 m</i>Sled pull</li></ul><em class="wt" data-w="150 kg|200 kg"></em><span class="sc">Score: metres</span></div>
             <div class="st"><span class="l">D</span><b>RowErg / Burpees</b><ul><li><i class="wn" data-w="10|12">10/12</i>cal RowErg</li><li><i>15</i>Burpees over rower</li></ul><span class="sc">Score: calories + reps</span></div>
-            <div class="st"><span class="l">E</span><b>Shuttle / Lunges</b><ul><li><i>6 ×</i>12,5 m shuttle run</li><li><i>2 ×</i>12,5 m sandbag walking lunges</li></ul><em class="wt" data-w="Sandbag 10 kg|Sandbag 20 kg"></em><span class="sc">Score: 12.5 m lengths, round = 8</span></div>
+            <div class="st"><span class="l">E</span><b>Shuttle / Lunges</b><ul><li><i>6 ×</i>12,5 m shuttle run</li><li><i>2 ×</i>12,5 m sandbag walking lunges</li></ul><em class="wt" data-w="Sandbag 10 kg|Sandbag 20 kg"></em><span class="sc">Score: metres</span></div>
           </div>
           <details class="tips"><summary>Coach's strategy</summary><div class="tips-in"><ul><li>Five stations is a long time. Don't go all-out on A. Burn the start and you'll pay for it on the sled and the shuttles.</li><li>Plan your wall ball and burpee sets before you start. A planned break is always shorter than a forced one.</li><li>DB snatch: alternate arms and keep a rhythm. Put the dumbbell down as little as you can, every drop and pick-up costs time.</li><li>The sled is heavy. Stay low, arms long, short quick steps. If it stalls, don't grind on the spot, get it moving again straight away. On the pull, walk backwards and use your whole body.</li><li>Shuttle runs: turns are time. Get low at the line and go straight back. Sandbag lunges with shorter steps and a steady pace.</li><li>The 1:30 transition is for breathing too. Drink and breathe deep so you don't start the next station in debt.</li></ul></div></details>
         </article>
@@ -879,7 +938,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
           <div class="last">22:00–26:00</div><div class="wx last">Heat 5</div><div class="wx last">Heat 4</div><div class="wx last">Heat 3</div><div class="wx last">Heat 2</div><div class="w1 last">Heat 1</div>
         </div>
       </div>
-      <p class="note">Heat 1 finishes at minute 26. 40 athletes means 10 heats; the last one starts at 10:19:30 and finishes at 10:45:30.</p>
+      <p class="note">Heat 1 finishes at minute 26. Brno: 26 spots, 7 heats, the last starts at 10:03 and finishes at 10:29. Ostrava: 30 spots, 8 heats, the last starts at 10:08:30 and finishes at 10:34:30.</p>
 
       <div class="cd-row">
         <div class="cd"><span class="t">−6 min</span><b>Call-up</b><p>The speaker calls your heat. Be in the call-up zone by station A.</p></div>
@@ -895,7 +954,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
             <label for="wave">Your heat</label>
             <div class="ctl">
               <button type="button" class="wm" aria-label="−1">−</button>
-              <input id="wave" class="wi" type="number" min="1" max="10" value="1" inputmode="numeric">
+              <input id="wave" class="wi" type="number" min="1" max="8" value="1" inputmode="numeric">
               <button type="button" class="wp" aria-label="+1">+</button>
             </div>
           </div>
@@ -908,9 +967,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
               <button type="button" data-lane="4" aria-pressed="false">4</button>
             </div>
           </div>
-          <small>You get your heat and lane by email after registration closes.</small>
-          <button type="button" class="btn btn-ghost ics" data-sraz="Check-in" data-lane-word="Lane" data-addr="Form Factory Vinohradská, Vinohradská 190, Prague 3">Add my start to calendar</button>
-          <small>Downloads an .ics file with check-in and your start.</small>
+          <small>You get your heat and lane by email before the race.</small>
         </div>
         <div class="finder-out" aria-live="polite">
           <div class="fo fo-h"><span class="w"><em data-o="wv" style="font-style:normal">Heat 1</em><small data-o="wn">Lane 1</small></span><div><span>Call-up</span><strong data-o="c">9:24</strong></div><div><span>Finish</span><strong data-o="f">9:56</strong></div></div>
@@ -926,23 +983,22 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 
   <section class="day" id="program">
     <div class="wrap">
-      <div class="day-img"><img loading="lazy" decoding="async" src="/img/ria-mic.webp" alt="Láďa and Ria at the finish with their final time"></div>
+      <div class="day-img"><img loading="lazy" decoding="async" src="/img/gym.webp" alt="Form Factory gym floor with sleds and ergs"></div>
       <div>
         <div class="sec-head">
           <p class="eyebrow">Schedule</p>
-          <h2>Saturday <strong>5 Dec</strong></h2>
+          <h2>Brno and <strong>Ostrava</strong></h2>
         </div>
         <ul class="sched">
           <li><span class="t">09:00</span><div><b>Check-in</b><p>Number, heat and lane.</p></div></li>
           <li><span class="t">09:10</span><div><b>Briefing</b><p>Standards, heats, scoring and safe transitions.</p></div></li>
-          <li><span class="t">09:15–09:30</span><div><b>Warm-up · heats 1–5</b><p>Together with a coach.</p></div></li>
-          <li class="key"><span class="t">09:30–10:45</span><div><b>Hybrid Challenge</b><p>10 heats of four, a new heat every 5:30. The last one starts at 10:19:30.</p></div></li>
-          <li><span class="t">09:45–09:55</span><div><b>Warm-up · heats 6–10</b><p>With a coach, away from the race lanes.</p></div></li>
-          <li><span class="t">10:46–10:52</span><div><b>Results</b><p>Rankings published plus 5 minutes for score queries.</p></div></li>
-          <li class="key"><span class="t">10:52–11:00</span><div><b>Awards</b><p>Two divisions, a Christmas toast and a group photo.</p></div></li>
+          <li><span class="t">09:15–09:30</span><div><b>Warm-up · first heats</b><p>Together with a coach.</p></div></li>
+          <li class="key"><span class="t">09:30–10:35</span><div><b>Hybrid Games</b><p>Heats of four, a new heat every 5:30. Brno 7 heats, Ostrava 8 heats.</p></div></li>
+          <li><span class="t">09:45–09:55</span><div><b>Warm-up · later heats</b><p>With a coach, away from the race lanes.</p></div></li>
+          <li><span class="t">10:40–10:50</span><div><b>Results</b><p>Rankings published plus 5 minutes for score queries.</p></div></li>
+          <li class="key"><span class="t">10:50–11:00</span><div><b>Awards</b><p>Two divisions and a group photo.</p></div></li>
         </ul>
-        <div class="xmas"><b>Then the Christmas party</b><p>We close the year with a race. After the awards we stay together for the Christmas party. Details coming: <span class="ph">[venue and time]</span></p></div>
-        <p class="note">Not racing? Come and cheer. The whole race fits between 9:00 and 11:00.</p>
+        <p class="note">The programme ends at 12:00. Not racing? Come and cheer. Prague VOL 2 has its own full-day schedule, 9:00–16:00, out on 20 December.</p>
       </div>
     </div>
   </section>
@@ -974,10 +1030,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <article><span class="role">Speaker</span><h3>Ria Suchánek Hrušovská</h3><p>Calls the heats, keeps the energy up and hosts the awards.</p><a class="team-link" href="https://www.instagram.com/riahrusovskaofficial/" target="_blank" rel="noopener">@riahrusovskaofficial</a></article>
         <article><span class="role">Head Judge</span><h3>Michal Holotík</h3><p>Standards, judges briefing and calls on disputed situations.</p></article>
       </div>
-      <p class="note">The race takes place at Form Factory Vinohradská, one of four HYROX Training Clubs. <a href="https://hyroxtrainingclub.cz/en/" target="_blank" rel="noopener">Classes and schedules →</a></p>
-      <div class="crew-band">
-        <a class="btn btn-white crew-link" href="/en/crew/">Want to be on the crew? Sign up as a judge or volunteer →</a>
-      </div>
+      <p class="note">We run the races at Form Factory in Prague, Brno and Ostrava. <a href="https://hyroxtrainingclub.cz/en/" target="_blank" rel="noopener">Classes and schedules →</a></p>
     </div>
   </section>
 
@@ -991,22 +1044,23 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <div class="prep-g">
         <div class="ck" data-of="packed">
           <div class="ck-top"><div class="ck-bar"><i></i></div><span class="ck-n">0 / 8 packed</span><button type="button" class="ck-reset">Clear</button></div>
-          <ul><li><label><input type="checkbox" data-k="1"><span>Shoes for running and the sled</span></label></li><li><label><input type="checkbox" data-k="2"><span>Spare shirt and socks</span></label></li><li><label><input type="checkbox" data-k="3"><span>Water</span></label></li><li><label><input type="checkbox" data-k="4"><span>A small snack for after the race</span></label></li><li><label><input type="checkbox" data-k="5"><span>Towel</span></label></li><li><label><input type="checkbox" data-k="6"><span>Chalk for DB snatch and the sled</span></label></li><li><label><input type="checkbox" data-k="7"><span>Clothes for the Christmas party</span></label></li><li><label><input type="checkbox" data-k="8"><span>Your heat and lane from the email</span></label></li></ul>
+          <ul><li><label><input type="checkbox" data-k="1"><span>Shoes for running and the sled</span></label></li><li><label><input type="checkbox" data-k="2"><span>Spare shirt and socks</span></label></li><li><label><input type="checkbox" data-k="3"><span>Water</span></label></li><li><label><input type="checkbox" data-k="4"><span>A small snack for after the race</span></label></li><li><label><input type="checkbox" data-k="5"><span>Towel</span></label></li><li><label><input type="checkbox" data-k="6"><span>Chalk for DB snatch and the sled</span></label></li><li><label><input type="checkbox" data-k="7"><span>Warm clothes for after the race</span></label></li><li><label><input type="checkbox" data-k="8"><span>Your heat and lane from the email</span></label></li></ul>
           <p class="ck-done" hidden>You have everything. Now get a good night's sleep.</p>
         </div>
         <div class="venue">
           <span class="lbl">Where</span>
-          <p class="ev-a">Form Factory Hybrid Games</p>
-          <p class="ev-b">5. 12. 2026</p>
-          <p class="ev-c">Vinohradská</p>
-          <p class="ev-d">Vinohradská 190, Prague 3</p>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Vinohradsk%C3%A1+190+Praha" target="_blank" rel="noopener">Open in maps ›</a>
-          <span class="lbl">The day at a glance</span>
+          <p class="ev-a">Praha VOL 2 · Saturday 23 Jan 2027</p>
+          <p class="ev-d">Form Factory Vinohradská, Vinohradská 190, Prague 3 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Vinohradsk%C3%A1+190+Praha" target="_blank" rel="noopener">Open in maps ›</a></p>
+          <p class="ev-a">Brno VOL 1 · Sunday 24 Jan 2027</p>
+          <p class="ev-d">Form Factory Campus, Palachovo nám. 726/2, Brno · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Campus+Palachovo+n%C3%A1m.+726%2F2+Brno" target="_blank" rel="noopener">Open in maps ›</a></p>
+          <p class="ev-a">Ostrava VOL 1 · Sunday 31 Jan 2027</p>
+          <p class="ev-d">Form Factory Hrabová, Krmelínská, Ostrava · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Hrabov%C3%A1+Krmel%C3%ADnsk%C3%A1+Ostrava" target="_blank" rel="noopener">Open in maps ›</a></p>
+          <span class="lbl">The day at a glance · Brno and Ostrava</span>
           <dl>
             <dt>09:00</dt><dd>Check-in</dd>
             <dt>09:30</dt><dd>First heat</dd>
-            <dt>10:52</dt><dd>Awards</dd>
-            <dt>11:00</dt><dd>Christmas party</dd>
+            <dt>10:50</dt><dd>Awards</dd>
+            <dt>12:00</dt><dd>Programme ends</dd>
           </dl>
         </div>
       </div>
@@ -1020,23 +1074,24 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <h2>Before you sign <strong>up</strong></h2>
       </div>
       <div class="faq-list">
-        <details open><summary>Who is the Hybrid Challenge for?</summary><p>Anyone who trains HYROX, CrossFit or functional fitness and wants to test it against the clock. Every station is an AMRAP, so nobody gets stuck. You go at your pace and collect reps.</p></details>
-        <details><summary>How long will I be there?</summary><p>Check-in is at 9:00, the awards finish at 11:00. The workout itself takes 26 minutes. The Christmas party follows.</p></details>
-        <details><summary>How much is the entry fee?</summary><p>The entry fee is CZK 349, paid at registration. Capacity is 40 athletes in total.</p></details>
-        <details><summary>When do I find out my heat?</summary><p>After registration closes we email you your heat and lane. You can then find your exact times in the Heats section.</p></details>
-        <details><summary>What should I bring?</summary><p>Shoes for running and the sled, water, a towel and something to change into for the party. You get your number at check-in.</p></details>
-        <details><summary>Where can I see results?</summary><p>Live rankings on the website via the QR code at check-in and in the gym. Final results at 10:52 after a five-minute query window.</p></details>
+        <details open><summary>Who is Hybrid Games for?</summary><p>Anyone who trains hybrid, CrossFit or functional fitness and wants to test it against the clock. Every station is an AMRAP, so nobody gets stuck. You go at your pace and collect reps. Preparation tips (in Czech): <a href="/jak-se-pripravit/">How to prepare for Hybrid Games</a>.</p></details>
+        <details><summary>How long will I be there?</summary><p>Brno and Ostrava: check-in at 9:00, done by 12:00, the workout itself takes 26 minutes. Prague VOL 2 is a full-day event, 9:00–16:00.</p></details>
+        <details><summary>How much is the entry fee?</summary><p>Brno and Ostrava CZK 349, Prague VOL 2 CZK 549. Capacity: Prague 60, Brno 26, Ostrava 30 spots.</p></details>
+        <details><summary>When do I find out my heat?</summary><p>We'll email you your heat and lane before the race. Then find your exact time in the Heats section.</p></details>
+        <details><summary>What should I bring?</summary><p>Shoes for running and the sled, a drink, a towel and a change of clothes. You get your number at check-in.</p></details>
+        <details><summary>Where can I see results?</summary><p>Live standings on the website via the QR code at check-in and in the hall. Final results after the awards.</p></details>
+        <details><summary>What format will Prague VOL 2 have?</summary><p>Different from VOL 1. We publish the format and standards on 20 December 2026. It will be a full-day event with snacks, food and an athlete area for recovery and rest. Stay tuned.</p></details>
       </div>
     </div>
   </section>
 
   <section class="cta" id="registrace">
     <div class="wrap">
-      <p class="eyebrow">Register</p>
-      <h2>Forty spots.<br><strong>One is yours.</strong></h2>
-      <p class="lead">Saturday 5 December, Form Factory Vinohradská. Pick your division, pay the entry fee and we'll send your heat and lane before the race. Then we close the year together.</p>
+      <p class="eyebrow">Pick a race</p>
+      <h2>Three cities.<br><strong>Pick your race.</strong></h2>
+      <p class="lead">Prague 23 Jan, Brno 24 Jan, Ostrava 31 Jan. Registration links go live here and on Instagram @hyroxprague. Want a spot now? Drop us a line.</p>
       <div class="cta-row">
-        <a class="btn btn-red" href="#registrace">Register <span class="ph">[LINK]</span></a>
+        <a class="btn btn-red" href="#zavody">Pick a race</a>
         <span class="mail">Questions: <b>info@hyrox-czech.cz</b> · <b>+420 722 077 070</b></span>
       </div>
     </div>
@@ -1046,7 +1101,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 <footer>
   <div class="wrap">
     <nav class="net" aria-label="STR2G websites"><p class="net-h">STR2G websites</p><ul><li><a tabindex="-1" href="https://hyrox-prague.eu/" target="_blank" rel="noopener"><b>HYROX Prague</b><span>HYROX training and race prep</span><i>hyrox-prague.eu</i></a></li><li><a tabindex="-1" href="https://str2g.com/" target="_blank" rel="noopener"><b>STR2G Online</b><span>Online HYROX programs</span><i>str2g.com</i></a></li><li><a tabindex="-1" href="https://hyroxtrainingclub.cz/en/" target="_blank" rel="noopener"><b>HYROX Training Club</b><span>HYROX classes in Prague, Brno and Ostrava</span><i>hyroxtrainingclub.cz</i></a></li><li><a tabindex="-1" href="https://www.ladislavsuchanek.cz/en/" target="_blank" rel="noopener"><b>Ladislav Suchánek</b><span>Personal training, nutrition &amp; massage</span><i>ladislavsuchanek.cz</i></a></li><li><a tabindex="-1" href="https://riahrusovska.cz/en/" target="_blank" rel="noopener"><b>Ria Suchánek Hrušovská</b><span>Mental coaching for athletes</span><i>riahrusovska.cz</i></a></li><li><a tabindex="-1" href="https://strongertogether.cz/en/" target="_blank" rel="noopener"><b>Stronger Together</b><span>Láďa &amp; Ria – all our projects</span><i>strongertogether.cz</i></a></li><li><a tabindex="-1" href="https://xenomczech.cz/en/" target="_blank" rel="noopener"><b>STR2G TEN</b><span>XENOM prep · 10 events</span><i>xenomczech.cz</i></a></li></ul></nav>
-    <span>Form Factory Hybrid Games · Form Factory × STR2G · Vinohradská 190, Prague 3</span>
+    <span>Form Factory Hybrid Games · Form Factory × STR2G · Praha · Brno · Ostrava</span>
     <span><a href="https://www.formfactory.cz/hyrox/" target="_blank" rel="noopener">formfactory.cz/hyrox</a> · <a href="https://www.instagram.com/hyroxprague/" target="_blank" rel="noopener">@hyroxprague</a> · <a href="#" onclick="window.cookieSettings&&cookieSettings();return false">Cookies</a></span>
   </div>
 </footer>
@@ -1059,7 +1114,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 
   /* Hybrid Challenge 5. 12. 2026: první vlna 9:30, nová vlna každých 5:30, 4:00 práce, call-up 6 min před startem */
   function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return pad(h)+':'+pad(m)+(x?':'+pad(x):'');}
-  var FIRST=9*3600+30*60, GAP=330, WORK=240, CALL=360, WAVES=10;
+  var FIRST=9*3600+30*60, GAP=330, WORK=240, CALL=360, WAVES=8;
 
   /* kdy startuju */
   document.querySelectorAll('.finder').forEach(function(f){
