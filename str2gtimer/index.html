@@ -438,7 +438,7 @@ function sumSegs(segs){var t=0;for(var i=0;i<segs.length;i++){if(segs[i].dur==nu
 function block(title,meta,segs,note){return {title:title,meta:meta,segs:segs,note:note||''};}
 function err(title,note){return {title:title,error:true,note:note,segs:[]};}
 
-function parseCore(raw,tr){
+function parseCore(raw,tr,every){
   var s=norm(raw);
   if(!s) return null;
   var rounds=null,m;
@@ -532,8 +532,13 @@ function parseCore(raw,tr){
     else{
       var W0=val(wT,'auto');rest=rT?val(rT,'auto'):0;
       if(W0<tr+10) return err(fmt(W0)+' WORK','Přechod '+fmt(tr)+' se do práce '+fmt(W0)+' nevejde.');
-      parts=[Math.ceil((W0-tr)/2),Math.floor((W0-tr)/2)];
+      if(every&&every<W0){
+        /* "12:00, switch every 3:00, transition 0:15": parts of 3:00, the transition runs between them */
+        var np=Math.min(Math.ceil(W0/every),60);parts=[];
+        for(var pi0=0;pi0<np;pi0++)parts.push(pi0<np-1?every:W0-every*(np-1));
+      }else parts=[Math.ceil((W0-tr)/2),Math.floor((W0-tr)/2)];
     }
+    var same=parts.length>2&&parts.every(function(x){return x===parts[0];});
     var gT=parts.reduce(function(a,b){return a+b;},0)+tr*(parts.length-1),R0=rounds||1;
     segs=[];
     for(var r0=1;r0<=R0;r0++){
@@ -544,7 +549,7 @@ function parseCore(raw,tr){
       });
       if(rest&&r0<R0)segs.push({phase:'rest',label:'Rest',dur:rest,round:r0,rounds:R0});
     }
-    return block(R0+' × '+fmt(gT)+(rest?' / '+fmt(rest):''),kol(R0)+' · '+parts.map(fmt).join(' + přechod '+fmt(tr)+' + ')+(rest?' / '+fmt(rest)+' pauza':'')+' · celkem '+fmt(sumSegs(segs)),segs);
+    return block(R0+' × '+fmt(gT)+(rest?' / '+fmt(rest):''),kol(R0)+' · '+(same?parts.length+'× '+fmt(parts[0])+' práce, mezi nimi přechod '+fmt(tr):parts.map(fmt).join(' + přechod '+fmt(tr)+' + '))+(rest?' / '+fmt(rest)+' pauza':'')+' · celkem '+fmt(sumSegs(segs)),segs);
   }
   if(wT&&rounds!==null){
     var ws=val(wT,'auto');rest=rT?val(rT,'auto'):0;
@@ -608,7 +613,9 @@ function parseLine(raw){
     t=tokens(m[1])[0];
     if(t){tr=val(t,'auto');s=s.replace(m[0],' ');}
   }
-  var b=parseCore(s,tr);
+  var every=0;
+  if(tr&&cues.every){every=cues.every;cues.every=0;any=cues.at.length>0;}
+  var b=parseCore(s,tr,every);
   if(tb&&b&&!b.error)b=betweenRounds(b,tb);
   if(any){
     if(b&&hasWork(b))addCues(b,cues);
@@ -650,7 +657,7 @@ function timeline(blocks,prep){
   if(!(snd>=0&&snd<=2))snd=2;
   var blocks=[];
 
-  var presets=['AMRAP 12','EMOM 20','E2MOM 16','For time, cap 15','Tabata','5x 3:00 / 1:00','10x 40/20','8x 5:00 / 0:30, transition 0:20','8x 4:30 / 0:30, swap every 1:00','6x 1:00 work / 15s transition','4x 800 m run / rest 2 min'];
+  var presets=['AMRAP 12','EMOM 20','E2MOM 16','For time, cap 15','Tabata','5x 3:00 / 1:00','10x 40/20','8x 5:00 / 0:30, transition 0:20','8x 4:30 / 0:30, swap every 1:00','6x 1:00 work / 15s transition','3x 12:00 / 0:30, switch every 3:00, transition 0:15','4x 800 m run / rest 2 min'];
   presets.forEach(function(p){
     var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p;
     b.addEventListener('click',function(){wod.value=p;refresh();});
