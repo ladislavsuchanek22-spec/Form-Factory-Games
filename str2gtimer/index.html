@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0;-webkit-tap-hig
 /* ---------- setup ---------- */
 .setup{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
 .top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.setup h1{font-size:clamp(44px,12vw,76px)}
+.setup h1{font-size:clamp(36px,9vw,58px)}
 .field{display:flex;flex-direction:column;gap:10px}
 textarea{width:100%;min-height:112px;resize:vertical;background:var(--surface);color:var(--fg);border:1px solid var(--line-strong);border-radius:0;padding:14px;font-family:var(--font-mono);font-size:16px;line-height:1.5}
 textarea::placeholder{color:#6d6a63}
@@ -89,6 +89,41 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .seg button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700;position:relative}
 .go{width:100%}
 .claim{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
+
+/* ---------- builder: steppers instead of typing ---------- */
+.tabs{width:100%}
+.tabs button{flex:1;font-size:14px;min-height:48px}
+.builder{display:flex;flex-direction:column;gap:16px}
+.types .chip{font-size:13px;min-height:44px;padding:10px 14px}
+.types .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.st{background:var(--bg);padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.st .lab{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ctl2{display:flex;align-items:center;gap:8px}
+.ctl2 button{width:56px;height:56px;flex:none;background:transparent;border:1px solid var(--line-strong);font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ctl2 button:active{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.ctl2 output{flex:1;min-width:0;text-align:center;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.ctl2 output{cursor:text;border-bottom:1px dashed var(--line-strong);padding-bottom:2px}
+.ctl2 output:hover{border-bottom-color:var(--gold)}
+.ctl2 .typed{flex:1;min-width:0;width:100%;height:56px;text-align:center;background:var(--surface);color:var(--fg);border:1px solid var(--gold);border-radius:0;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:30px;font-variant-numeric:tabular-nums;padding:0 4px}
+.ctl2 .typed:focus{outline:none}
+.ctl2 output.z{font-size:18px;color:var(--muted);white-space:normal}
+.st .seg button{flex:1;min-height:56px}
+.bprev{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--gold);padding-left:12px}
+.bprev .m{font-family:var(--font-mono);font-size:13px;overflow-wrap:anywhere}
+.bprev b{font-family:var(--font-mono);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
+.quick{display:flex;flex-direction:column;gap:14px}
+.qgroup{display:flex;flex-direction:column;gap:8px}
+.qchip{display:inline-flex}
+.qchip .chip{border-right:0}
+.qx{min-width:40px;min-height:40px;padding:0 10px;background:transparent;border:1px solid var(--line-strong);color:var(--muted);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.qx[data-armed]{background:var(--signal);border-color:var(--signal);color:#fff}
+.plan li{grid-template-columns:36px 1fr 44px}
+.plan .rm{width:44px;height:44px;align-self:center;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:20px;line-height:1}
+.plan .rm:hover{border-color:var(--signal);color:var(--signal)}
+.saverow{display:flex;flex-wrap:wrap;gap:8px}
+.saverow input{flex:1 1 200px;min-width:0;min-height:56px;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line-strong);border-radius:0;font-family:var(--font-body);font-size:16px}
+.saverow input:focus{outline:none;border-color:var(--gold)}
 
 /* ---------- timer ---------- */
 .timer{--pt:14px;--px:20px;--pb:18px;position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;gap:12px;overflow:hidden;
@@ -238,9 +273,33 @@ textarea:focus{outline:none;border-color:var(--gold)}
   </header>
 
   <p class="eb">01 / Workout</p>
-  <h1 class="d">Vlož workout. Timer se nastaví <span class="g">sám.</span></h1>
+  <h1 class="d">Naklikej workout. Timer se nastaví <span class="g">sám.</span></h1>
 
-  <div class="field">
+  <section class="quick" id="quick" hidden>
+    <div class="qgroup" id="savedWrap" hidden>
+      <p class="eb">Uložené</p>
+      <div class="chips" id="savedList"></div>
+    </div>
+    <div class="qgroup" id="recentWrap" hidden>
+      <p class="eb">Naposledy spuštěné</p>
+      <div class="chips" id="recentList"></div>
+    </div>
+  </section>
+
+  <div class="seg tabs" id="modeSeg" role="group" aria-label="Způsob zadání">
+    <button type="button" data-mode="build">Naklikat</button>
+    <button type="button" data-mode="text">Napsat</button>
+  </div>
+
+  <div class="builder" id="builder">
+    <div class="chips types" id="bTypes" role="group" aria-label="Typ bloku"></div>
+    <div class="steps" id="bSteps"></div>
+    <p class="hint">Čas nastavíš tlačítky − a +, nebo klepni na číslo a napiš ho: 315 nebo 3:15 je 3:15.</p>
+    <div class="bprev" aria-live="polite"><span class="m" id="bLine"></span><b id="bSum"></b></div>
+    <button class="btn" id="bAdd" type="button">Přidat do workoutu +</button>
+  </div>
+
+  <div class="field" id="textField">
     <label class="sr" for="wod">Typ workoutu</label>
     <textarea id="wod" rows="3" spellcheck="false" autocapitalize="characters" placeholder="AMRAP 12&#10;REST 3 MIN&#10;EMOM 10"></textarea>
     <p class="hint">Stačí typ workoutu. Víc bloků piš pod sebe, každý na svůj řádek. Řádky se cviky timer přeskočí. Přechod uvnitř práce přidáš slovem transition, hlášení střídání přes swap every nebo swap at.</p>
@@ -250,8 +309,15 @@ textarea:focus{outline:none;border-color:var(--gold)}
   <section class="sec" aria-live="polite">
     <p class="eb">02 / Plán timeru</p>
     <ol class="plan" id="plan"></ol>
-    <p class="empty" id="empty" hidden>Z toho zatím timer nepostavím. Zkus třeba AMRAP 12, EMOM 20, For time cap 15, Tabata nebo 5x 3:00 / 1:00.</p>
+    <p class="empty" id="empty" hidden>Zatím tu nic není. Naklikej blok nahoře a dej Přidat do workoutu, nebo ho napiš.</p>
     <p class="sum" id="sum"></p>
+    <div class="saverow">
+      <label class="sr" for="saveName">Název workoutu</label>
+      <input id="saveName" type="text" maxlength="40" autocomplete="off" placeholder="Název, třeba Engine stanice">
+      <button class="btn btn-ghost" id="saveBtn" type="button">Uložit</button>
+      <button class="btn btn-ghost" id="clearBtn" type="button">Vymazat</button>
+    </div>
+    <p class="sum" id="saveMsg"></p>
   </section>
 
   <section class="sec">
@@ -625,11 +691,11 @@ function parseLine(raw){
 }
 function parseWorkout(text){
   var out=[];
-  text.split(/\n|;/).forEach(function(line){
+  text.split(/\n|;/).forEach(function(line,idx){
     var b=parseLine(line);
     if(!b)return;
-    if(b.mod){for(var i=out.length-1;i>=0;i--)if(hasWork(out[i])){addCues(out[i],b.cues);break;}return;}
-    out.push(b);
+    if(b.mod){for(var i=out.length-1;i>=0;i--)if(hasWork(out[i])){addCues(out[i],b.cues);out[i].lines.push(idx);break;}return;}
+    b.lines=[idx];out.push(b);
   });
   return out;
 }
@@ -647,6 +713,69 @@ function timeline(blocks,prep){
   return segs;
 }
 /*PARSER-END*/
+/*BUILDER-START*/
+/* Each block type: fields shown as steppers, and make() writes the same text a coach would type,
+   so the parser stays the one place that knows what a workout means. */
+var BT=[
+  {id:'int',label:'Intervaly',f:[
+    {k:'n',l:'Kola',t:'n',d:8,min:1,max:99},
+    {k:'w',l:'Práce',t:'t',d:40,min:5},
+    {k:'r',l:'Pauza',t:'t',d:20,min:0,z:'Bez pauzy'},
+    {k:'rt',l:'Mezi koly',t:'o',d:'rest',o:[['rest','Pauza'],['trans','Přechod']],when:function(v){return v.r>0;}}],
+   make:function(v){
+     if(!v.r)return v.n+'x '+fmt(v.w);
+     return v.rt==='trans'?v.n+'x '+fmt(v.w)+' work / '+fmt(v.r)+' transition':v.n+'x '+fmt(v.w)+' / '+fmt(v.r);
+   }},
+  {id:'st',label:'Stanice',f:[
+    {k:'n',l:'Počet stanic',t:'n',d:3,min:1,max:20},
+    {k:'len',l:'Délka stanice',t:'t',d:720,min:30},
+    {k:'sw',l:'Střídání po',t:'t',d:180,min:0,z:'Bez střídání'},
+    {k:'tr',l:'Přechod při střídání',t:'t',d:15,min:0,z:'Jen hlášení Swap',when:function(v){return v.sw>0&&v.sw<v.len;}},
+    {k:'rest',l:'Pauza mezi stanicemi',t:'t',d:30,min:0,z:'Bez pauzy',when:function(v){return v.n>1;}}],
+   make:function(v){
+     var s=v.n+'x '+fmt(v.len);
+     if(v.n>1&&v.rest)s+=' / '+fmt(v.rest);
+     if(v.sw>0&&v.sw<v.len)s+=v.tr?', switch every '+fmt(v.sw)+', transition '+fmt(v.tr):', swap every '+fmt(v.sw);
+     return s;
+   }},
+  {id:'emom',label:'EMOM',f:[
+    {k:'iv',l:'Každých',t:'t',d:60,min:15},
+    {k:'n',l:'Kola',t:'n',d:20,min:1,max:99}],
+   make:function(v){
+     if(v.iv%60===0)return(v.iv===60?'EMOM':'E'+(v.iv/60)+'MOM')+' x '+v.n;
+     return 'Every '+fmt(v.iv)+' x '+v.n;
+   }},
+  {id:'amrap',label:'AMRAP',f:[
+    {k:'len',l:'Délka',t:'t',d:720,min:30},
+    {k:'n',l:'Kola',t:'n',d:1,min:1,max:20},
+    {k:'rest',l:'Pauza mezi koly',t:'t',d:60,min:0,z:'Bez pauzy',when:function(v){return v.n>1;}}],
+   make:function(v){
+     if(v.n<2)return 'AMRAP '+fmt(v.len);
+     return v.n+'x AMRAP '+fmt(v.len)+(v.rest?' / rest '+fmt(v.rest):'');
+   }},
+  {id:'tabata',label:'Tabata',f:[
+    {k:'n',l:'Kola (0:20 / 0:10)',t:'n',d:8,min:1,max:40}],
+   make:function(v){return 'Tabata '+v.n+' rounds';}},
+  {id:'ft',label:'For time',f:[
+    {k:'cap',l:'Time cap',t:'t',d:900,min:0,z:'Bez limitu'}],
+   make:function(v){return v.cap?'For time, cap '+fmt(v.cap):'For time';}},
+  {id:'rest',label:'Pauza',f:[
+    {k:'r',l:'Délka pauzy',t:'t',d:120,min:5}],
+   make:function(v){return 'Rest '+fmt(v.r);}}
+];
+/* typed time: "3:15", "315" or "3.15" -> 195 s; "45" -> 45 s; "90" -> 90 s */
+function parseTyped(txt,isTime){
+  var t=String(txt).trim().replace(/[.,]/g,':');
+  if(!isTime){var n=parseInt(t.replace(/\D/g,''),10);return isNaN(n)?null:n;}
+  var m=t.match(/^(\d{1,3}):(\d{1,2})$/);
+  if(m)return +m[1]*60+ +m[2];
+  if(!/^\d{1,5}$/.test(t))return null;
+  if(t.length<=2)return +t;
+  return +t.slice(0,-2)*60+ +t.slice(-2);
+}
+function tUp(v){var s=v<60?5:v<300?15:v<600?30:60;return Math.min(3540,Math.floor(v/s)*s+s);}
+function tDn(v){var w=v-1,s=w<60?5:w<300?15:w<600?30:60;return Math.ceil(v/s)*s-s;}
+/*BUILDER-END*/
 
 (function(){
   var $=function(id){return document.getElementById(id);};
@@ -671,7 +800,7 @@ function timeline(blocks,prep){
     var good=blocks.filter(function(b){return !b.error;});
     plan.innerHTML=blocks.map(function(b,i){
       return '<li'+(b.error?' class="err"':'')+'><span class="n">'+String(i+1).padStart(2,'0')+'</span><div><b class="t">'+esc(b.title)+'</b>'+
-        (b.meta?'<span class="m">'+esc(b.meta)+'</span>':'')+(b.note?'<span class="note">'+esc(b.note)+'</span>':'')+'</div></li>';
+        (b.meta?'<span class="m">'+esc(b.meta)+'</span>':'')+(b.note?'<span class="note">'+esc(b.note)+'</span>':'')+'</div><button class="rm" type="button" data-i="'+i+'" aria-label="Odebrat blok '+(i+1)+'">×</button></li>';
     }).join('');
     empty.hidden=blocks.length>0;
     go.disabled=good.length===0;
@@ -690,7 +819,179 @@ function timeline(blocks,prep){
   $('sndSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;snd=+b.dataset.snd;store.set('str2g-timer-sound',snd);paintOpts();});
   wod.addEventListener('input',refresh);
 
-  wod.value=store.get('str2g-timer-wod','')||'EMOM 20';
+  wod.value=store.get('str2g-timer-wod','');
+
+  /* ---------- builder ---------- */
+  var bTypes=$('bTypes'),bSteps=$('bSteps'),bLine=$('bLine'),bSum=$('bSum');
+  var bvals={};try{bvals=JSON.parse(store.get('str2g-timer-builder','{}'))||{};}catch(e){bvals={};}
+  var cur=store.get('str2g-timer-btype','int');
+  if(!BT.some(function(t){return t.id===cur;}))cur='int';
+  function bt(){for(var i=0;i<BT.length;i++)if(BT[i].id===cur)return BT[i];return BT[0];}
+  function bv(){
+    var t=bt(),v=bvals[t.id]=bvals[t.id]||{};
+    t.f.forEach(function(f){if(v[f.k]===undefined)v[f.k]=f.d;});
+    return v;
+  }
+  function visible(){var v=bv();return bt().f.filter(function(f){return !f.when||f.when(v);});}
+  function shownVal(f,v){
+    if(f.t==='t')return v[f.k]===0&&f.z?f.z:fmt(v[f.k]);
+    return String(v[f.k]);
+  }
+  var shownKeys='';
+  function paintBuilder(){
+    bTypes.innerHTML=BT.map(function(t){return '<button type="button" class="chip" data-t="'+t.id+'" aria-pressed="'+(t.id===cur)+'">'+t.label+'</button>';}).join('');
+    var v=bv(),vis=visible();
+    shownKeys=vis.map(function(f){return f.k;}).join(',');
+    bSteps.innerHTML=vis.map(function(f){
+      if(f.t==='o')return '<div class="st"><span class="lab">'+f.l+'</span><div class="seg">'+f.o.map(function(o){
+        return '<button type="button" data-k="'+f.k+'" data-o="'+o[0]+'" aria-pressed="'+(v[f.k]===o[0])+'">'+o[1]+'</button>';}).join('')+'</div></div>';
+      var z=f.t==='t'&&v[f.k]===0&&f.z;
+      return '<div class="st"><span class="lab" id="lab-'+f.k+'">'+f.l+'</span><div class="ctl2">'+
+        '<button type="button" data-k="'+f.k+'" data-d="-1" aria-label="Méně, '+f.l+'">−</button>'+
+        '<output id="out-'+f.k+'" data-k="'+f.k+'" tabindex="0" role="button" title="Klepni a napiš číslo" aria-labelledby="lab-'+f.k+'"'+(z?' class="z"':'')+'>'+esc(shownVal(f,v))+'</output>'+
+        '<button type="button" data-k="'+f.k+'" data-d="1" aria-label="Víc, '+f.l+'">+</button></div></div>';
+    }).join('');
+    preview();
+  }
+  function preview(){
+    var line=bt().make(bv()),pb=parseLine(line);
+    bLine.textContent=line;
+    bSum.textContent=pb?(pb.error?pb.note:pb.title+(pb.meta?' · '+pb.meta:'')):'';
+  }
+  function bsave(){store.set('str2g-timer-builder',JSON.stringify(bvals));}
+  function bump(btn){
+    var k=btn.dataset.k,d=+btn.dataset.d,t=bt(),v=bv(),f=null;
+    t.f.forEach(function(x){if(x.k===k)f=x;});
+    if(!f)return;
+    var nv=f.t==='t'?(d>0?tUp(v[k]):tDn(v[k])):v[k]+d;
+    nv=Math.max(f.min||0,Math.min(f.max||3540,nv));
+    if(nv===v[k])return;
+    v[k]=nv;bsave();
+    var keys=visible().map(function(x){return x.k;}).join(',');
+    if(keys!==shownKeys){paintBuilder();return;}
+    var out=$('out-'+k);
+    if(out){out.textContent=shownVal(f,v);out.className=f.t==='t'&&nv===0&&f.z?'z':'';}
+    preview();
+  }
+  var repT=null,skipClick=false;
+  function stopRep(){clearTimeout(repT);repT=null;}
+  bSteps.addEventListener('pointerdown',function(e){
+    var b=e.target.closest('button[data-d]');if(!b)return;
+    skipClick=true;bump(b);stopRep();
+    var n=0;
+    repT=setTimeout(function loop(){if(!b.isConnected)return stopRep();bump(b);n++;repT=setTimeout(loop,n>8?45:110);},450);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){bSteps.addEventListener(ev,stopRep);});
+  document.addEventListener('pointerup',stopRep);
+  bSteps.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){if(skipClick){skipClick=false;return;}bump(b);return;}
+    if(b.dataset.o){bv()[b.dataset.k]=b.dataset.o;bsave();paintBuilder();}
+  });
+  function editField(o){
+    var k=o.dataset.k,f=null,v=bv();
+    bt().f.forEach(function(x){if(x.k===k)f=x;});
+    if(!f||o.dataset.editing)return;
+    var inp=document.createElement('input');
+    inp.type='text';inp.className='typed';inp.inputMode='numeric';inp.autocomplete='off';
+    inp.value=f.t==='t'?fmt(v[k]):String(v[k]);
+    inp.setAttribute('aria-label',f.l+(f.t==='t'?', zapiš třeba 3:15':''));
+    var done=false;
+    function finish(ok){
+      if(done)return;done=true;
+      if(ok){
+        var n=parseTyped(inp.value,f.t==='t');
+        if(n!==null){v[k]=Math.max(f.min||0,Math.min(f.max||(f.t==='t'?3540:99),n));bsave();}
+      }
+      paintBuilder();
+    }
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();finish(true);}
+      else if(e.key==='Escape'){e.preventDefault();finish(false);}
+    });
+    inp.addEventListener('blur',function(){finish(true);});
+    o.replaceWith(inp);inp.focus();inp.select();
+  }
+  bSteps.addEventListener('click',function(e){var o=e.target.closest('output[data-k]');if(o)editField(o);});
+  bSteps.addEventListener('keydown',function(e){var o=e.target.closest('output[data-k]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();editField(o);}});
+  bTypes.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]');if(!b)return;
+    cur=b.dataset.t;store.set('str2g-timer-btype',cur);paintBuilder();
+  });
+  var addT=null;
+  $('bAdd').addEventListener('click',function(){
+    var line=bt().make(bv());
+    wod.value=(wod.value.trim()?wod.value.replace(/\s+$/,'')+'\n':'')+line;
+    refresh();
+    var b=$('bAdd');b.textContent='Přidáno ✓';clearTimeout(addT);addT=setTimeout(function(){b.textContent='Přidat do workoutu +';},1400);
+  });
+
+  /* ---------- input mode ---------- */
+  var mode=store.get('str2g-timer-mode','build');
+  function setMode(m){
+    mode=m==='text'?'text':'build';store.set('str2g-timer-mode',mode);
+    $('builder').hidden=mode!=='build';$('textField').hidden=mode!=='text';
+    [].forEach.call($('modeSeg').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});
+  }
+  $('modeSeg').addEventListener('click',function(e){var b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode);});
+
+  /* ---------- plan: remove a block ---------- */
+  plan.addEventListener('click',function(e){
+    var b=e.target.closest('.rm');if(!b)return;
+    var bl=blocks[+b.dataset.i];if(!bl||!bl.lines)return;
+    var parts=wod.value.split(/\n|;/);
+    bl.lines.forEach(function(k){parts[k]=null;});
+    wod.value=parts.filter(function(x){return x!==null;}).join('\n');
+    refresh();
+  });
+
+  /* ---------- saved and recent workouts (this device only) ---------- */
+  var SK='str2g-timer-saved',RK='str2g-timer-recent',msgT=null;
+  function getList(k){try{var a=JSON.parse(store.get(k,'[]'));return Array.isArray(a)?a:[];}catch(e){return [];}}
+  function setList(k,a){store.set(k,JSON.stringify(a));}
+  function titleOf(){
+    var t=blocks.filter(function(b){return !b.error;}).map(function(b){return b.title;}).join(' + ');
+    return t.length>48?t.slice(0,47)+'…':t;
+  }
+  function say2(t){var m=$('saveMsg');m.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){m.textContent='';},3000);}
+  function paintQuick(){
+    var sv=getList(SK),rc=getList(RK);
+    $('savedList').innerHTML=sv.map(function(x,i){
+      return '<span class="qchip"><button type="button" class="chip" data-load="s'+i+'">'+esc(x.n)+'</button>'+
+        '<button type="button" class="qx" data-del="'+i+'" aria-label="Smazat '+esc(x.n)+'">×</button></span>';}).join('');
+    $('recentList').innerHTML=rc.map(function(x,i){return '<button type="button" class="chip" data-load="r'+i+'">'+esc(x.n)+'</button>';}).join('');
+    $('savedWrap').hidden=!sv.length;$('recentWrap').hidden=!rc.length;$('quick').hidden=!sv.length&&!rc.length;
+  }
+  $('quick').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.load){
+      var src=b.dataset.load[0]==='s'?getList(SK):getList(RK),x=src[+b.dataset.load.slice(1)];
+      if(x){wod.value=x.t;refresh();if(x.n&&b.dataset.load[0]==='s')$('saveName').value=x.n;}
+      return;
+    }
+    if(b.dataset.del!==undefined){
+      if(!b.dataset.armed){
+        b.dataset.armed='1';b.textContent='Smazat?';
+        setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='×';}},3000);
+        return;
+      }
+      var sv=getList(SK);sv.splice(+b.dataset.del,1);setList(SK,sv);paintQuick();
+    }
+  });
+  $('saveBtn').addEventListener('click',function(){
+    if(!blocks.some(function(b){return !b.error;})){say2('Není co uložit. Nejdřív přidej blok.');return;}
+    var n=$('saveName').value.trim()||titleOf(),sv=getList(SK).filter(function(x){return x.n!==n;});
+    sv.unshift({n:n,t:wod.value.trim()});setList(SK,sv.slice(0,30));
+    $('saveName').value='';paintQuick();say2('Uloženo: '+n);
+  });
+  $('saveName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('saveBtn').click();}});
+  $('clearBtn').addEventListener('click',function(){wod.value='';refresh();});
+  function addRecent(){
+    var t=wod.value.trim();if(!t)return;
+    var rc=getList(RK).filter(function(x){return x.t!==t;});
+    rc.unshift({n:titleOf(),t:t});setList(RK,rc.slice(0,5));paintQuick();
+  }
+  setMode(mode);paintBuilder();paintQuick();
   paintOpts();refresh();
 
   /* ---------- home-screen app ---------- */
@@ -988,6 +1289,7 @@ function timeline(blocks,prep){
 
   function open(){
     if(!blocks.some(function(b){return !b.error;}))return;
+    addRecent();
     audioOn();load();
     setupEl.hidden=true;timerEl.hidden=false;last={};
     begin();render();
