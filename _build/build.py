@@ -29,11 +29,10 @@ SITE = "https://formfactorygames.cz"
 LANGS = {
     "cz": ("cs", "/", "cs_CZ", "CZ"),
     "en": ("en", "/en/", "en_US", "EN"),
-    "pl": ("pl", "/pl/", "pl_PL", "PL"),
-    "de": ("de", "/de/", "de_DE", "DE"),
 }
+# PL a DE vypnuté 26. 12. 2026: /pl/* a /de/* přesměrovává netlify.toml na /en/
 VERIFY = "abf25QrYbQI8uNUvQ5bWpJksa7UN_hBxoRfm9DcwIHs"
-LASTMOD = "2026-12-08"
+LASTMOD = "2026-12-26"
 
 STYLE = (B / "style.css").read_text(encoding="utf-8")
 TPL = Template((B / "template.tpl").read_text(encoding="utf-8"))

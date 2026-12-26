@@ -76,7 +76,7 @@ def page(slug, a, cs_html):
     url = f"{SITE}/{slug}/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Form Factory Games", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "Form Factory Hybrid Games", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": a["h1"], "item": url}]},
         {"@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "cs", "mainEntityOfPage": url,
          "author": {"@type": "Person", "name": "Ladislav Suchánek"}, "image": SITE + "/img/hero.jpg"},
