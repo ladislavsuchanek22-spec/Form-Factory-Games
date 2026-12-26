@@ -5,34 +5,36 @@
       <span class="brand-t"><b>Form Factory</b><i>Hybrid Games</i></span>
     </a>
     <ul>
-      <li><a href="#zavody">${nav_zv}</a></li>
-      <li><a href="#praha-vol2">Praha VOL 2</a></li>
-      <li><a href="#workouty">Brno VOL 1</a></li>
-            <li><a href="#vlny">${nav_wv}</a></li>
+      <li><a href="#workouty">${nav_wo}</a></li>
+      <li><a href="#zateze">${nav_wt}</a></li>
+      <li><a href="#vlny">${nav_wv}</a></li>
       <li><a href="#program">${nav_pg}</a></li>
+      <li><a href="#pravidla">${nav_rules}</a></li>
       <li><a href="#priprava">${prep_eb}</a></li>
-      <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
       <nav class="lsw" aria-label="${lang_aria}">${LANGLINKS}</nav>
-      <a class="btn btn-ghost" href="#zavody">${nav_reg} ›</a>
+      <a class="btn btn-ghost" href="#registrace">${reg_btn} ›</a>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="hero-img"><img src="/img/hero2.webp" alt="${hero_alt}"></div>
+  <section class="hero rh">
+    <div class="hero-img"><img src="/img/sled.webp" alt="${hero_alt}"></div>
     <div class="wrap hero-grid">
       <div class="hero-main">
-      <p class="when"><b>${when_date}</b> <span>·</span> <span>${when_time}</span></p>
-      <h1><span class="h1-s">Form Factory Hybrid</span><span class="h1-l">Games</span></h1>
-      <p class="lead">${hero_lead}</p>
+      <p class="crumb"><a href="${HOME}">‹ ${back}</a></p>
+      <p class="when"><b>${zb_date}</b> <span>·</span> <span>9:00–12:00</span></p>
+      <h1><span class="h1-s">Form Factory Hybrid Games</span><span class="h1-l">Brno <em>VOL 1</em></span></h1>
+      <p class="lead">${b_lead}</p>
+      <p class="race-f rf"><span>Form Factory Campus</span><span>${b_chip1}</span><span>${b_chip2}</span><span>${b_chip3}</span></p>
       <div class="hero-cta">
-        <a class="btn btn-red" href="#zavody">${hero_cta1}</a>
-        <a class="btn btn-ghost" href="#workouty">${hero_cta2} ›</a>
+        <a class="btn btn-red" href="#registrace">${reg_btn}</a>
+        <a class="btn btn-ghost" href="/brno/vol1/vysledky/">${btn_res} ›</a>
+        <a class="btn btn-ghost" href="/brno/vol1/vlny/">${btn_when} ›</a>
       </div>
-      <div class="cdown" data-t="2027-01-23T09:00:00+01:00" hidden>
+      <div class="cdown" data-t="2027-01-24T09:00:00+01:00" hidden>
         <span class="lbl">${cd_h}</span>
         <div class="cd-u"><b data-u="d">00</b><small>${cd_d}</small></div>
         <div class="cd-u"><b data-u="h">00</b><small>${cd_hh}</small></div>
@@ -40,118 +42,7 @@
         <div class="cd-u"><b data-u="s">00</b><small>${cd_s}</small></div>
       </div>
       </div>
-      <p class="hero-side"><b>Form Factory Hybrid Games</b><span>${hs1}</span><span>${hs2}</span></p>
-    </div>
-  </section>
-
-  <div class="stats">
-    <div class="wrap">
-      <div class="stat"><strong>2</strong><span>${st1}</span></div>
-      <div class="stat"><strong>86</strong><span>${st4}</span></div>
-      <div class="stat"><strong>5</strong><span>${st2}</span></div>
-      <div class="stat"><strong>4:00</strong><span>${st3}</span></div>
-    </div>
-  </div>
-
-  <section class="races-sec" id="zavody">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">${nav_zv}</p>
-        <h2>${zv_h}</h2>
-        <p class="lead">${zv_lead}</p>
-      </div>
-      <div class="races races2">
-        <article class="race race-hl">
-          <span class="race-k">Praha · VOL 2</span>
-          <h3>${zp_date}</h3>
-          <p class="race-t">9:00–16:00</p>
-          <p class="race-v"><b>Form Factory Vinohradská</b>${addr}</p>
-          <p>${zp_p}</p>
-          <p class="race-f"><span>60 ${z_spots}</span><span>${zp_fee}</span></p>
-          <p class="race-st">${zp_st}</p>
-        </article>
-        <article class="race">
-          <span class="race-k">Brno · VOL 1</span>
-          <h3>${zb_date}</h3>
-          <p class="race-t">9:00–12:00</p>
-          <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
-          <p>${zb_p}</p>
-          <p class="race-f"><span>30 ${z_spots}</span><span>${z1_fee}</span></p>
-          <p class="race-st">${z_reg}</p>
-        </article>
-      </div>
-      <p class="note arch">${ar_t} <a href="/result/">${ar_res} ›</a> <a href="/praha/vol1/">${ar_arch} ›</a></p>
-    </div>
-  </section>
-
-  <section class="alt" id="praha-vol2">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Praha · VOL 2 · ${hs1d}</p>
-        <h2>${p2_h}</h2>
-        <p class="lead">${p2_lead}</p>
-      </div>
-      <div class="races p2w">
-        <article class="race">
-          <span class="race-k">WOD 1</span>
-          <h3>For time</h3>
-          <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>100</b> Wall balls</li></ul>
-          <p>${p2_w1n}</p>
-          <p class="race-f"><span>Wall ball 4/6 kg</span><span>${p2_w1t}</span></p>
-        </article>
-        <article class="race">
-          <span class="race-k">WOD 2</span>
-          <h3>For time</h3>
-          <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li><li><b>10/15 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li></ul>
-          <p class="race-f"><span>Sled 120/170 kg</span></p>
-        </article>
-        <article class="race">
-          <span class="race-k">WOD 3</span>
-          <h3>For time</h3>
-          <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>30</b> Hand release push-ups</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
-          <p class="race-f"><span>KB 16/24 kg</span></p>
-        </article>
-        <article class="race race-hl">
-          <span class="race-k">${p2_fk}</span>
-          <h3>${p2_fh}</h3>
-          <p class="race-t">TC 10 min</p>
-          <p>${p2_fp}</p>
-          <p class="race-st">${p2_fs}</p>
-        </article>
-      </div>
-      <div class="p2day">
-        <h3>${p2_dh}</h3>
-        <ol>
-          <li><span>9:00</span><b>${p2_d1}</b></li>
-          <li><span>${p2_t2}</span><b>${p2_d2}</b></li>
-          <li><span>${p2_t3}</span><b>${p2_d3}</b></li>
-          <li><span>${p2_t4}</span><b>${p2_d4}</b></li>
-          <li><span>16:00</span><b>${p2_d5}</b></li>
-        </ol>
-      </div>
-      <p class="note">${p2_note}</p>
-    </div>
-  </section>
-
-  <section class="concept">
-    <div class="wrap">
-      <div class="concept-text">
-        <p class="eyebrow">${ab_eb}</p>
-        <h2>${ab_h}</h2>
-        <p>${ab_p1}</p>
-        <p>${ab_p2}</p>
-        <div class="cats">
-          <div><span>${cat_w}</span><b>Women</b></div>
-          <div><span>${cat_m}</span><b>Men</b></div>
-        </div>
-      </div>
-      <figure>
-        <img loading="lazy" decoding="async" src="/img/stations.webp" alt="${fig_alt}">
-        <figcaption>${figcap}</figcaption>
-      </figure>
+      <p class="hero-side"><b>Form Factory Campus</b><span>Palachovo nám. 726/2, Brno-Starý Lískovec</span></p>
     </div>
   </section>
 
@@ -159,7 +50,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">${nav_wo}</p>
-        <h2>Brno<br>VOL 1</h2>
+        <h2>${b_wo_h}</h2>
         <p class="lead">${wo_lead}</p>
       </div>
       <div class="catpick">
@@ -255,7 +146,7 @@
             <label for="wave">${fd_wave}</label>
             <div class="ctl">
               <button type="button" class="wm" aria-label="−1">−</button>
-              <input id="wave" class="wi" type="number" min="1" max="13" value="1" inputmode="numeric">
+              <input id="wave" class="wi" type="number" min="1" max="15" value="1" inputmode="numeric">
               <button type="button" class="wp" aria-label="+1">+</button>
             </div>
           </div>
@@ -302,7 +193,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="pravidla">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">${rl_eb}</p>
@@ -317,22 +208,6 @@
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">${tm_eb}</p>
-        <h2>${tm_h}</h2>
-        <p class="lead">${tm_lead}</p>
-      </div>
-      <div class="crew">
-        <article><span class="role">Big Eye</span><h3>Ladislav Suchánek</h3><p>${c1}</p><a class="team-link vh" href="${U_HP}" target="_blank" rel="noopener" tabindex="-1">${c1_link}</a></article>
-        <article><span class="role">Speaker</span><h3>Ria Suchánek Hrušovská</h3><p>${c2}</p><a class="team-link" href="https://www.instagram.com/riahrusovskaofficial/" target="_blank" rel="noopener">@riahrusovskaofficial</a></article>
-        <article><span class="role">Head Judge</span><h3>Michal Holotík</h3><p>${c3}</p></article>
-      </div>
-      <p class="note">${tm_more} <a href="${U_HTC}" target="_blank" rel="noopener">${tm_more_link}</a></p>
-    </div>
-  </section>
-
   <section class="prep" id="priprava">
     <div class="wrap">
       <div class="sec-head">
@@ -343,13 +218,11 @@
       <div class="prep-g">
         <div class="ck" data-of="${ck_of}">
           <div class="ck-top"><div class="ck-bar"><i></i></div><span class="ck-n">0 / 8 ${ck_of}</span><button type="button" class="ck-reset">${ck_reset}</button></div>
-          <ul><li><label><input type="checkbox" data-k="1"><span>${ck1}</span></label></li><li><label><input type="checkbox" data-k="2"><span>${ck2}</span></label></li><li><label><input type="checkbox" data-k="3"><span>${ck3}</span></label></li><li><label><input type="checkbox" data-k="4"><span>${ck4}</span></label></li><li><label><input type="checkbox" data-k="5"><span>${ck5}</span></label></li><li><label><input type="checkbox" data-k="6"><span>${ck6}</span></label></li><li><label><input type="checkbox" data-k="7"><span>${ck7}</span></label></li><li><label><input type="checkbox" data-k="8"><span>${ck8}</span></label></li></ul>
+          <ul><li><label><input type="checkbox" data-k="1"><span>${ck1}</span></label></li><li><label><input type="checkbox" data-k="2"><span>${ck2}</span></label></li><li><label><input type="checkbox" data-k="3"><span>${ck3}</span></label></li><li><label><input type="checkbox" data-k="4"><span>${ck4}</span></label></li><li><label><input type="checkbox" data-k="5"><span>${ck5}</span></label></li><li><label><input type="checkbox" data-k="6"><span>${ck6}</span></label></li><li><label><input type="checkbox" data-k="7"><span>${ck7}</span></label></li><li><label><input type="checkbox" data-k="8"><span>${ck8r}</span></label></li></ul>
           <p class="ck-done" hidden>${ck_done}</p>
         </div>
         <div class="venue">
           <span class="lbl">${ven_h}</span>
-          <p class="ev-a">Praha VOL 2 · ${hs1d}</p>
-          <p class="ev-d">Form Factory Vinohradská, ${addr} · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Vinohradsk%C3%A1+190+Praha" target="_blank" rel="noopener">${ven_map} ›</a></p>
           <p class="ev-a">Brno VOL 1 · ${hs2d}</p>
           <p class="ev-d">Form Factory Campus, Palachovo nám. 726/2, Brno · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Campus+Palachovo+n%C3%A1m.+726%2F2+Brno" target="_blank" rel="noopener">${ven_map} ›</a></p>
           <span class="lbl">${ven_day}</span>
@@ -364,31 +237,13 @@
     </div>
   </section>
 
-  <section class="alt" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">${fq_eb}</p>
-        <h2>${fq_h}</h2>
-      </div>
-      <div class="faq-list">
-        <details open><summary>${q1}</summary><p>${a1}</p></details>
-        <details><summary>${q2}</summary><p>${a2}</p></details>
-        <details><summary>${q3}</summary><p>${a3}</p></details>
-        <details><summary>${q4}</summary><p>${a4}</p></details>
-        <details><summary>${q5}</summary><p>${a5}</p></details>
-        <details><summary>${q6}</summary><p>${a6}</p></details>
-        <details><summary>${q7}</summary><p>${a7}</p></details>
-      </div>
-    </div>
-  </section>
-
   <section class="cta" id="registrace">
     <div class="wrap">
-      <p class="eyebrow">${nav_reg}</p>
-      <h2>${cta_h}</h2>
-      <p class="lead">${cta_lead}</p>
+      <p class="eyebrow">${reg_btn}</p>
+      <h2>${b_cta_h}</h2>
+      <p class="lead">${b_cta_lead}</p>
       <div class="cta-row">
-        <a class="btn btn-red" href="#zavody">${cta_btn}</a>
+        <span class="btn btn-red btn-off">${z_reg}</span>
         <span class="mail">${q_lbl} <b>info@hyrox-czech.cz</b> · <b>+420 722 077 070</b></span>
       </div>
     </div>

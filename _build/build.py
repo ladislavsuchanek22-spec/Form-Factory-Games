@@ -22,6 +22,7 @@ sys.path.insert(0, str(B))
 from tr import T  # noqa: E402
 from tr_crew import C  # noqa: E402
 from tr_ath import A  # noqa: E402
+from tr_race import R  # noqa: E402
 import net  # noqa: E402
 
 SITE = "https://formfactorygames.cz"
@@ -35,7 +36,8 @@ VERIFY = "abf25QrYbQI8uNUvQ5bWpJksa7UN_hBxoRfm9DcwIHs"
 LASTMOD = "2026-12-26"
 
 STYLE = (B / "style.css").read_text(encoding="utf-8")
-TPL = Template((B / "template.tpl").read_text(encoding="utf-8"))
+TPLS = {k: Template((B / f"{k}.tpl").read_text(encoding="utf-8")) for k in ("home", "praha", "brno")}
+SUBS = {"home": "", "praha": "praha/", "brno": "brno/"}
 FINDER = (B / "finder.js").read_text(encoding="utf-8")
 ATH = (B / "athlete.js").read_text(encoding="utf-8")
 # Stránka Judges & Crew: /crew/, /en/crew/, /pl/crew/, /de/crew/
@@ -48,7 +50,7 @@ CREW_JS = (B / "crew.js").read_text(encoding="utf-8")
 EVENTS = [
     ("praha-vol2", "Form Factory Hybrid Games Praha VOL 2", "2027-01-23T09:00:00+01:00", "2027-01-23T16:00:00+01:00", 60, "549",
      "Form Factory Vinohradská", "Vinohradská 190", "130 00", "Praha 3"),
-    ("brno-vol1", "Form Factory Hybrid Games Brno VOL 1", "2027-01-24T09:00:00+01:00", "2027-01-24T12:00:00+01:00", 26, "349",
+    ("brno-vol1", "Form Factory Hybrid Games Brno VOL 1", "2027-01-24T09:00:00+01:00", "2027-01-24T12:00:00+01:00", 30, "349",
      "Form Factory Campus", "Palachovo nám. 726/2", "625 00", "Brno"),
 ]
 
@@ -59,7 +61,7 @@ def ev(hl, path, t, slug, name, start, end, cap, price, place, street, zipc, cit
         "@id": SITE + "/#" + slug,
         "name": name,
         "description": t["meta"],
-        "url": SITE + path,
+        "url": SITE + path + {"praha-vol2": "praha/", "brno-vol1": "brno/"}[slug],
         "inLanguage": hl,
         "image": [SITE + "/img/hero2.jpg"],
         "startDate": start,
@@ -67,7 +69,7 @@ def ev(hl, path, t, slug, name, start, end, cap, price, place, street, zipc, cit
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "maximumAttendeeCapacity": cap,
-        "offers": {"@type": "Offer", "price": price, "priceCurrency": "CZK", "url": SITE + path + "#zavody"},
+        "offers": {"@type": "Offer", "price": price, "priceCurrency": "CZK", "url": SITE + path + {"praha-vol2": "praha/", "brno-vol1": "brno/"}[slug] + "#registrace"},
         "location": {
             "@type": "SportsActivityLocation",
             "name": place,
@@ -81,12 +83,12 @@ def ev(hl, path, t, slug, name, start, end, cap, price, place, street, zipc, cit
     }
 
 
-def jsonld(L, t):
+def jsonld(L, t, kind="home"):
     hl, path, _, _ = LANGS[L]
     data = {
         "@context": "https://schema.org",
         "@graph": [
-            *[ev(hl, path, t, *e) for e in EVENTS],
+            *[ev(hl, path, t, *e) for e in EVENTS if kind == "home" or e[0].startswith(kind)],
             {
                 "@type": "Person",
                 "@id": "https://www.ladislavsuchanek.cz/#person",
@@ -99,14 +101,17 @@ def jsonld(L, t):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
-def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero2.webp", robots=""):
+def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero2.webp", robots="", kind="home"):
     hl, path, locale, _ = LANGS[L]
     path += sub
     alts = "\n".join(f'<link rel="alternate" hreflang="{v[0]}" href="{SITE}{v[1]}{sub}">' for v in LANGS.values())
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}/{sub}">'
     legacy = ""
-    if L == "cz" and not sub:  # staré odkazy formfactorygames.cz/#en apod.
-        legacy = "<script>(function(){var m=location.hash.match(/^#(en|pl|de)$/i);if(m)location.replace('/'+m[1].toLowerCase()+'/');})();</script>\n"
+    if not sub:  # staré odkazy: /#en, /#vlny (Brno), /#praha-vol2 (Praha) apod.
+        lp = path
+        legacy = ("<script>(function(){var h=location.hash,m=h.match(/^#(en|pl|de)$/i);if(m&&'" + L + "'==='cz'){location.replace('/'+m[1].toLowerCase()+'/');return;}"
+                  "if(/^#(workouty|zateze|vlny|program|priprava)$/.test(h))location.replace('" + lp + "brno/'+h);"
+                  "else if(h==='#praha-vol2')location.replace('" + lp + "praha/');})();</script>\n")
     return f'''<!doctype html>
 <html lang="{hl}">
 <head>
@@ -138,7 +143,7 @@ def head(L, t, sub="", extra_css="", ld=True, hero="/img/hero2.webp", robots="")
 <style>
 html,body{{margin:0}}:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}[hidden]{{display:none!important}}
 {STYLE}{extra_css}</style>
-{jsonld(L, t) if ld else ""}
+{jsonld(L, t, kind) if ld else ""}
 </head>
 <body>
 '''
@@ -170,24 +175,63 @@ def ff_h2(html):
     return re.sub(r"(<h2[^>]*>)(.*?)</h2>", one, html, flags=re.S)
 
 
-def page(L):
+def pgrid(t):
+    """Rozpis vln Praha VOL 2 pro plnou kapacitu (60, z toho 30 Ž / 30 M): 12min rytmus, dvě zóny."""
+    w = t["pv_wave"]
+    m = lambda h, mi: f"{h}:{mi:02d}"
+    def at(k):
+        x = 9 * 60 + 30 + 12 * k
+        return m(x // 60, x % 60)
+    rows = []
+    for k in range(25):  # 9:30 … 14:18
+        z1 = z2 = ""
+        if k < 8:
+            z1 = f'<td class="g1"><b>WOD 1</b> {w} {k + 1}</td>'
+        elif k == 8:
+            z1 = f'<td class="gx">{t["pv_change"]}</td>'
+        else:
+            z1 = f'<td class="g3"><b>WOD 3</b> {w} {k - 8}</td>'
+        if 3 <= k < 19:
+            z2 = f'<td class="g2"><b>WOD 2</b> {w} {k - 2}</td>'
+        else:
+            z2 = '<td class="g0"></td>'
+        rows.append(f"<tr><th>{at(k)}</th>{z1}{z2}</tr>")
+    tail = [("14:30", t["pv_check"]), ("15:05", t["pv_fin_w"]), ("15:20", t["pv_fin_m"]), ("15:40", t["pv_awards"])]
+    for tm, txt in tail:
+        cl = "gf" if "15:0" in tm or "15:2" in tm else "gx"
+        rows.append(f'<tr><th>{tm}</th><td class="{cl}" colspan="2">{txt}</td></tr>')
+    return ('<div class="pg-wrap"><table class="pgrid"><thead><tr><th>' + t["pv_time"] + '</th><th>' + t["pv_z1"]
+            + '</th><th>' + t["pv_z2"] + '</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
+
+def page(L, kind="home"):
     t = dict(T[L])
     t.update(A[L])
+    t.update(R[L])
     hl, path, _, _ = LANGS[L]
+    sub = SUBS[kind]
     t["L"] = L
     t["HOME"] = path
+    t["U_PRAHA"] = path + "praha/"
+    t["U_BRNO"] = path + "brno/"
+    if kind == "praha":
+        t["title"], t["meta"] = t["p_title"], t["p_meta"]
+        t["P_GRID"] = pgrid(t)
+    elif kind == "brno":
+        t["title"], t["meta"] = t["b_title"], t["b_meta"]
     t["LANGLINKS"] = "".join(
-        f'<a href="{v[1]}" hreflang="{v[0]}" lang="{v[0]}"' + (' aria-current="page"' if k == L else "") + f">{v[3]}</a>"
+        f'<a href="{v[1]}{sub}" hreflang="{v[0]}" lang="{v[0]}"' + (' aria-current="page"' if k == L else "") + f">{v[3]}</a>"
         for k, v in LANGS.items())
     t["U_HP"] = net.url("hp", hl)
     t["U_HTC"] = net.url("htc", hl)
     t["NET"] = net.block("ffg", hl).replace("<a href=", "<a tabindex=\"-1\" href=")
     t["U_CREW"] = path + CREW
     t["link_main"] = C[L]["link_main"]
-    body = TPL.substitute(t)
+    body = TPLS[kind].substitute(t)
     left = re.findall(r"\$\{\w+\}", body)
     assert not left, left
-    return ff_h2(head(L, t) + body + FINDER + ATH + "\n</body>\n</html>\n")
+    hero = {"home": "/img/hero2.webp", "praha": "/img/hero2.webp", "brno": "/img/sled.webp"}[kind]
+    return ff_h2(head(L, t, sub=sub, hero=hero, kind=kind) + body + FINDER + ATH + "\n</body>\n</html>\n")
 
 
 def page_crew(L):
@@ -208,7 +252,7 @@ def page_crew(L):
 
 def sitemap(extra=()):
     rows = []
-    for sub in ("",):
+    for sub in ("", "praha/", "brno/"):
         for v in LANGS.values():
             alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{w[0]}" href="{SITE}{w[1]}{sub}"/>' for w in LANGS.values())
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{sub}"/>'
@@ -222,10 +266,11 @@ def sitemap(extra=()):
 
 def main():
     for L, v in LANGS.items():
-        out = ROOT / v[1].strip("/") / "index.html"
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(page(L), encoding="utf-8")
-        print("zapsáno", out.relative_to(ROOT))
+        for kind, sub in SUBS.items():
+            out = ROOT / (v[1] + sub).strip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page(L, kind), encoding="utf-8")
+            print("zapsáno", out.relative_to(ROOT))
         out = ROOT / (v[1] + CREW).strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page_crew(L), encoding="utf-8")

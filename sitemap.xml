@@ -15,6 +15,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://formfactorygames.cz/"/>
   </url>
   <url>
+    <loc>https://formfactorygames.cz/praha/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://formfactorygames.cz/praha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://formfactorygames.cz/en/praha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://formfactorygames.cz/praha/"/>
+  </url>
+  <url>
+    <loc>https://formfactorygames.cz/en/praha/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://formfactorygames.cz/praha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://formfactorygames.cz/en/praha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://formfactorygames.cz/praha/"/>
+  </url>
+  <url>
+    <loc>https://formfactorygames.cz/brno/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://formfactorygames.cz/brno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://formfactorygames.cz/en/brno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://formfactorygames.cz/brno/"/>
+  </url>
+  <url>
+    <loc>https://formfactorygames.cz/en/brno/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://formfactorygames.cz/brno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://formfactorygames.cz/en/brno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://formfactorygames.cz/brno/"/>
+  </url>
+  <url>
     <loc>https://formfactorygames.cz/jak-se-pripravit/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>

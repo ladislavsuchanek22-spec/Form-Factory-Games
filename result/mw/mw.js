@@ -30,11 +30,11 @@ window.MW = (function () {
       k: 'w3', n: 'WOD 3', zone: 1, type: 'For time', title: 'Ski · Deadlift · Push-ups',
       note: 'KB 16/24 kg.',
       items: [
-        { n: 'SkiErg', q: { W: 30, M: 30 }, u: 'cal' },
+        { n: 'SkiErg', q: { W: 20, M: 30 }, u: 'cal' },
         { n: 'Heavy KB deadlift', q: { W: 25, M: 25 }, u: 'op.' },
         { n: 'HR push-ups', q: { W: 30, M: 30 }, u: 'op.' },
         { n: 'Heavy KB deadlift', q: { W: 25, M: 25 }, u: 'op.' },
-        { n: 'SkiErg', q: { W: 30, M: 30 }, u: 'cal' }
+        { n: 'SkiErg', q: { W: 20, M: 30 }, u: 'cal' }
       ]
     },
     f: {

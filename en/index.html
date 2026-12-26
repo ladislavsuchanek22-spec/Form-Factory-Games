@@ -25,6 +25,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="160x160">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" as="image" href="/img/hero2.webp" fetchpriority="high">
+<script>(function(){var h=location.hash,m=h.match(/^#(en|pl|de)$/i);if(m&&'en'==='cz'){location.replace('/'+m[1].toLowerCase()+'/');return;}if(/^#(workouty|zateze|vlny|program|priprava)$/.test(h))location.replace('/en/brno/'+h);else if(h==='#praha-vol2')location.replace('/en/praha/');})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&display=swap">
@@ -752,8 +753,45 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 .p2day li{border-top:3px solid var(--red,#C41D3E);padding-top:8px;min-width:0}
 .p2day li span{display:block;font:700 13px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--red,#C41D3E);margin-bottom:6px}
 .p2day li b{font:600 16px/1.35 var(--f-body,inherit);color:var(--fg)}
+/* rozdělený web: stránky závodů, výsledky, rozpis vln Praha (26. 12. 2026) */
+.rh .hero-grid{padding-block:clamp(56px,8vw,110px) clamp(40px,6vw,70px)}
+.rh h1 .h1-s{font-size:clamp(16px,1.8vw,22px)!important;letter-spacing:.22em!important}
+.rh h1 .h1-l{font-weight:800!important;letter-spacing:.02em!important;margin-right:0!important;font-size:clamp(58px,10vw,140px)!important}
+.rh h1 .h1-l em{font-style:normal;color:var(--acc)}
+.crumb{font:700 14px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase}
+.crumb a{color:#FFF;text-decoration:none;opacity:.75}
+.crumb a:hover{opacity:1}
+.rf{display:flex;flex-wrap:wrap;gap:8px}
+.hero-side a{color:var(--acc);text-decoration:none}
+.hero-side a:hover{color:#FFF}
+.race-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:8px}
+.race-lnk{font:700 15px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:inherit}
+.race h3 a{color:inherit;text-decoration:none}
+.resl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resc{display:grid;gap:8px;padding:24px;border:1px solid var(--line);border-top:3px solid var(--acc);text-decoration:none;color:var(--fg);background:var(--surface)}
+.resc b{font:800 28px/1 var(--f-display);text-transform:uppercase}
+.resc span{color:var(--muted);font-size:15px}
+.resc i{font:700 15px/1 var(--f-display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-top:6px}
+.resc:hover{background:var(--surface-2)}
+.btn-off{opacity:.55;cursor:default}
+.pg-wrap{overflow-x:auto}
+.pgrid{width:100%;min-width:520px;border-collapse:collapse;font:500 15px/1.2 var(--f-body)}
+.pgrid th,.pgrid td{padding:9px 14px;border:1px solid var(--line);text-align:left}
+.pgrid thead th{background:var(--surface-2);font:700 14px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase}
+.pgrid tbody th{width:90px;font:500 15px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.pgrid td b{font-family:var(--f-display);letter-spacing:.06em;margin-right:6px}
+.pgrid .g1{background:rgba(196,29,62,.85);color:#FFF}
+.pgrid .g2{background:#2C2C31;color:#FFF;border-left:3px solid var(--acc)}
+.pgrid .g3{background:#FFF;color:#000}
+.pgrid .gx{color:var(--muted);font-style:italic}
+.pgrid .gf{background:var(--acc);color:#000;font-weight:700}
+.pgrid .g0{background:transparent}
+.py-h{margin:48px 0 20px;font:800 28px/1 var(--f-display);text-transform:uppercase}
+.std6{grid-template-columns:repeat(3,1fr)}
+@media (max-width:820px){.resl{grid-template-columns:1fr}}
+@media (max-width:560px){.pgrid{min-width:0;font-size:14px}.pgrid th,.pgrid td{padding:8px 8px}.pgrid tbody th{width:52px;font-size:13px}.pgrid td b{display:block;margin:0 0 2px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#praha-vol2", "name": "Form Factory Hybrid Games Praha VOL 2", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská) and Brno VOL 1 (Sun 24 Jan, Campus). Individual race, women and men.", "url": "https://formfactorygames.cz/en/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-23T09:00:00+01:00", "endDate": "2027-01-23T16:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 60, "offers": {"@type": "Offer", "price": "549", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#brno-vol1", "name": "Form Factory Hybrid Games Brno VOL 1", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská) and Brno VOL 1 (Sun 24 Jan, Campus). Individual race, women and men.", "url": "https://formfactorygames.cz/en/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-24T09:00:00+01:00", "endDate": "2027-01-24T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 26, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/#zavody"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Campus", "address": {"@type": "PostalAddress", "streetAddress": "Palachovo nám. 726/2", "postalCode": "625 00", "addressLocality": "Brno", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#praha-vol2", "name": "Form Factory Hybrid Games Praha VOL 2", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská) and Brno VOL 1 (Sun 24 Jan, Campus). Individual race, women and men.", "url": "https://formfactorygames.cz/en/praha/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-23T09:00:00+01:00", "endDate": "2027-01-23T16:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 60, "offers": {"@type": "Offer", "price": "549", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/praha/#registrace"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#brno-vol1", "name": "Form Factory Hybrid Games Brno VOL 1", "description": "Form Factory Hybrid Games in January 2027: Prague VOL 2 (Sat 23 Jan, Vinohradská) and Brno VOL 1 (Sun 24 Jan, Campus). Individual race, women and men.", "url": "https://formfactorygames.cz/en/brno/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-24T09:00:00+01:00", "endDate": "2027-01-24T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 30, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/brno/#registrace"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Campus", "address": {"@type": "PostalAddress", "streetAddress": "Palachovo nám. 726/2", "postalCode": "625 00", "addressLocality": "Brno", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
 </head>
 <body>
 <header class="nav">
@@ -764,11 +802,9 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </a>
     <ul>
       <li><a href="#zavody">Races</a></li>
-      <li><a href="#praha-vol2">Praha VOL 2</a></li>
-      <li><a href="#workouty">Brno VOL 1</a></li>
-            <li><a href="#vlny">Heats</a></li>
-      <li><a href="#program">Schedule</a></li>
-      <li><a href="#priprava">Prep</a></li>
+      <li><a href="/en/praha/">Praha VOL 2</a></li>
+      <li><a href="/en/brno/">Brno VOL 1</a></li>
+      <li><a href="#vysledky">Results</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
@@ -787,8 +823,8 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <h1><span class="h1-s">Form Factory Hybrid</span><span class="h1-l">Games</span></h1>
       <p class="lead">After the December premiere in Prague, we keep going. Brno gets its VOL 1 in the same style: five stations, four minutes on each, heats of two. Prague VOL 2 runs all day in a new format: three workouts and a final for the top four.</p>
       <div class="hero-cta">
-        <a class="btn btn-red" href="#zavody">Pick a race →</a>
-        <a class="btn btn-ghost" href="#workouty">What to expect ›</a>
+        <a class="btn btn-red" href="/en/praha/">Prague VOL 2 ›</a>
+        <a class="btn btn-ghost" href="/en/brno/">Brno VOL 1 ›</a>
       </div>
       <div class="cdown" data-t="2027-01-23T09:00:00+01:00" hidden>
         <span class="lbl">Countdown to start</span>
@@ -798,16 +834,16 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <div class="cd-u"><b data-u="s">00</b><small>sec</small></div>
       </div>
       </div>
-      <p class="hero-side"><b>Form Factory Hybrid Games</b><span>Prague VOL 2 · 23 Jan</span><span>Brno VOL 1 · 24 Jan</span></p>
+      <p class="hero-side"><b>Form Factory Hybrid Games</b><a href="/en/praha/">Prague VOL 2 · 23 Jan</a><a href="/en/brno/">Brno VOL 1 · 24 Jan</a></p>
     </div>
   </section>
 
   <div class="stats">
     <div class="wrap">
       <div class="stat"><strong>2</strong><span>cities, two races</span></div>
-      <div class="stat"><strong>86</strong><span>spots in total</span></div>
-      <div class="stat"><strong>5</strong><span>stations</span></div>
-      <div class="stat"><strong>4:00</strong><span>work per station</span></div>
+      <div class="stat"><strong>90</strong><span>spots in total</span></div>
+      <div class="stat"><strong>3+1</strong><span>workouts and a final in Prague</span></div>
+      <div class="stat"><strong>5</strong><span>stations in Brno</span></div>
     </div>
   </div>
 
@@ -821,76 +857,41 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <div class="races races2">
         <article class="race race-hl">
           <span class="race-k">Praha · VOL 2</span>
-          <h3>Saturday 23 Jan 2027</h3>
+          <h3><a href="/en/praha/">Saturday 23 Jan 2027</a></h3>
           <p class="race-t">9:00–16:00</p>
           <p class="race-v"><b>Form Factory Vinohradská</b>Vinohradská 190, Prague 3</p>
-          <p>New format: three workouts and a final for the top 4. A full-day event with snacks, food and an athlete area for recovery and rest.</p>
+          <p>Three workouts for everyone, a final for the top 4 women and men. A full day with food and a recovery area.</p>
           <p class="race-f"><span>60 spots</span><span>CZK 549</span></p>
           <p class="race-st">Workouts out · final revealed on race day</p>
+          <div class="race-cta"><a class="btn btn-white" href="/en/praha/">Race details ›</a><a class="race-lnk" href="/praha/vol2/vysledky/">Live results ›</a></div>
         </article>
         <article class="race">
           <span class="race-k">Brno · VOL 1</span>
-          <h3>Sunday 24 Jan 2027</h3>
+          <h3><a href="/en/brno/">Sunday 24 Jan 2027</a></h3>
           <p class="race-t">9:00–12:00</p>
           <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
-          <p>Hybrid Games like Prague VOL 1: 5 stations A–E, 4:00 AMRAP, 1:30 transition. Heats of two.</p>
+          <p>The Prague VOL 1 format: five stations A–E, 4:00 on each, heats of two. Done by lunch.</p>
           <p class="race-f"><span>30 spots</span><span>CZK 349</span></p>
           <p class="race-st">Registration soon</p>
+          <div class="race-cta"><a class="btn btn-red" href="/en/brno/">Race details ›</a><a class="race-lnk" href="/brno/vol1/vysledky/">Live results ›</a></div>
         </article>
       </div>
-      <p class="note arch">Prague VOL 1 took place on Saturday 5 December 2026. <a href="/result/">Final results ›</a> <a href="/praha/vol1/">Race archive (CZ) ›</a></p>
     </div>
   </section>
 
-  <section class="alt" id="praha-vol2">
+  <section class="alt" id="vysledky">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Praha · VOL 2 · Saturday 23 Jan 2027</p>
-        <h2>Three workouts. <strong>Then a final.</strong></h2>
-        <p class="lead">Everyone races three workouts, points add up like at VOL 1. The top four women and top four men go to the final. You get at least 20 minutes of rest between WOD 1 and WOD 2. Loads: women / men.</p>
+        <p class="eyebrow">Results</p>
+        <h2>Live results. <strong>Updated after every heat.</strong></h2>
+        <p class="lead">The leaderboard updates during the race. Open it on your phone; there will be a QR code in the gym too.</p>
       </div>
-      <div class="races p2w">
-        <article class="race">
-          <span class="race-k">WOD 1</span>
-          <h3>For time</h3>
-          <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>100</b> Wall balls</li></ul>
-          <p>Every break = 5 burpees. Heats of eight.</p>
-          <p class="race-f"><span>Wall ball 4/6 kg</span><span>Target 2.70/3.00 m</span></p>
-        </article>
-        <article class="race">
-          <span class="race-k">WOD 2</span>
-          <h3>For time</h3>
-          <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li><li><b>10/15 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li></ul>
-          <p class="race-f"><span>Sled 120/170 kg</span></p>
-        </article>
-        <article class="race">
-          <span class="race-k">WOD 3</span>
-          <h3>For time</h3>
-          <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>30</b> Hand release push-ups</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
-          <p class="race-f"><span>KB 16/24 kg</span></p>
-        </article>
-        <article class="race race-hl">
-          <span class="race-k">Final · top 4 women and top 4 men</span>
-          <h3>Secret workout</h3>
-          <p class="race-t">TC 10 min</p>
-          <p>The final workout is revealed on race day. Two heats, women first, then men.</p>
-          <p class="race-st">Stay tuned</p>
-        </article>
+      <div class="resl">
+        <a class="resc" href="/praha/vol2/vysledky/"><b>Prague VOL 2</b><span>Sat 23 Jan 2027 · live standings, points per WOD, final</span><i>Results ›</i></a>
+        <a class="resc" href="/brno/vol1/vysledky/"><b>Brno VOL 1</b><span>Sun 24 Jan 2027 · live standings by station</span><i>Results ›</i></a>
+        <a class="resc" href="/result/"><b>Prague VOL 1</b><span>Sat 5 Dec 2026 · final results and archive</span><i>Results ›</i></a>
       </div>
-      <div class="p2day">
-        <h3>The day at a glance · Prague VOL 2</h3>
-        <ol>
-          <li><span>9:00</span><b>Check-in, briefing, warm-up</b></li>
-          <li><span>Morning</span><b>WOD 1 (wall balls) and WOD 2 (row, burpees, sled) run side by side in two zones</b></li>
-          <li><span>Afternoon</span><b>WOD 3 (SkiErg, KB deadlift, push-ups), food and recovery between workouts</b></li>
-          <li><span>Final</span><b>Top 4 women and top 4 men, workout revealed on the spot</b></li>
-          <li><span>16:00</span><b>Awards and wrap-up</b></li>
-        </ol>
-      </div>
-      <p class="note">WOD 1 runs in heats of eight, WOD 2 and WOD 3 in heats of four. 60 spots, entry CZK 549. Full-day event 9:00–16:00 with snacks, food and a recovery area. You get your heats and lanes on race-day morning.</p>
+      <p class="note">Prague VOL 1 took place on Saturday 5 December 2026. <a href="/praha/vol1/">Race archive (CZ)</a></p>
     </div>
   </section>
 
@@ -898,9 +899,9 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     <div class="wrap">
       <div class="concept-text">
         <p class="eyebrow">The event</p>
-        <h2>Five stations. <strong>One result.</strong></h2>
-        <p><strong>Form Factory Hybrid Games is an individual race.</strong> One workout built from five stations. Ergs, a heavy sled, DB snatches, wall balls, shuttle runs and sandbag lunges. Four minutes all-out on each station, then a minute and a half to log your score and move.</p>
-        <p>This is not a random hard session. What decides it is how you pace and whether you can still hold your output on station five. Sign up in the women's or men's division. Spots are limited, first come, first served.</p>
+        <h2>Two formats. <strong>One standard.</strong></h2>
+        <p><strong>Form Factory Hybrid Games is an individual race.</strong> Ergs, sleds, wall balls, burpees and functional strength. In Brno you race one workout across five stations; in Prague you race three workouts through the day and the top four go to the final.</p>
+        <p>It's not a random hard workout. Pacing, working under fatigue and holding your output to the end decide it. Women and men, limited spots.</p>
         <div class="cats">
           <div><span>Women</span><b>Women</b></div>
           <div><span>Men</span><b>Men</b></div>
@@ -910,168 +911,6 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <img loading="lazy" decoding="async" src="/img/stations.webp" alt="Sandbag lunges during a race">
         <figcaption>Organised by Form Factory × STR2G</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="alt" id="workouty">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Workout</p>
-        <h2>Brno<br><strong>VOL 1</strong></h2>
-        <p class="lead">You go through stations A → B → C → D → E. Each one is a 4:00 AMRAP: repeat the pair of movements until the signal. Then you get 1:30 to log your score, move and reset the monitor. Each station gives you one number. More is better.</p>
-      </div>
-      <div class="catpick">
-        <span class="lbl" id="cp-l">My division</span>
-        <div class="cp" role="group" aria-labelledby="cp-l">
-          <button type="button" data-cat="0" aria-pressed="false">Women</button>
-          <button type="button" data-cat="1" aria-pressed="false">Men</button>
-        </div>
-        <small>Pick your division and the calories and weights show up right inside the workout and the table.</small>
-      </div>
-      <div class="wods">
-        <article class="wod wod-hl">
-          <figure class="wod-img"><img loading="lazy" decoding="async" src="/img/w2-wallball.webp" alt="Hybrid Games · Wall balls" width="667" height="1000"></figure>
-          <div class="wod-id">
-            <span class="k">Hybrid Games · start 9:30</span>
-            <h3>5 × 4:00</h3>
-            <div class="fmt"><span>4:00 work</span><span>1:30 transition</span><span>2 athletes per heat</span></div>
-            <p class="t">One run-through takes 26 minutes. A new heat starts every 5:30.</p>
-          </div>
-          <div class="stations st5">
-            <div class="st"><span class="l">A</span><b>SkiErg / Wall balls</b><ul><li><i class="wn" data-w="10|12">10/12</i>cal SkiErg</li><li><i>15</i>Wall balls</li></ul><em class="wt" data-w="Wall ball 4 kg|Wall ball 6 kg"></em><span class="sc">Score: calories + reps</span></div>
-            <div class="st"><span class="l">B</span><b>Echo Bike / DB Snatch</b><ul><li><i class="wn" data-w="7|10">7/10</i>cal Echo Bike</li><li><i>15</i>Alt. DB snatch</li></ul><em class="wt" data-w="DB 12,5 kg|DB 15 kg"></em><span class="sc">Score: calories + reps</span></div>
-            <div class="st"><span class="l">C</span><b>Sled</b><ul><li><i>12,5 m</i>Sled push</li><li><i>12,5 m</i>Sled pull</li></ul><em class="wt" data-w="150 kg|200 kg"></em><span class="sc">Score: metres</span></div>
-            <div class="st"><span class="l">D</span><b>RowErg / Burpees</b><ul><li><i class="wn" data-w="10|12">10/12</i>cal RowErg</li><li><i>15</i>Burpees over rower</li></ul><span class="sc">Score: calories + reps</span></div>
-            <div class="st"><span class="l">E</span><b>Shuttle / Lunges</b><ul><li><i>6 ×</i>12,5 m shuttle run</li><li><i>2 ×</i>12,5 m sandbag walking lunges</li></ul><em class="wt" data-w="Sandbag 10 kg|Sandbag 20 kg"></em><span class="sc">Score: metres</span></div>
-          </div>
-          <details class="tips"><summary>Coach's strategy</summary><div class="tips-in"><ul><li>Five stations is a long time. Don't go all-out on A. Burn the start and you'll pay for it on the sled and the shuttles.</li><li>Plan your wall ball and burpee sets before you start. A planned break is always shorter than a forced one.</li><li>DB snatch: alternate arms and keep a rhythm. Put the dumbbell down as little as you can, every drop and pick-up costs time.</li><li>The sled is heavy. Stay low, arms long, short quick steps. If it stalls, don't grind on the spot, get it moving again straight away. On the pull, walk backwards and use your whole body.</li><li>Shuttle runs: turns are time. Get low at the line and go straight back. Sandbag lunges with shorter steps and a steady pace.</li><li>The 1:30 transition is for breathing too. Drink and breathe deep so you don't start the next station in debt.</li></ul></div></details>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="zateze">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Weights</p>
-        <h2>Women and <strong>men</strong></h2>
-        <p class="lead">Two divisions, one set of standards. Weights are set up per lane, so nothing gets changed between heats.</p>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr><th>Movement</th><th class="cat">Women</th><th class="cat">Men</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>SkiErg</td><td>10 cal</td><td>12 cal</td></tr>
-            <tr><td>Wall Balls</td><td>15 × 4 kg</td><td>15 × 6 kg</td></tr>
-            <tr><td>Echo Bike</td><td>7 cal</td><td>10 cal</td></tr>
-            <tr><td>Alt. DB Snatch</td><td>15 × 12,5 kg</td><td>15 × 15 kg</td></tr>
-            <tr><td>Sled Push</td><td>150 kg</td><td>200 kg</td></tr>
-            <tr><td>Sled Pull</td><td>150 kg</td><td>200 kg</td></tr>
-            <tr><td>RowErg</td><td>10 cal</td><td>12 cal</td></tr>
-            <tr><td>Sandbag Walking Lunges</td><td>10 kg</td><td>20 kg</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Sled weight includes the sled. Lunges are done with a sandbag; how it is carried will be in the rulebook. Weights are set up in each lane by division. Wall ball target height and full standards will be published before the race.</p>
-    </div>
-  </section>
-
-  <section class="alt" id="vlny">
-    <div class="wrap">
-      <div class="wave-head">
-        <div class="sec-head" style="margin:0">
-          <p class="eyebrow">How heats work</p>
-          <h2>Small heats. <strong>Every 5:30.</strong></h2>
-        </div>
-        <p class="lead">Brno runs heats of two. Both start on A, each in their own lane, and keep that lane number for the whole workout. The next heat steps onto A as soon as the previous one moves to B.</p>
-      </div>
-      <div class="rot-wrap">
-        <div class="rot rot5">
-          <div class="h">Minute</div><div class="h l">A</div><div class="h l">B</div><div class="h l">C</div><div class="h l">D</div><div class="h l">E</div>
-          <div>0:00–4:00</div><div class="w1">Heat 1</div><div></div><div></div><div></div><div></div>
-          <div>5:30–9:30</div><div class="wx">Heat 2</div><div class="w1">Heat 1</div><div></div><div></div><div></div>
-          <div>11:00–15:00</div><div class="wx">Heat 3</div><div class="wx">Heat 2</div><div class="w1">Heat 1</div><div></div><div></div>
-          <div>16:30–20:30</div><div class="wx">Heat 4</div><div class="wx">Heat 3</div><div class="wx">Heat 2</div><div class="w1">Heat 1</div><div></div>
-          <div class="last">22:00–26:00</div><div class="wx last">Heat 5</div><div class="wx last">Heat 4</div><div class="wx last">Heat 3</div><div class="wx last">Heat 2</div><div class="w1 last">Heat 1</div>
-        </div>
-      </div>
-      <p class="note">Heat 1 finishes at minute 26. Brno has 30 spots, 15 heats of two. The last heat starts at 10:47 and finishes at 11:13.</p>
-
-      <div class="cd-row">
-        <div class="cd"><span class="t">−6 min</span><b>Call-up</b><p>The speaker calls your heat. Be in the call-up zone by station A.</p></div>
-        <div class="cd"><span class="t">Check</span><b>Number and lane</b><p>A judge checks your number, division and weight in your lane.</p></div>
-        <div class="cd"><span class="t">Signal</span><b>Start and stop</b><p>All heats run on one central sound signal.</p></div>
-        <div class="cd"><span class="t">+1:30</span><b>Log and move</b><p>The judge confirms your score out loud, you move to the next station.</p></div>
-      </div>
-
-      <div class="finder" data-wave-word="Heat">
-        <div class="finder-in">
-          <h3>When do I start?</h3>
-          <div class="fld">
-            <label for="wave">Your heat</label>
-            <div class="ctl">
-              <button type="button" class="wm" aria-label="−1">−</button>
-              <input id="wave" class="wi" type="number" min="1" max="13" value="1" inputmode="numeric">
-              <button type="button" class="wp" aria-label="+1">+</button>
-            </div>
-          </div>
-          <div class="fld">
-            <span class="lbl" id="lane-l">Your lane</span>
-            <div class="seg" role="group" aria-labelledby="lane-l">
-              <button type="button" data-lane="1" aria-pressed="true">1</button>
-              <button type="button" data-lane="2" aria-pressed="false">2</button>
-            </div>
-          </div>
-          <small>You get your heat and lane by email before the race.</small>
-        </div>
-        <div class="finder-out" aria-live="polite">
-          <div class="fo fo-h"><span class="w"><em data-o="wv" style="font-style:normal">Heat 1</em><small data-o="wn">Lane 1</small></span><div><span>Call-up</span><strong data-o="c">9:24</strong></div><div><span>Finish</span><strong data-o="f">9:56</strong></div></div>
-          <div class="fo"><span class="w">A<small>SkiErg / Wall balls</small></span><div><span>Start</span><strong data-o="s0" class="hi">9:30</strong></div><div><span>Stop</span><strong data-o="e0">9:34</strong></div></div>
-          <div class="fo"><span class="w">B<small>Echo Bike / Snatch</small></span><div><span>Start</span><strong data-o="s1" class="hi">9:35:30</strong></div><div><span>Stop</span><strong data-o="e1">9:39:30</strong></div></div>
-          <div class="fo"><span class="w">C<small>Sled</small></span><div><span>Start</span><strong data-o="s2" class="hi">9:41</strong></div><div><span>Stop</span><strong data-o="e2">9:45</strong></div></div>
-          <div class="fo"><span class="w">D<small>RowErg / Burpees</small></span><div><span>Start</span><strong data-o="s3" class="hi">9:46:30</strong></div><div><span>Stop</span><strong data-o="e3">9:50:30</strong></div></div>
-          <div class="fo"><span class="w">E<small>Shuttle / Lunges</small></span><div><span>Start</span><strong data-o="s4" class="hi">9:52</strong></div><div><span>Stop</span><strong data-o="e4">9:56</strong></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="day" id="program">
-    <div class="wrap">
-      <div class="day-img"><img loading="lazy" decoding="async" src="/img/gym.webp" alt="Form Factory gym floor with sleds and ergs"></div>
-      <div>
-        <div class="sec-head">
-          <p class="eyebrow">Schedule</p>
-          <h2>Brno <strong>schedule</strong></h2>
-        </div>
-        <ul class="sched">
-          <li><span class="t">09:00</span><div><b>Check-in</b><p>Number, heat and lane.</p></div></li>
-          <li><span class="t">09:10</span><div><b>Briefing</b><p>Standards, heats, scoring and safe transitions.</p></div></li>
-          <li><span class="t">09:15–09:30</span><div><b>Warm-up · first heats</b><p>Together with a coach.</p></div></li>
-          <li class="key"><span class="t">09:30–11:02</span><div><b>Hybrid Games</b><p>A new heat every 5:30, 15 heats of two. The last finishes at 11:13.</p></div></li>
-          <li><span class="t">09:45–09:55</span><div><b>Warm-up · later heats</b><p>With a coach, away from the race lanes.</p></div></li>
-          <li><span class="t">11:05–11:15</span><div><b>Results</b><p>Rankings published plus 5 minutes for score queries.</p></div></li>
-          <li class="key"><span class="t">11:15–11:25</span><div><b>Awards</b><p>Two divisions and a group photo.</p></div></li>
-        </ul>
-        <p class="note">The programme ends at 12:00. Not racing? Come and cheer. Prague VOL 2 has its own full-day schedule, 9:00–16:00.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Rules</p>
-        <h2>One standard for <strong>everyone</strong></h2>
-      </div>
-      <div class="std">
-        <div><b>The signal decides</b><p>Start and stop run on a central sound signal. Only reps, calories or lengths completed before stop count.</p></div>
-        <div><b>No-rep on the spot</b><p>The judge calls a no-rep immediately and tells you why. Monitors count calories, the judge counts reps and lengths.</p></div>
-        <div><b>Scorecard</b><p>After each station the judge confirms your score out loud. You sign the card after finishing station E.</p></div>
-      </div>
-      <p class="note">Exact standards for DB snatch, burpee over rower, shuttle turns and walking lunges will be in the rulebook, with a demo video before the race.</p>
     </div>
   </section>
 
@@ -1091,37 +930,6 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section class="prep" id="priprava">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Prep</p>
-        <h2>Pack the night <strong>before</strong></h2>
-        <p class="lead">Tick off what you have. The list stays saved on your phone.</p>
-      </div>
-      <div class="prep-g">
-        <div class="ck" data-of="packed">
-          <div class="ck-top"><div class="ck-bar"><i></i></div><span class="ck-n">0 / 8 packed</span><button type="button" class="ck-reset">Clear</button></div>
-          <ul><li><label><input type="checkbox" data-k="1"><span>Shoes for running and the sled</span></label></li><li><label><input type="checkbox" data-k="2"><span>Spare shirt and socks</span></label></li><li><label><input type="checkbox" data-k="3"><span>Water</span></label></li><li><label><input type="checkbox" data-k="4"><span>A small snack for after the race</span></label></li><li><label><input type="checkbox" data-k="5"><span>Towel</span></label></li><li><label><input type="checkbox" data-k="6"><span>Chalk for DB snatch and the sled</span></label></li><li><label><input type="checkbox" data-k="7"><span>Warm clothes for after the race</span></label></li><li><label><input type="checkbox" data-k="8"><span>Your heat and lane from the email</span></label></li></ul>
-          <p class="ck-done" hidden>You have everything. Now get a good night's sleep.</p>
-        </div>
-        <div class="venue">
-          <span class="lbl">Where</span>
-          <p class="ev-a">Praha VOL 2 · Saturday 23 Jan 2027</p>
-          <p class="ev-d">Form Factory Vinohradská, Vinohradská 190, Prague 3 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Vinohradsk%C3%A1+190+Praha" target="_blank" rel="noopener">Open in maps ›</a></p>
-          <p class="ev-a">Brno VOL 1 · Sunday 24 Jan 2027</p>
-          <p class="ev-d">Form Factory Campus, Palachovo nám. 726/2, Brno · <a href="https://www.google.com/maps/search/?api=1&amp;query=Form+Factory+Campus+Palachovo+n%C3%A1m.+726%2F2+Brno" target="_blank" rel="noopener">Open in maps ›</a></p>
-          <span class="lbl">The day at a glance · Brno</span>
-          <dl>
-            <dt>09:00</dt><dd>Check-in</dd>
-            <dt>09:30</dt><dd>First heat</dd>
-            <dt>11:15</dt><dd>Awards</dd>
-            <dt>12:00</dt><dd>Programme ends</dd>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="alt" id="faq">
     <div class="wrap">
       <div class="sec-head">
@@ -1132,10 +940,10 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <details open><summary>Who is Hybrid Games for?</summary><p>Anyone who trains hybrid, CrossFit or functional fitness and wants to test it against the clock. Every station is an AMRAP, so nobody gets stuck. You go at your pace and collect reps. Preparation tips (in Czech): <a href="/jak-se-pripravit/">How to prepare for Hybrid Games</a>.</p></details>
         <details><summary>How long will I be there?</summary><p>Brno: check-in at 9:00, done by 12:00, the workout itself takes 26 minutes. Prague VOL 2 is a full-day event, 9:00–16:00.</p></details>
         <details><summary>How much is the entry fee?</summary><p>Brno CZK 349, Prague VOL 2 CZK 549. Capacity: Prague 60, Brno 30 spots.</p></details>
-        <details><summary>When do I find out my heat?</summary><p>We'll email you your heat and lane before the race. Then find your exact time in the Heats section.</p></details>
+        <details><summary>When do I find out my heat?</summary><p>You get your heat and lane on race-day morning at check-in. Your exact start time is then on your race's page under When do I start.</p></details>
         <details><summary>What should I bring?</summary><p>Shoes for running and the sled, a drink, a towel and a change of clothes. You get your number at check-in.</p></details>
-        <details><summary>Where can I see results?</summary><p>Live standings on the website via the QR code at check-in and in the hall. Final results after the awards.</p></details>
-        <details><summary>What format will Prague VOL 2 have?</summary><p>Three workouts for everyone (100 wall balls for time, row/burpees/sled for time, SkiErg/KB deadlift/push-ups for time) and a final for the top four women and men. The workouts are in the Prague VOL 2 section; the final workout is revealed on race day. Full-day event with snacks, food and a recovery area.</p></details>
+        <details><summary>Where can I see results?</summary><p>Live on each race page, and linked in the Results section. There will be a QR code at check-in and in the gym. Final standings after the awards.</p></details>
+        <details><summary>What format will Prague VOL 2 have?</summary><p>Three workouts for everyone and a final for the top four women and men. All workouts, the heat plan and the schedule are on the <a href="/en/praha/">Prague VOL 2 page</a>. The final workout is revealed on race day.</p></details>
       </div>
     </div>
   </section>
@@ -1143,10 +951,10 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
   <section class="cta" id="registrace">
     <div class="wrap">
       <p class="eyebrow">Pick a race</p>
-      <h2>Two cities.<br><strong>Pick your race.</strong></h2>
-      <p class="lead">Prague 23 Jan, Brno 24 Jan. Registration links go live here and on Instagram @hyroxprague. Want a spot now? Drop us a line.</p>
+      <h2>Pick your <strong>race.</strong></h2>
+      <p class="lead">Prague 23 Jan, Brno 24 Jan. You pay the entry fee when you book; there are no substitutes. Questions to info@hyrox-czech.cz or on Instagram @hyroxprague.</p>
       <div class="cta-row">
-        <a class="btn btn-red" href="#zavody">Pick a race</a>
+        <a class="btn btn-red" href="/en/praha/">Prague VOL 2 ›</a> <a class="btn btn-white" href="/en/brno/">Brno VOL 1 ›</a>
         <span class="mail">Questions: <b>info@hyrox-czech.cz</b> · <b>+420 722 077 070</b></span>
       </div>
     </div>
@@ -1169,7 +977,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 
   /* Hybrid Challenge 5. 12. 2026: první vlna 9:30, nová vlna každých 5:30, 4:00 práce, call-up 6 min před startem */
   function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return pad(h)+':'+pad(m)+(x?':'+pad(x):'');}
-  var FIRST=9*3600+30*60, GAP=330, WORK=240, CALL=360, WAVES=13;
+  var FIRST=9*3600+30*60, GAP=330, WORK=240, CALL=360, WAVES=15;
 
   /* kdy startuju */
   document.querySelectorAll('.finder').forEach(function(f){
