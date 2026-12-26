@@ -110,7 +110,7 @@
         <article class="race">
           <span class="race-k">WOD 3</span>
           <h3>For time</h3>
-          <p class="race-t">TC 12 min</p>
+          <p class="race-t">TC 10 min</p>
           <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>30</b> Hand release push-ups</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
           <p class="race-f"><span>KB 16/24 kg</span></p>
         </article>
