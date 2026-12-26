@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>TV časomíra · Hybrid Games Praha VOL 2</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&display=swap">
+<link rel="stylesheet" href="/result/mw/mw.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#000}
+.tv{display:grid;grid-template-rows:auto 1fr;height:100vh;padding:1.4vh 1.6vw;gap:1.4vh}
+.hd{display:flex;align-items:center;gap:2vw}
+.hd svg{height:4.6vh;color:#fff}
+.hd .t{font:800 3vh/1 var(--f);text-transform:uppercase;letter-spacing:.04em;flex:1}
+.hd .t span{color:var(--red)}
+.hd .clk{font:italic 900 5vh/1 var(--fm);font-variant-numeric:tabular-nums}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;min-height:0}
+.z{background:#111;border:.3vh solid #222;border-radius:0 1.6vh 1.6vh 1.6vh;display:grid;grid-template-rows:auto auto 1fr auto;min-height:0;overflow:hidden}
+.z.run{border-color:var(--red)}
+.zh{display:flex;justify-content:space-between;align-items:baseline;padding:1.4vh 1.6vw .4vh}
+.zh .zn{font:700 1.9vh/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.zh .wd{font:800 3.6vh/1 var(--f);text-transform:uppercase}
+.zh .wd small{font-weight:400;color:var(--mut);font-size:.6em;margin-left:.6vw}
+.clock{text-align:center;padding:.4vh 0 .8vh}
+.clock .lbl{font:700 2vh/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.clock .v{font:italic 900 19vh/.9 var(--fm);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.clock .cap{font:700 2.2vh/1 var(--f);color:var(--mut);letter-spacing:.08em}
+.z.warn .clock .v{color:var(--warn)} .z.last .clock .v{color:#FF4D6A}
+.z.pre .clock .v{color:#fff}
+.lanes{padding:0 1.6vw;display:grid;align-content:start;gap:.7vh;min-height:0;overflow:hidden}
+.ln{display:grid;grid-template-columns:4.4vh 1fr auto;gap:1vw;align-items:center;background:#1A1A1A;border-radius:0 1vh 1vh 1vh;padding:.7vh 1vw}
+.ln b{font:italic 900 3.4vh/1 var(--fm);color:var(--red);text-align:center}
+.ln span{font:700 2.9vh/1.05 var(--f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln i{font:700 1.5vh/1 var(--f);font-style:normal;letter-spacing:.1em;color:var(--mut)}
+.lanes.l8 .ln{padding:.45vh 1vw}.lanes.l8 .ln span{font-size:2.3vh}.lanes.l8 .ln b{font-size:2.6vh}
+.prep{background:#1C1C1C;border-top:.3vh solid #2A2A2A;padding:1.2vh 1.6vw}
+.prep .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6vh}
+.prep .ph b{font:800 2.3vh/1 var(--f);text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+.prep .ph span{font:italic 900 3.6vh/1 var(--fm);font-variant-numeric:tabular-nums}
+.prep .nm{font:700 2.1vh/1.3 var(--f);text-transform:uppercase;color:#ddd}
+.prep .nm em{font-style:normal;color:var(--red);margin-right:.3vw}
+.idle{display:grid;place-items:center;color:var(--mut);font:700 3vh/1.3 var(--f);text-align:center;padding:2vh}
+#snd{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:9}
+#snd button{font:800 4vh/1 var(--f);text-transform:uppercase;background:var(--red);color:#fff;border:0;border-radius:0 2vh 2vh 2vh;padding:3vh 5vw;cursor:pointer}
+</style>
+</head><body>
+<div class="tv">
+  <div class="hd"><span id="lg"></span><div class="t">Hybrid Games <span>Praha VOL 2</span></div><div class="clk" id="clk">--:--</div></div>
+  <div class="zones"><div class="z" id="z1"></div><div class="z" id="z2"></div></div>
+</div>
+<div id="snd"><button id="sb">Zapnout zvuk</button></div>
+<script src="/result/mw/mw.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), esc=MW.esc;
+$('lg').innerHTML=MW.LOGO;
+let S=null;
+const WORD={w1:'Workout one',w2:'Workout two',w3:'Workout three',f:'Final'};
+$('sb').onclick=()=>{MW.unlock();MW.say('Sound on');$('snd').remove();try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}};
+async function poll(){try{S=await MW.load()}catch(e){} }
+poll();setInterval(poll,2500);
+
+const fired=new Set();
+function cue(id,fn){if(fired.has(id))return;fired.add(id);fn();}
+function sounds(zone,st,t){
+  const nx=st.next, run=st.run;
+  if(nx){const d=(nx.t0-t)/1000,id=nx.w+nx.h;
+    if(d<=10.3&&d>9.5)cue(id+'s10',()=>MW.say(WORD[nx.w]+', heat '+nx.h+', ten seconds'));
+    [3,2,1].forEach(n=>{if(d<=n+0.15&&d>n-0.5)cue(id+'b'+n,()=>MW.beep(880,.18))});}
+  if(run){const e=(t-run.t0)/1000,cap=(run.t1-run.t0)/1000,id=run.w+run.h;
+    if(e<0.8)cue(id+'go',()=>{MW.beep(1320,.6);MW.say('Go')});
+    if(cap>120&&e>=cap-60&&e<cap-59)cue(id+'1m',()=>MW.say('One minute'));
+    if(e>=cap-10&&e<cap-9)cue(id+'10',()=>MW.say('Ten seconds'));}
+  if(st.last){const id=st.last.w+st.last.h,a=(t-st.last.t1)/1000;if(a>=0&&a<1.2)cue(id+'cap',()=>{MW.beep(440,.9);MW.say('Time cap')});}
+}
+function lanes(h){return `<div class="lanes ${h.lanes.length>4?'l8':''}">`+h.lanes.map(a=>`<div class="ln"><b>${a.lane}</b><span>${esc(a.name)}</span><i>${a.cat==='W'?'Ž':'M'}</i></div>`).join('')+'</div>'}
+function zone(n,t){
+  const el=$('z'+n);
+  if(!S||!S.athletes.length){el.className='z';el.innerHTML=`<div class="zh"><span class="zn">Zóna ${n}</span></div><div class="idle">Soupiska zatím není nahraná.</div>`;return}
+  const st=MW.zoneState(S,n,t);sounds(n,st,t);
+  const run=st.run, nx=st.next;
+  let cls='z',head,clock,body,prep='';
+  if(run){const e=(t-run.t0)/1000,cap=(run.t1-run.t0)/1000,W=MW.WOD[run.w];
+    cls+=' run'+(cap-e<=60?' last':'');
+    head=`<span class="zn">Zóna ${n}</span><span class="wd">${W.n} · V${run.h}<small>${esc(W.title)}</small></span>`;
+    clock=`<div class="lbl">Běží · ${W.type}</div><div class="v">${MW.mmss(e)}</div><div class="cap">limit ${MW.mmss(cap)} · zbývá ${MW.mmss(cap-e)}</div>`;
+    body=lanes(run);}
+  else if(nx){const d=(nx.t0-t)/1000,W=MW.WOD[nx.w];cls+=' pre';
+    head=`<span class="zn">Zóna ${n}</span><span class="wd">${W.n} · V${nx.h}<small>${esc(W.title)}</small></span>`;
+    clock=`<div class="lbl">Start za</div><div class="v">${MW.mmss(Math.ceil(d))}</div><div class="cap">start ${MW.hms(nx.t0)} · limit ${S.plan[nx.w].cap} min</div>`;
+    body=lanes(nx);}
+  else{head=`<span class="zn">Zóna ${n}</span>`;clock='';body='<div class="idle">Zóna má hotovo.</div>';}
+  /* další vlna na přípravu: po běžící vlně ta příští, před startem ta po ní */
+  const P=run?nx:(nx?st.all[st.all.indexOf(nx)+1]:null);
+  if(P){const d=(P.t0-t)/1000,W=MW.WOD[P.w];prep=`<div class="prep"><div class="ph"><b>Připraví se · ${W.n} · V${P.h} · ${MW.hm(P.t0)}</b><span>${MW.mmss(Math.ceil(d))}</span></div><div class="nm">${P.lanes.map(a=>`<em>${a.lane}</em>${esc(a.name)}`).join(' &nbsp; ')}</div></div>`;}
+  el.className=cls;el.innerHTML=`<div class="zh">${head}</div><div class="clock">${clock}</div>${body}${prep}`;
+}
+function tick(){const t=MW.now();const d=new Date(t);$('clk').textContent=d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});zone(1,t);zone(2,t);}
+setInterval(tick,200);tick();
+})();
+</script>
+</body></html>

@@ -7,8 +7,18 @@ import { getStore } from "@netlify/blobs";
 // Každý závod má vlastní data (?ev=…). Praha VOL 1 zůstává pod původním klíčem "state" a je jen pro čtení (archiv).
 const EVENTS = {
   "praha-vol1": { key: "state", t0: "2026-12-05T09:30:00+01:00", ro: true },
-  "brno-vol1": { key: "state:brno-vol1", t0: "2027-01-24T09:30:00+01:00" }
+  "brno-vol1": { key: "state:brno-vol1", t0: "2027-01-24T09:30:00+01:00" },
+  // Praha VOL 2: tři workouty + finále, vlny se počítají v prohlížeči ze soupisky a plánu (result/mw/mw.js)
+  "praha-vol2": { key: "state:praha-vol2", t0: "2027-01-23T09:30:00+01:00", multi: true }
 };
+const WODS = ["w1", "w2", "w3", "f"];
+const T = (hhmm) => Date.parse("2027-01-23T" + hhmm + ":00+01:00");
+const PLAN2 = () => ({
+  w1: { t0: T("09:30"), slot: 12, cap: 10, size: 8 },
+  w2: { t0: T("10:00"), slot: 14, cap: 12, size: 4 },
+  w3: { t0: T("11:20"), slot: 14, cap: 12, size: 4 },
+  f: { t0: T("15:05"), slot: 15, cap: 10, size: 4 },
+});
 const DEFAULT_EV = "praha-vol1";
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), {
@@ -31,7 +41,11 @@ export default async (req) => {
     return s;
   };
 
-  if (req.method === "GET") return json({ ...(await load()), now: Date.now() });
+  if (req.method === "GET") {
+    const g = await load();
+    if (EV.multi) { if (!g.plan) g.plan = PLAN2(); if (!g.mscores) g.mscores = { w1: {}, w2: {}, w3: {}, f: {} }; }
+    return json({ ...g, now: Date.now() });
+  }
   if (req.method !== "POST") return json({ error: "Metoda není povolená." }, 405);
 
   const pin = (globalThis.Netlify?.env?.get("RESULTS_PIN")) || process.env.RESULTS_PIN;
@@ -43,6 +57,61 @@ export default async (req) => {
 
   if (body.action === "check") return json({ ok: true, ro: !!EV.ro });
   if (EV.ro) return json({ error: "Tenhle závod je archiv, zápis je vypnutý." }, 403);
+
+  if (EV.multi) {
+    if (!s.plan) s.plan = PLAN2();
+    if (!s.mscores) s.mscores = { w1: {}, w2: {}, w3: {}, f: {} };
+    const known = (no) => s.athletes.some((a) => a.no === +no);
+    if (body.action === "mroster") {
+      const list = Array.isArray(body.athletes) ? body.athletes : null;
+      if (!list || list.length > 200) return json({ error: "Soupiska chybí nebo je moc dlouhá." }, 400);
+      const seen = new Set();
+      for (const a of list) {
+        if (!int(a.no, 1, 9999) || typeof a.name !== "string" || !["W", "M"].includes(a.cat))
+          return json({ error: `Chybný řádek soupisky: ${JSON.stringify(a)}` }, 400);
+        if (seen.has(a.no)) return json({ error: `Startovní číslo ${a.no} je v soupisce dvakrát.` }, 400);
+        seen.add(a.no);
+      }
+      s.athletes = list.map((a) => ({ no: a.no, name: a.name.trim().slice(0, 60), cat: a.cat }));
+      for (const w of WODS) for (const no of Object.keys(s.mscores[w])) if (!seen.has(+no)) delete s.mscores[w][no];
+    } else if (body.action === "plan") {
+      const p = body.plan || {};
+      for (const w of WODS) {
+        if (!p[w]) continue;
+        const q = { ...s.plan[w], ...p[w] };
+        if (!Number.isFinite(q.t0) || Math.abs(q.t0 - Date.now()) > 400 * 864e5 || !int(q.slot, 3, 60) || !int(q.cap, 1, 60) || !int(q.size, 1, 12))
+          return json({ error: `Neplatný plán ${w}.` }, 400);
+        s.plan[w] = { t0: Math.round(q.t0), slot: q.slot, cap: q.cap, size: q.size };
+      }
+      if (body.reset === true) s.plan = PLAN2();
+    } else if (body.action === "mscore") {
+      const w = body.wod;
+      if (!WODS.includes(w)) return json({ error: "Neznámý workout." }, 400);
+      const e = body.entries;
+      if (!e || typeof e !== "object") return json({ error: "Chybí výsledky." }, 400);
+      for (const [no, r] of Object.entries(e)) {
+        if (!known(no)) return json({ error: `Atlet ${no} není v soupisce.` }, 400);
+        if (r === null) { delete s.mscores[w][no]; continue; }
+        if (r === "dns") { s.mscores[w][no] = "dns"; continue; }
+        if (r && Number.isFinite(r.t) && r.t > 0 && r.t <= 3600) { s.mscores[w][no] = { t: Math.round(r.t) }; continue; }
+        if (r && int(r.i, 0, 30) && Number.isFinite(r.p) && r.p >= 0 && r.p <= 2000) { s.mscores[w][no] = { i: r.i, p: Math.round(r.p * 10) / 10 }; continue; }
+        return json({ error: `Chybný výsledek u atleta ${no}.` }, 400);
+      }
+      const ppl = body.people && typeof body.people === "object" ? body.people : {};
+      for (const [no, p] of Object.entries(ppl)) {
+        const a = s.athletes.find((x) => x.no === +no);
+        if (!a || !p || typeof p.name !== "string" || !["W", "M"].includes(p.cat)) return json({ error: `Chybné údaje atleta ${no}.` }, 400);
+        a.name = p.name.trim().slice(0, 60); a.cat = p.cat;
+      }
+    } else if (body.action === "reset") {
+      s.mscores = { w1: {}, w2: {}, w3: {}, f: {} };
+    } else {
+      return json({ error: "Neznámá akce." }, 400);
+    }
+    s.updated = new Date().toISOString();
+    await store.setJSON(KEY, s);
+    return json({ ...s, now: Date.now() });
+  }
 
   if (body.action === "roster") {
     const list = Array.isArray(body.athletes) ? body.athletes : null;

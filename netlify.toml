@@ -3,6 +3,68 @@
   command = ""
 
 # www a stará Netlify adresa -> hlavní doména, aby Google indexoval jen formfactorygames.cz
+# Praha VOL 2: vlastní nástroje pro 3 workouty + finále (result/mw)
+[[redirects]]
+  from = "/praha/vol2/tv"
+  to = "/result/mw/tv/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/tv/*"
+  to = "/result/mw/tv/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/tv2"
+  to = "/result/mw/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/tv2/*"
+  to = "/result/mw/tv2/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/vlny"
+  to = "/result/mw/vlny/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/vlny/*"
+  to = "/result/mw/vlny/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/karty"
+  to = "/result/mw/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/karty/*"
+  to = "/result/mw/karty/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/zapis"
+  to = "/result/mw/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/zapis/*"
+  to = "/result/mw/zapis/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/vysledky"
+  to = "/result/mw/vysledky/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2/vysledky/*"
+  to = "/result/mw/vysledky/index.html"
+  status = 200
+[[redirects]]
+  from = "/praha/vol2"
+  to = "/praha/vol2/vysledky/"
+  status = 302
+[[redirects]]
+  from = "/praha/vol2/"
+  to = "/praha/vol2/vysledky/"
+  status = 302
+[[headers]]
+  for = "/praha/vol2/*"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
 [[redirects]]
   from = "https://www.formfactorygames.cz/*"
   to = "https://formfactorygames.cz/:splat"

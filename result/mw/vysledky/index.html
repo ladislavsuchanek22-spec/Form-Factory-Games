@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Výsledky · Hybrid Games Praha VOL 2</title>
+<meta name="description" content="Výsledky Form Factory Hybrid Games Praha VOL 2, 23. 1. 2027, Form Factory Vinohradská.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Barlow+Condensed:ital,wght@1,900&display=swap">
+<link rel="stylesheet" href="/result/mw/mw.css">
+<style>
+.cat{margin-bottom:22px}
+td.pos{font:italic 900 22px/1 var(--fm);width:44px}
+tr.fin td.pos{color:var(--red)}
+td.nm{font:700 15px/1.2 var(--f);text-transform:uppercase}
+td.r{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.r small{display:block;color:var(--mut);font-size:12px}
+td.tot{font:800 18px/1 var(--f);font-variant-numeric:tabular-nums}
+.pod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
+@media (max-width:640px){.pod{grid-template-columns:1fr 1fr}}
+.pod div{background:var(--card2);border-radius:0 10px 10px 10px;padding:10px;border-top:3px solid var(--red)}
+.pod b{font:italic 900 30px/1 var(--fm);color:var(--red)}
+.pod span{display:block;font:700 15px/1.2 var(--f);text-transform:uppercase;margin-top:4px}
+.pod small{color:var(--mut)}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="top"><span id="lg"></span><h1>Praha VOL 2 · <b>výsledky</b></h1><span class="meta" id="upd"></span></div>
+  <div id="out"><p class="mut">Načítám…</p></div>
+  <p class="note">Body za workout: 100 × (N − pořadí) / (N − 1) v kategorii, shoda = průměrné pořadí. For time: dokončení podle času, kdo skončil v limitu, se řadí za ně podle hotových položek. Do finále jdou 4 nejlepší z každé kategorie po WOD 1–3, finále určí jejich konečné pořadí.</p>
+</div>
+<script src="/result/mw/mw.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),esc=MW.esc;$('lg').innerHTML=MW.LOGO;let S=null;
+function render(){if(!S)return;
+  if(!S.athletes.length){$('out').innerHTML='<p class="mut">Výsledky se objeví během závodu.</p>';return}
+  $('upd').textContent=S.updated?'aktualizováno '+new Date(S.updated).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
+  $('out').innerHTML=MW.CATS.map(([c,l])=>{const fo=MW.finalOrder(S,c);
+    const pod=fo.finalDone?`<h3>Finále</h3><div class="pod">${fo.final.map((r,i)=>`<div><b>${i+1}.</b><span>${esc(r.a.name)}</span><small>${MW.label('f',r.a,S.mscores.f[r.a.no])}</small></div>`).join('')}</div>`:'';
+    const rows=[...fo.final,...fo.rest].filter(r=>r.n);
+    const fin=new Set(fo.final.map(r=>r.a.no));
+    return `<div class="cat card"><h2>${l}</h2>${pod}<div class="scroll"><table><thead><tr><th>#</th><th>Jméno</th><th>WOD 1</th><th>WOD 2</th><th>WOD 3</th><th>Body</th>${fo.finalDone?'<th>Finále</th>':''}</tr></thead><tbody>`+
+      (rows.length?rows.map((r,i)=>`<tr class="${fin.has(r.a.no)?'fin':''}"><td class="pos">${fo.finalDone?i+1:r.pos}</td><td class="nm">${esc(r.a.name)} <span class="mut" style="font-weight:400">#${r.a.no}</span>${fin.has(r.a.no)&&!fo.finalDone?' <span class="pill red">finále</span>':''}</td>`+
+        ['w1','w2','w3'].map((w,j)=>`<td class="r">${MW.label(w,r.a,S.mscores[w][r.a.no])||'–'}<small>${r.per[j]?MW.f1(r.per[j].pts)+' b':''}</small></td>`).join('')+
+        `<td class="tot">${MW.f1(r.total)}</td>${fo.finalDone?`<td class="r">${fin.has(r.a.no)?MW.label('f',r.a,S.mscores.f[r.a.no]):''}</td>`:''}</tr>`).join(''):'<tr><td colspan="6" class="mut">zatím bez výsledků</td></tr>')+'</tbody></table></div></div>'}).join('');}
+async function poll(){try{S=await MW.load();render()}catch(e){}}
+poll();setInterval(poll,15000);
+})();
+</script>
+</body></html>

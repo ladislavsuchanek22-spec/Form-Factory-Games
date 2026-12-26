@@ -15,6 +15,12 @@ window.HG = (function () {
     const live = Object.keys(EVENTS).filter((k) => !EVENTS[k].ro).sort((a, b) => Date.parse(EVENTS[a].t0) - Date.parse(EVENTS[b].t0));
     return live.find((k) => Date.parse(EVENTS[k].t0) + 12 * 3600e3 > Date.now()) || live[live.length - 1] || 'praha-vol1';
   };
+  /* krátké odkazy do konce soboty 23. 1. vedou na Prahu VOL 2 (vlastní nástroje v /result/mw/) */
+  (function () {
+    const p = location.pathname.replace(/\/$/, '');
+    const map = { '/tv': 'tv', '/tv2': 'tv2', '/vlny': 'vlny', '/odpocet': 'vlny', '/countdown': 'vlny', '/karty': 'karty', '/zapis': 'zapis', '/vysledky': 'vysledky' };
+    if (map[p] && Date.now() < Date.parse('2027-01-24T00:00:00+01:00')) location.replace('/praha/vol2/' + map[p] + '/');
+  })();
   const EV = evOf(), E = EVENTS[EV], LANES = E.lanes;
   /* odkaz na stránku téhož závodu: link('tv'), link('vysledky') */
   const link = (pg) => (E.base === '/result/' ? (pg === 'vysledky' ? '/result/' : '/result/' + pg + '/') : E.base + pg + '/');
