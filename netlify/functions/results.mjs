@@ -15,8 +15,8 @@ const WODS = ["w1", "w2", "w3", "f"];
 const T = (hhmm) => Date.parse("2027-01-23T" + hhmm + ":00+01:00");
 const PLAN2 = () => ({
   w1: { t0: T("09:30"), slot: 12, cap: 10, size: 8 },
-  w2: { t0: T("10:00"), slot: 14, cap: 12, size: 4 },
-  w3: { t0: T("11:20"), slot: 14, cap: 12, size: 4 },
+  w2: { t0: T("10:06"), slot: 12, cap: 10, size: 4 },
+  w3: { t0: T("11:18"), slot: 14, cap: 12, size: 4 },
   f: { t0: T("15:05"), slot: 15, cap: 10, size: 4 },
 });
 const DEFAULT_EV = "praha-vol1";

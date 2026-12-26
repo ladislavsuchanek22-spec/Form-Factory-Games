@@ -103,7 +103,7 @@
         <article class="race">
           <span class="race-k">WOD 2</span>
           <h3>For time</h3>
-          <p class="race-t">TC 12 min</p>
+          <p class="race-t">TC 10 min</p>
           <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li><li><b>10/15 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li></ul>
           <p class="race-f"><span>Sled 120/170 kg</span></p>
         </article>
