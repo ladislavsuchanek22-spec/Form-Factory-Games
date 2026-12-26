@@ -76,7 +76,7 @@
           <p class="race-t">9:00–12:00</p>
           <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
           <p>${zb_p}</p>
-          <p class="race-f"><span>26 ${z_spots}</span><span>${z1_fee}</span></p>
+          <p class="race-f"><span>30 ${z_spots}</span><span>${z1_fee}</span></p>
           <p class="race-st">${z_reg}</p>
         </article>
       </div>
@@ -96,22 +96,23 @@
           <span class="race-k">WOD 1</span>
           <h3>For time</h3>
           <p class="race-t">TC 10 min</p>
-          <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>25 m</b> Sled push</li><li><b>15</b> Burpees</li><li><b>10/15 cal</b> Row</li><li><b>12,5 m</b> Sled push</li><li><b>10</b> Burpees</li></ul>
-          <p class="race-f"><span>Sled 120/170 kg</span></p>
+          <ul class="wl"><li><b>100</b> Wall balls</li></ul>
+          <p>${p2_w1n}</p>
+          <p class="race-f"><span>Wall ball 4/6 kg</span><span>${p2_w1t}</span></p>
         </article>
         <article class="race">
           <span class="race-k">WOD 2</span>
-          <h3>AMRAP</h3>
-          <p class="race-t">7 min</p>
-          <ul class="wl"><li><b>20/30 cal</b> Echo Bike</li><li><b>25 m</b> DB overhead walking lunges</li></ul>
-          <p class="race-f"><span>DB 7,5/12,5 kg</span></p>
+          <h3>For time</h3>
+          <p class="race-t">TC 12 min</p>
+          <ul class="wl"><li><b>20/30 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li><li><b>10/15 cal</b> Row</li><li><b>15</b> Burpees</li><li><b>25 m</b> Sled push</li></ul>
+          <p class="race-f"><span>Sled 120/170 kg</span></p>
         </article>
         <article class="race">
           <span class="race-k">WOD 3</span>
           <h3>For time</h3>
           <p class="race-t">TC 12 min</p>
-          <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>20</b> Slamball squats</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
-          <p class="race-f"><span>KB 16/24 kg</span><span>Slamball 20/30 kg</span></p>
+          <ul class="wl"><li><b>30 cal</b> SkiErg</li><li><b>25</b> Heavy KB deadlift</li><li><b>30</b> Hand release push-ups</li><li><b>25</b> Heavy KB deadlift</li><li><b>30 cal</b> SkiErg</li></ul>
+          <p class="race-f"><span>KB 16/24 kg</span></p>
         </article>
         <article class="race race-hl">
           <span class="race-k">${p2_fk}</span>

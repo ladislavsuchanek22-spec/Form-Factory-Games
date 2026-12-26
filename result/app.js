@@ -3,7 +3,7 @@ window.HG = (function () {
   /* závody: každý má vlastní data na serveru (?ev=), počet drah a kapacitu */
   const EVENTS = {
     'praha-vol1': { city: 'Praha', vol: 'VOL 1', day: 'So 5. 12. 2026', date: 'Sobota 5. 12. 2026', place: 'Form Factory Vinohradská', lanes: 4, cap: 40, t0: '2026-12-05T09:30:00+01:00', base: '/result/', ro: true },
-    'brno-vol1': { city: 'Brno', vol: 'VOL 1', day: 'Ne 24. 1. 2027', date: 'Neděle 24. 1. 2027', place: 'Form Factory Campus', lanes: 2, cap: 26, t0: '2027-01-24T09:30:00+01:00', base: '/brno/vol1/' }
+    'brno-vol1': { city: 'Brno', vol: 'VOL 1', day: 'Ne 24. 1. 2027', date: 'Neděle 24. 1. 2027', place: 'Form Factory Campus', lanes: 2, cap: 30, t0: '2027-01-24T09:30:00+01:00', base: '/brno/vol1/' }
   };
   /* /brno/vol1/tv → brno-vol1 · /result/… → archiv Praha VOL 1 · krátké odkazy (/tv, /tv2, /vlny, /odpocet) → nejbližší nadcházející závod */
   const evOf = () => {

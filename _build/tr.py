@@ -743,3 +743,22 @@ T['cz'].update(p2_dh='Den v kostce · Praha VOL 2', p2_d1='Check-in, briefing, r
 T['en'].update(p2_dh='The day at a glance · Prague VOL 2', p2_d1='Check-in, briefing, warm-up', p2_t2='Morning', p2_d2='WOD 1 and WOD 2 in heats of four', p2_t3='Afternoon', p2_d3='WOD 3, food and recovery between workouts', p2_t4='Final', p2_d4='Top 4 women and top 4 men, workout revealed on the spot', p2_d5='Awards and wrap-up')
 T['pl'].update(p2_dh='Dzień w skrócie · Praga VOL 2', p2_d1='Check-in, odprawa, rozgrzewka', p2_t2='Rano', p2_d2='WOD 1 i WOD 2 w seriach po cztery osoby', p2_t3='Po południu', p2_d3='WOD 3, między workoutami jedzenie i regeneracja', p2_t4='Finał', p2_d4='Top 4 kobiety i top 4 mężczyźni, workout ujawnimy na miejscu', p2_d5='Dekoracja i koniec')
 T['de'].update(p2_dh='Der Tag im Überblick · Prag VOL 2', p2_d1='Check-in, Briefing, Warm-up', p2_t2='Vormittag', p2_d2='WOD 1 und WOD 2 in Heats zu viert', p2_t3='Nachmittag', p2_d3='WOD 3, dazwischen Essen und Regeneration', p2_t4='Finale', p2_d4='Top 4 Frauen und Top 4 Männer, Workout wird vor Ort verraten', p2_d5='Siegerehrung und Ende')
+
+# Praha VOL 2: finální workouty (26. 12.)
+T['cz'].update(p2_w1n='Každá pauza = 5 burpees. Vlny po osmi.', p2_w1t='Target 2,70/3,00 m',
+ p2_lead='Všichni jedou tři workouty, body se sčítají jako na VOL 1. Nejlepší čtyři ženy a čtyři muži jdou do finále. Mezi WOD 1 a WOD 2 máš aspoň 20 minut pauzu. Zátěže: ženy / muži.',
+ p2_note='WOD 1 jede ve vlnách po osmi, WOD 2 a WOD 3 po čtyřech. 60 míst, startovné 549 Kč. Celodenní akce 9:00–16:00 s občerstvením, jídlem a zázemím na regeneraci. Svoje vlny a dráhy se dozvíš ráno v den závodu.',
+ p2_d2='WOD 1 (wall balls) a WOD 2 (row, burpees, sled) běží souběžně ve dvou zónách', p2_d3='WOD 3 (SkiErg, KB deadlift, push-ups), mezi workouty jídlo a regenerace',
+ a7='Tři workouty pro všechny (100 wall balls for time, row/burpees/sled for time, SkiErg/KB deadlift/push-ups for time) a finále pro nejlepší čtyři ženy a čtyři muže. Workouty najdeš v sekci Praha VOL 2, finálový workout zveřejníme až v den závodu. Celodenní akce s občerstvením, jídlem a zázemím pro regeneraci.')
+T['en'].update(p2_w1n='Every break = 5 burpees. Heats of eight.', p2_w1t='Target 2.70/3.00 m',
+ p2_lead='Everyone races three workouts, points add up like at VOL 1. The top four women and top four men go to the final. You get at least 20 minutes of rest between WOD 1 and WOD 2. Loads: women / men.',
+ p2_note='WOD 1 runs in heats of eight, WOD 2 and WOD 3 in heats of four. 60 spots, entry CZK 549. Full-day event 9:00–16:00 with snacks, food and a recovery area. You get your heats and lanes on race-day morning.',
+ p2_d2='WOD 1 (wall balls) and WOD 2 (row, burpees, sled) run side by side in two zones', p2_d3='WOD 3 (SkiErg, KB deadlift, push-ups), food and recovery between workouts',
+ a7='Three workouts for everyone (100 wall balls for time, row/burpees/sled for time, SkiErg/KB deadlift/push-ups for time) and a final for the top four women and men. The workouts are in the Prague VOL 2 section; the final workout is revealed on race day. Full-day event with snacks, food and a recovery area.')
+for k in ('pl','de'):
+    if k in T: T[k].update(p2_w1n=T['en']['p2_w1n'], p2_w1t=T['en']['p2_w1t'])
+# Brno kapacita 30 (23. 12.)
+T['cz'].update(wv_note='Vlna 1 končí v 26. minutě. Brno má 30 míst, 15 vln po dvou. Poslední vlna startuje v 10:47 a dobíhá v 11:13.',
+ s4='Nová vlna každých 5:30, 15 vln po dvou. Poslední dobíhá v 11:13.', a3='Brno 349 Kč, Praha VOL 2 549 Kč. Kapacita: Praha 60, Brno 30 míst.')
+T['en'].update(wv_note='Heat 1 finishes at minute 26. Brno has 30 spots, 15 heats of two. The last heat starts at 10:47 and finishes at 11:13.',
+ s4='A new heat every 5:30, 15 heats of two. The last finishes at 11:13.', a3='Brno CZK 349, Prague VOL 2 CZK 549. Capacity: Prague 60, Brno 30 spots.')
