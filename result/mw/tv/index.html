@@ -16,7 +16,7 @@ html,body{height:100%;overflow:hidden;background:#000}
 .hd .t span{color:var(--red)}
 .hd .clk{font:italic 900 5vh/1 var(--fm);font-variant-numeric:tabular-nums}
 .zones{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;min-height:0}
-.z{background:#111;border:.3vh solid #222;border-radius:0 1.6vh 1.6vh 1.6vh;display:grid;grid-template-rows:auto auto 1fr auto;min-height:0;overflow:hidden}
+.z{background:#111;border:.3vh solid #222;border-radius:0 1.6vh 1.6vh 1.6vh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-height:0;overflow:hidden}
 .z.run{border-color:var(--red)}
 .zh{display:flex;justify-content:space-between;align-items:baseline;padding:1.4vh 1.6vw .4vh}
 .zh .zn{font:700 1.9vh/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
@@ -24,7 +24,7 @@ html,body{height:100%;overflow:hidden;background:#000}
 .zh .wd small{font-weight:400;color:var(--mut);font-size:.6em;margin-left:.6vw}
 .clock{text-align:center;padding:.4vh 0 .8vh}
 .clock .lbl{font:700 2vh/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.clock .v{font:italic 900 19vh/.9 var(--fm);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.clock .v{font:italic 900 15vh/.9 var(--fm);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .clock .cap{font:700 2.2vh/1 var(--f);color:var(--mut);letter-spacing:.08em}
 .z.warn .clock .v{color:var(--warn)} .z.last .clock .v{color:#FF4D6A}
 .z.pre .clock .v{color:#fff}
@@ -34,7 +34,9 @@ html,body{height:100%;overflow:hidden;background:#000}
 .ln span{font:700 2.9vh/1.05 var(--f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ln i{font:700 1.5vh/1 var(--f);font-style:normal;letter-spacing:.1em;color:var(--mut)}
 .lanes.l8 .ln{padding:.45vh 1vw}.lanes.l8 .ln span{font-size:2.3vh}.lanes.l8 .ln b{font-size:2.6vh}
-.prep{background:#1C1C1C;border-top:.3vh solid #2A2A2A;padding:1.2vh 1.6vw}
+.preps{display:grid}
+.prep{background:#1C1C1C;border-top:.3vh solid #2A2A2A;padding:1vh 1.6vw}
+.prep.p2{background:#161616}.prep.p2 .ph b{color:#bbb}.prep.p2 .ph span{font-size:2.8vh;color:#bbb}.prep.p2 .nm{color:#aaa}
 .prep .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6vh}
 .prep .ph b{font:800 2.3vh/1 var(--f);text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
 .prep .ph span{font:italic 900 3.6vh/1 var(--fm);font-variant-numeric:tabular-nums}
@@ -91,9 +93,11 @@ function zone(n,t){
     clock=`<div class="lbl">Start za</div><div class="v">${MW.mmss(Math.ceil(d))}</div><div class="cap">start ${MW.hms(nx.t0)} · limit ${S.plan[nx.w].cap} min</div>`;
     body=lanes(nx);}
   else{head=`<span class="zn">Zóna ${n}</span>`;clock='';body='<div class="idle">Zóna má hotovo.</div>';}
-  /* další vlna na přípravu: po běžící vlně ta příští, před startem ta po ní */
-  const P=run?nx:(nx?st.all[st.all.indexOf(nx)+1]:null);
-  if(P){const d=(P.t0-t)/1000,W=MW.WOD[P.w];prep=`<div class="prep"><div class="ph"><b>Připraví se · ${W.n} · V${P.h} · ${MW.hm(P.t0)}</b><span>${MW.mmss(Math.ceil(d))}</span></div><div class="nm">${P.lanes.map(a=>`<em>${a.lane}</em>${esc(a.name)}`).join(' &nbsp; ')}</div></div>`;}
+  /* vlny na přípravu: dvě nejbližší po té, co právě běží (nebo po té, co se chystá na start) */
+  const i0=run?st.all.indexOf(nx):(nx?st.all.indexOf(nx)+1:-1);
+  const PP=i0>=0?st.all.slice(i0,i0+2):[];
+  if(PP.length)prep='<div class="preps">'+PP.map((P,k)=>{const d=(P.t0-t)/1000,W=MW.WOD[P.w];
+    return `<div class="prep ${k?'p2':''}"><div class="ph"><b>${k?'Pak':'Připraví se'} · ${W.n} · V${P.h} · ${MW.hm(P.t0)}</b><span>${MW.mmss(Math.ceil(d))}</span></div><div class="nm">${P.lanes.map(a=>`<em>${a.lane}</em>${esc(a.name)}`).join(' &nbsp; ')}</div></div>`}).join('')+'</div>';
   el.className=cls;el.innerHTML=`<div class="zh">${head}</div><div class="clock">${clock}</div>${body}${prep}`;
 }
 function tick(){const t=MW.now();const d=new Date(t);$('clk').textContent=d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});zone(1,t);zone(2,t);}
