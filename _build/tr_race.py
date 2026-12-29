@@ -182,3 +182,8 @@ R['cz'].update(P_REG=_PREG, p_reg_btn='Rezervovat místo', p_reg_hint='Otevře s
   zp_st='Registrace otevřená')
 R['en'].update(P_REG=_PREG, p_reg_btn='Book your spot', p_reg_hint='This opens the Form Factory Vinohradská timetable showing just the race. Click Form Factory Hybrid Games Praha VOL 2, then Rezervovat (Book). You pay the entry fee when you book.',
   zp_st='Registration open')
+
+# Registrace Brno VOL 1 přes rozvrh Form Factory Campus (eFitness), 29. 12. 2026
+_BREG = 'https://campusbrno.formfactory.cz/calendar?day=24.01.2027&type=110193'
+R['cz'].update(B_REG=_BREG, b_reg_hint='Otevře se rozvrh Form Factory Campus jen se závodem. Klikni na Form Factory Hybrid Games Brno VOL 1 a pak na Rezervovat. Startovné zaplatíš rovnou při rezervaci.')
+R['en'].update(B_REG=_BREG, b_reg_hint='This opens the Form Factory Campus timetable showing just the race. Click Form Factory Hybrid Games Brno VOL 1, then Rezervovat (Book). You pay the entry fee when you book.')

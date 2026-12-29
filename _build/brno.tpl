@@ -30,7 +30,7 @@
       <p class="lead">${b_lead}</p>
       <p class="race-f rf"><span>Form Factory Campus</span><span>${b_chip1}</span><span>${b_chip2}</span><span>${b_chip3}</span></p>
       <div class="hero-cta">
-        <a class="btn btn-red" href="#registrace">${reg_btn}</a>
+        <a class="btn btn-red" href="${B_REG}" target="_blank" rel="noopener">${p_reg_btn}</a>
         <a class="btn btn-ghost" href="/brno/vol1/vysledky/">${btn_res} ›</a>
         <a class="btn btn-ghost" href="/brno/vol1/vlny/">${btn_when} ›</a>
       </div>
@@ -243,7 +243,8 @@
       <h2>${b_cta_h}</h2>
       <p class="lead">${b_cta_lead}</p>
       <div class="cta-row">
-        <span class="btn btn-red btn-off">${z_reg}</span>
+        <a class="btn btn-red" href="${B_REG}" target="_blank" rel="noopener">${p_reg_btn} ›</a>
+        <p class="note">${b_reg_hint}</p>
         <span class="mail">${q_lbl} <b>info@hyrox-czech.cz</b> · <b>+420 722 077 070</b></span>
       </div>
     </div>

@@ -76,8 +76,8 @@
           <p class="race-v"><b>Form Factory Campus</b>Palachovo nám. 726/2, Brno-Starý Lískovec</p>
           <p>${zb_short}</p>
           <p class="race-f"><span>30 ${z_spots}</span><span>${z1_fee}</span></p>
-          <p class="race-st">${z_reg}</p>
-          <div class="race-cta"><a class="btn btn-red" href="${U_BRNO}">${btn_detail} ›</a><a class="race-lnk" href="/brno/vol1/vysledky/">${btn_res} ›</a></div>
+          <p class="race-st">${zp_st}</p>
+          <div class="race-cta"><a class="btn btn-red" href="${U_BRNO}">${btn_detail} ›</a><a class="race-lnk" href="${B_REG}" target="_blank" rel="noopener">${p_reg_btn} ›</a><a class="race-lnk" href="/brno/vol1/vysledky/">${btn_res} ›</a></div>
         </article>
       </div>
     </div>
