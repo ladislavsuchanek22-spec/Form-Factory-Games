@@ -142,3 +142,6 @@ R['en'] = dict(
     p_ck6='Chalk for KB deadlifts and the sled', p_ck4='Food and drink for the whole day',
     p_cta_h='Prague VOL 2.<br>Saturday 23 Jan.', p_cta_lead='Entry CZK 549, paid when you book; no substitutes. You get your heat and lane on race-day morning.',
 )
+
+R['cz'].update(jd_h='Hledáme judges a dobrovolníky.', jd_p='Na Prahu VOL 2 potřebujeme aspoň 12 judges na drahách a crew na check-in, call-up a reset. Celý den, nebo jen dopoledne či odpoledne.', jd_btn='Chci být v týmu')
+R['en'].update(jd_h='We need judges and volunteers.', jd_p='For Prague VOL 2 we need at least 12 judges on the lanes plus crew for check-in, call-up and resets. The whole day, or just the morning or afternoon.', jd_btn='Join the crew')

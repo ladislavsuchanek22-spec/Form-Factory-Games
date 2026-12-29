@@ -4,6 +4,27 @@
 
 # www a stará Netlify adresa -> hlavní doména, aby Google indexoval jen formfactorygames.cz
 # Praha VOL 2: vlastní nástroje pro 3 workouty + finále (result/mw)
+# Judges & Crew se přesunulo na stránku Prahy VOL 2 (29. 12. 2026)
+[[redirects]]
+  from = "/crew/*"
+  to = "/praha/judges/"
+  status = 301
+[[redirects]]
+  from = "/crew"
+  to = "/praha/judges/"
+  status = 301
+[[redirects]]
+  from = "/en/crew/*"
+  to = "/en/praha/judges/"
+  status = 301
+[[redirects]]
+  from = "/en/crew"
+  to = "/en/praha/judges/"
+  status = 301
+[[redirects]]
+  from = "/judges"
+  to = "/praha/judges/"
+  status = 301
 [[redirects]]
   from = "/praha/vol2/tv"
   to = "/result/mw/tv/index.html"

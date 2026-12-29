@@ -41,7 +41,7 @@ SUBS = {"home": "", "praha": "praha/", "brno": "brno/"}
 FINDER = (B / "finder.js").read_text(encoding="utf-8")
 ATH = (B / "athlete.js").read_text(encoding="utf-8")
 # Stránka Judges & Crew: /crew/, /en/crew/, /pl/crew/, /de/crew/
-CREW = "crew/"
+CREW = "praha/judges/"
 CREW_TPL = Template((B / "crew.tpl").read_text(encoding="utf-8"))
 CREW_CSS = (B / "crew.css").read_text(encoding="utf-8")
 CREW_JS = (B / "crew.js").read_text(encoding="utf-8")
@@ -244,6 +244,8 @@ def page_crew(L):
         f'<a href="{v[1]}{CREW}" hreflang="{v[0]}" lang="{v[0]}"' + (' aria-current="page"' if k == L else "") + f">{v[3]}</a>"
         for k, v in LANGS.items())
     t["NET"] = net.block("ffg", hl).replace("<a href=", "<a tabindex=\"-1\" href=")
+    t["SCHED"] = "".join(f'\n          <li{" class=\"key\"" if k else ""}><span class="t">{tm}</span><div><b>{h}</b><p>{x}</p></div></li>'
+                         for tm, k, h, x in t.pop("SCHED_ROWS")) + "\n        "
     body = CREW_TPL.substitute(t)
     left = re.findall(r"\$\{\w+\}", body)
     assert not left, left

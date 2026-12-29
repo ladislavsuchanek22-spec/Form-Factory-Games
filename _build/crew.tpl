@@ -5,7 +5,7 @@
       <span class="brand-t"><b>Form Factory</b><i>Hybrid Games · Crew</i></span>
     </a>
     <ul>
-      <li><a href="${HOME}">${nav_back}</a></li>
+      <li><a href="${HOME}praha/">${nav_back}</a></li>
       <li><a href="#role">${nav_roles}</a></li>
       <li><a href="#den">${nav_day}</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -33,10 +33,10 @@
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><strong>5</strong><span>${st1}</span></div>
-      <div class="stat"><strong>40</strong><span>${st2}</span></div>
-      <div class="stat"><strong>5</strong><span>${st3}</span></div>
-      <div class="stat"><strong>2 h</strong><span>${st4}</span></div>
+      <div class="stat"><strong>${sn1}</strong><span>${st1}</span></div>
+      <div class="stat"><strong>${sn2}</strong><span>${st2}</span></div>
+      <div class="stat"><strong>${sn3}</strong><span>${st3}</span></div>
+      <div class="stat"><strong>${sn4}</strong><span>${st4}</span></div>
     </div>
   </div>
 
@@ -79,15 +79,7 @@
           <p class="eyebrow">${dy_eb}</p>
           <h2>${dy_h}</h2>
         </div>
-        <ul class="sched">
-          <li><span class="t">07:45</span><div><b>${d1h}</b><p>${d1}</p></div></li>
-          <li><span class="t">08:40</span><div><b>${d2h}</b><p>${d2}</p></div></li>
-          <li class="key"><span class="t">09:30–10:45</span><div><b>${d3h}</b><p>${d3}</p></div></li>
-          <li><span class="t">10:46–10:52</span><div><b>${d4h}</b><p>${d4}</p></div></li>
-          <li class="key"><span class="t">10:52–11:00</span><div><b>${d5h}</b><p>${d5}</p></div></li>
-          <li><span class="t">11:00–11:20</span><div><b>${d6h}</b><p>${d6}</p></div></li>
-          <li><span class="t">11:20</span><div><b>${d7h}</b><p>${d7}</p></div></li>
-        </ul>
+        <ul class="sched">${SCHED}</ul>
         <p class="note">${dy_note}</p>
       </div>
       <div class="prep">
@@ -115,6 +107,7 @@
             data-preview="${f_preview}" data-err="${f_err}">
         <input type="hidden" name="form-name" value="crew">
         <input type="hidden" name="jazyk" value="${HL}">
+        <input type="hidden" name="zavod" value="praha-vol2">
         <p class="hp" aria-hidden="true"><label>Nevyplňuj <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <fieldset class="fs">
@@ -168,7 +161,8 @@
           <legend>${f_time} <i>*</i></legend>
           <div class="choice">
             <label class="opt"><input type="radio" name="cas" value="cely-den" required><span>${t1}</span></label>
-            <label class="opt"><input type="radio" name="cas" value="cast-dne"><span>${t2}</span></label>
+            <label class="opt"><input type="radio" name="cas" value="dopoledne"><span>${t2}</span></label>
+            <label class="opt"><input type="radio" name="cas" value="odpoledne"><span>${t3}</span></label>
           </div>
         </fieldset>
 
