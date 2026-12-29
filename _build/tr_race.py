@@ -175,3 +175,10 @@ R['en'].update(
  tb2h='Same total points', tb2='More points in WOD 3 wins. If that is equal too, then WOD 2, then WOD 1. If everything is identical, you share the place.',
  tb3h='Same time in the final', tb3="The athlete with more points after WOD 1–3 ranks higher. If you don't race a workout you get 0 points for it and can't make the final.",
 )
+
+# Registrace Praha VOL 2 přes rozvrh Form Factory Vinohradská (eFitness), 29. 12. 2026
+_PREG = 'https://vinohradska.formfactory.cz/calendar?day=23.01.2027&type=110192'
+R['cz'].update(P_REG=_PREG, p_reg_btn='Rezervovat místo', p_reg_hint='Otevře se rozvrh Form Factory Vinohradská jen se závodem. Klikni na Form Factory Hybrid Games Praha VOL 2 a pak na Rezervovat. Startovné zaplatíš rovnou při rezervaci.',
+  zp_st='Registrace otevřená')
+R['en'].update(P_REG=_PREG, p_reg_btn='Book your spot', p_reg_hint='This opens the Form Factory Vinohradská timetable showing just the race. Click Form Factory Hybrid Games Praha VOL 2, then Rezervovat (Book). You pay the entry fee when you book.',
+  zp_st='Registration open')

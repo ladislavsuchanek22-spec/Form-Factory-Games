@@ -67,7 +67,7 @@
           <p>${zp_short}</p>
           <p class="race-f"><span>60 ${z_spots}</span><span>${zp_fee}</span></p>
           <p class="race-st">${zp_st}</p>
-          <div class="race-cta"><a class="btn btn-white" href="${U_PRAHA}">${btn_detail} ›</a><a class="race-lnk" href="/praha/vol2/vysledky/">${btn_res} ›</a></div>
+          <div class="race-cta"><a class="btn btn-white" href="${U_PRAHA}">${btn_detail} ›</a><a class="race-lnk" href="${P_REG}" target="_blank" rel="noopener">${p_reg_btn} ›</a><a class="race-lnk" href="/praha/vol2/vysledky/">${btn_res} ›</a></div>
         </article>
         <article class="race">
           <span class="race-k">Brno · VOL 1</span>

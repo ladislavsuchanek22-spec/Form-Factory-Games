@@ -30,7 +30,7 @@
       <p class="lead">${p_lead}</p>
       <p class="race-f rf"><span>Form Factory Vinohradská</span><span>${p_chip1}</span><span>${p_chip2}</span><span>${p_chip3}</span></p>
       <div class="hero-cta">
-        <a class="btn btn-red" href="#registrace">${reg_btn}</a>
+        <a class="btn btn-red" href="${P_REG}" target="_blank" rel="noopener">${p_reg_btn}</a>
         <a class="btn btn-ghost" href="/praha/vol2/vysledky/">${btn_res} ›</a>
         <a class="btn btn-ghost" href="/praha/vol2/vlny/">${btn_when} ›</a>
       </div>
@@ -225,7 +225,8 @@
       <h2>${p_cta_h}</h2>
       <p class="lead">${p_cta_lead}</p>
       <div class="cta-row">
-        <span class="btn btn-red btn-off">${z_reg}</span>
+        <a class="btn btn-red" href="${P_REG}" target="_blank" rel="noopener">${p_reg_btn} ›</a>
+        <p class="note">${p_reg_hint}</p>
         <span class="mail">${q_lbl} <b>info@hyrox-czech.cz</b> · <b>+420 722 077 070</b></span>
       </div>
     </div>
