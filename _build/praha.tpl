@@ -8,6 +8,7 @@
       <li><a href="#workouty">${p_wo_eb}</a></li>
       <li><a href="#vlny">${nav_wv}</a></li>
       <li><a href="#program">${nav_pg}</a></li>
+      <li><a href="#bodovani">${sc_nav}</a></li>
       <li><a href="#pravidla">${nav_rules}</a></li>
       <li><a href="#priprava">${prep_eb}</a></li>
       <li><a href="${U_CREW}">Judges</a></li>
@@ -141,15 +142,47 @@
     </div>
   </section>
 
-  <section id="pravidla">
+  <section class="alt" id="bodovani">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">${sc_eb}</p>
+        <h2>${sc_h}</h2>
+        <p class="lead">${sc_lead}</p>
+      </div>
+      <ol class="sc-steps">
+        <li><b>${sc1h}</b><p>${sc1}</p></li>
+        <li><b>${sc2h}</b><p>${sc2}</p></li>
+        <li><b>${sc3h}</b><p>${sc3}</p></li>
+        <li><b>${sc4h}</b><p>${sc4}</p></li>
+      </ol>
+      <div class="sc-ex">
+        <p class="eyebrow">${sc_exh}</p>
+        <div class="pg-wrap"><table class="pgrid sc-t">
+          <thead><tr><th>${sc_t0}</th><th>WOD 1</th><th>WOD 2</th><th>WOD 3</th><th>${sc_t4}</th><th>${sc_t5}</th></tr></thead>
+          <tbody>
+            <tr><th>Eva</th><td>1. · 100</td><td>4. · 84,2</td><td>2. · 94,7</td><td><b>278,9</b></td><td>1.</td></tr>
+            <tr><th>Petra</th><td>2. · 94,7</td><td>3. · 89,5</td><td>4. · 84,2</td><td><b>268,4</b></td><td>2.</td></tr>
+            <tr><th>Jana</th><td>3. · 89,5</td><td>1. · 100</td><td>5. · 78,9</td><td><b>268,4</b></td><td>3.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">${sc_exn}</p>
+      </div>
+      <h3 class="py-h">${tb_h}</h3>
+      <div class="std">
+        <div><b>${tb1h}</b><p>${tb1}</p></div>
+        <div><b>${tb2h}</b><p>${tb2}</p></div>
+        <div><b>${tb3h}</b><p>${tb3}</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="pravidla">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">${rl_eb}</p>
         <h2>${pr_h}</h2>
       </div>
-      <div class="std std6">
-        <div><b>${pr1h}</b><p>${pr1}</p></div>
-        <div><b>${pr2h}</b><p>${pr2}</p></div>
+      <div class="std std4">
         <div><b>${pr3h}</b><p>${pr3}</p></div>
         <div><b>${pr4h}</b><p>${pr4}</p></div>
         <div><b>${pr5h}</b><p>${pr5}</p></div>

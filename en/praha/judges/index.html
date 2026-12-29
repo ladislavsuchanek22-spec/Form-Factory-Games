@@ -792,6 +792,15 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 @media (max-width:560px){.pgrid{min-width:0;font-size:14px}.pgrid th,.pgrid td{padding:8px 8px}.pgrid tbody th{width:52px;font-size:13px}.pgrid td b{display:block;margin:0 0 2px}}
 .jd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .jd .sec-head{max-width:720px}
+.sc-steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 40px}
+.sc-steps li{counter-increment:s;padding:22px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface)}
+.sc-steps li::before{content:counter(s);display:block;font:800 40px/1 var(--f-display);color:var(--acc);margin-bottom:10px}
+.sc-steps b{display:block;font:800 20px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:8px}
+.sc-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.sc-t td,.sc-t th{text-align:left}.sc-t tbody th{font-family:var(--f-display);color:var(--fg);width:auto}
+.std4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.sc-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sc-steps,.std4{grid-template-columns:1fr}}
 /* Stránka Judges & Crew (/crew/) – doplněk ke style.css */
 .crew-hero h1{font-size:clamp(60px,11vw,150px)}
 
@@ -897,7 +906,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><strong>12</strong><span>judges on the lanes at once</span></div>
+      <div class="stat"><strong>6</strong><span>judges at once, 2 lanes each</span></div>
       <div class="stat"><strong>60</strong><span>athletes racing</span></div>
       <div class="stat"><strong>2</strong><span>zones, one clock</span></div>
       <div class="stat"><strong>8 h</strong><span>full event, half-day shifts</span></div>
@@ -913,10 +922,10 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       </div>
       <div class="roles">
         <article class="role-card">
-          <span class="tag">We need 12+</span>
+          <span class="tag">We need 8+</span>
           <h3>Judge</h3>
           <p class="claim">You stand by the athlete, count and hold the standard.</p>
-          <ul><li>On your lane you count wall balls, erg calories, sled metres and reps</li><li>You call no-reps straight away and say why. In WOD 1 you watch for breaks and 5 burpees for each</li><li>At the end you log the time. If the athlete doesn't finish within the cap, you log the movement and how much they did</li></ul>
+          <ul><li>You judge two athletes side by side. You count wall balls, erg calories, sled metres and reps</li><li>You call no-reps straight away and say why. In WOD 1 you watch for breaks and 5 burpees for each</li><li>At the end you log the time. If the athlete doesn't finish within the cap, you log the movement and how much they did</li></ul>
           <p class="who"><b>Who it's for:</b> you train HYROX, CrossFit or functional fitness and you're not afraid to call a no-rep. No course needed; the head judge goes through the standards with you in the morning.</p>
         </article>
         <article class="role-card">
@@ -946,11 +955,11 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <ul class="sched">
           <li><span class="t">07:45</span><div><b>Crew meet-up and setup</b><p>Two zones, checking loads per lane, sled lines, testing the clock and sound.</p></div></li>
           <li><span class="t">08:40</span><div><b>Judges and crew briefing</b><p>Standards, no-reps, score cards and how to log a time cap.</p></div></li>
-          <li class="key"><span class="t">09:30–11:04</span><div><b>WOD 1 · zone 1</b><p>100 wall balls, heats of eight. 8 judges, one per lane.</p></div></li>
-          <li class="key"><span class="t">10:06–13:16</span><div><b>WOD 2 · zone 2</b><p>Row, burpees, sled. 4 judges, starts together with WOD 1.</p></div></li>
-          <li class="key"><span class="t">11:18–14:28</span><div><b>WOD 3 · zone 1</b><p>SkiErg, KB deadlift, push-ups. 4 judges.</p></div></li>
+          <li class="key"><span class="t">09:30–11:04</span><div><b>WOD 1 · zone 1</b><p>100 wall balls, heats of eight. 4 judges, two lanes each.</p></div></li>
+          <li class="key"><span class="t">10:06–13:16</span><div><b>WOD 2 · zone 2</b><p>Row, burpees, sled. 2 judges, starts together with WOD 1.</p></div></li>
+          <li class="key"><span class="t">11:18–14:28</span><div><b>WOD 3 · zone 1</b><p>SkiErg, KB deadlift, push-ups. 2 judges.</p></div></li>
           <li><span class="t">14:30–15:00</span><div><b>Results</b><p>The scorer posts the standings, judges handle score queries.</p></div></li>
-          <li class="key"><span class="t">15:05–15:30</span><div><b>Final</b><p>Top 4 women and top 4 men. 4 judges.</p></div></li>
+          <li class="key"><span class="t">15:05–15:30</span><div><b>Final</b><p>Top 4 women and top 4 men. 2 judges.</p></div></li>
           <li><span class="t">15:40</span><div><b>Awards and clean-up</b><p>Group photo, then cleaned up in 20 minutes.</p></div></li>
         </ul>
         <p class="note">Heats start in both zones at the same time every 12 minutes: 10 minutes of work, 2 minutes to log and reset. A judge stays in one zone for their whole shift.</p>
@@ -962,7 +971,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         </div>
         <div class="std std-col">
           <div><b>Standards in advance</b><p>Before the race you get the standards for every movement (wall balls, sled, KB deadlift, hand release push-ups) and a short video.</p></div>
-          <div><b>Briefing with the head judge</b><p>At 8:40 we go through no-reps, score cards and logging: Finished = time, Cap = movement and count. Everyone knows where to stand and what to do.</p></div>
+          <div><b>Briefing with the head judge</b><p>At 8:40 we go through no-reps and score cards. One card = two athletes: tick each finished movement, then write the time, or, at the cap, how much they did in the movement they stopped on.</p></div>
           <div><b>One standard for everyone</b><p>Starts and time caps run off one central clock for both zones. Judges apply the same rules on every lane.</p></div>
         </div>
       </div>

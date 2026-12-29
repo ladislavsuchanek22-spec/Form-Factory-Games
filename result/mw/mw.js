@@ -135,7 +135,8 @@ window.MW = (function () {
     }
     return out;
   }
-  /* celkové pořadí po WOD 1–3; shoda: víc bodů ve WOD 3, pak WOD 2 */
+  /* celkové pořadí po WOD 1–3: součet bodů; shoda = víc bodů ve WOD 3, pak WOD 2, pak WOD 1; úplná shoda = sdílené místo */
+  const r1 = (x) => Math.round(x * 100);
   function standings(S, cat) {
     const P = ORDER.map((w) => points(S, w, cat));
     const rows = S.athletes.filter((a) => a.cat === cat).map((a) => {
@@ -143,11 +144,12 @@ window.MW = (function () {
       const total = per.reduce((s, x) => s + (x ? x.pts : 0), 0);
       const n = per.filter(Boolean).length;
       const dns = ORDER.some((w) => isDns((S.mscores[w] || {})[a.no]));
-      return { a, per, total, n, dns };
+      const tk = [r1(total), r1(per[2] ? per[2].pts : 0), r1(per[1] ? per[1].pts : 0), r1(per[0] ? per[0].pts : 0)];
+      return { a, per, total, n, dns, tk };
     });
-    rows.sort((p, q) => (q.n > 0) - (p.n > 0) || q.total - p.total || (q.per[2] ? q.per[2].pts : 0) - (p.per[2] ? p.per[2].pts : 0) || (q.per[1] ? q.per[1].pts : 0) - (p.per[1] ? p.per[1].pts : 0));
-    let pos = 0;
-    rows.forEach((r, i) => { r.pos = r.n ? (i > 0 && rows[i - 1].n && rows[i - 1].total === r.total ? rows[i - 1].pos : i + 1) : null; pos = i; });
+    const tcmp = (p, q) => (q.n > 0) - (p.n > 0) || q.tk[0] - p.tk[0] || q.tk[1] - p.tk[1] || q.tk[2] - p.tk[2] || q.tk[3] - p.tk[3];
+    rows.sort(tcmp);
+    rows.forEach((r, i) => { r.pos = r.n ? (i > 0 && rows[i - 1].n && tcmp(rows[i - 1], r) === 0 ? rows[i - 1].pos : i + 1) : null; });
     return rows;
   }
   /* finalisté = top 4 v kategorii; v rozjížďce finále jde 1. na dráhu 1 */

@@ -11,42 +11,47 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#ddd;color:#111;font:400 12px/1.25 "Roboto Condensed",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bar{position:sticky;top:0;background:#111;color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
-.bar button,.bar a{font:700 13px/1 "Roboto Condensed",Arial;text-transform:uppercase;letter-spacing:.05em;background:#2a2a2a;color:#fff;border:0;border-radius:0 6px 6px 6px;padding:9px 12px;cursor:pointer;text-decoration:none}
+.bar button{font:700 13px/1 "Roboto Condensed",Arial;text-transform:uppercase;letter-spacing:.05em;background:#2a2a2a;color:#fff;border:0;border-radius:0 6px 6px 6px;padding:9px 12px;cursor:pointer}
 .bar button[aria-pressed=true]{background:#C41D3E}
 .bar .pr{background:#C41D3E;margin-left:auto}
 .bar span{font-size:13px;color:#bbb}
 .sheet{width:210mm;height:297mm;margin:10px auto;background:#fff;display:grid;grid-template-rows:1fr 1fr;page-break-after:always;break-after:page}
-.card{height:148.5mm;padding:7mm 8mm 6mm;border-bottom:1px dashed #999;display:flex;flex-direction:column;overflow:hidden}
+.card{height:148.5mm;padding:6mm 8mm 5mm;border-bottom:1px dashed #999;display:flex;flex-direction:column;overflow:hidden}
 .sheet .card:last-child{border-bottom:0}
-.ch{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #000;padding-bottom:2mm;margin-bottom:2mm}
-.ch .l b{display:block;font:800 17px/1 "Roboto Condensed";text-transform:uppercase}
-.ch .l span{font:400 11px/1.3 "Roboto Condensed";color:#444}
-.ch .r{text-align:right}
-.ch .r .h{font:italic 900 30px/.9 "Barlow Condensed";}
+.ch{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:2mm;margin-bottom:2.5mm;gap:4mm}
+.ch .l b{display:block;font:800 19px/1 "Roboto Condensed";text-transform:uppercase}
+.ch .l span{display:block;font:400 11px/1.3 "Roboto Condensed";color:#333;margin-top:1mm}
+.ch .r{text-align:right;white-space:nowrap}
+.ch .r .h{font:italic 900 34px/.85 "Barlow Condensed"}
 .ch .r .h em{font-style:inherit;color:#C41D3E}
-.ch .r span{display:block;font:700 11px/1.3 "Roboto Condensed";letter-spacing:.04em}
-table{border-collapse:collapse;width:100%;table-layout:fixed;flex:1}
-th,td{border:1px solid #888;padding:1.2mm 1.4mm;vertical-align:middle}
-th{background:#111;color:#fff;font:800 12px/1.1 "Roboto Condensed";text-align:left}
-th .ln{font:italic 900 18px/1 "Barlow Condensed";color:#ff8fa3;margin-right:1.5mm}
-th small{display:block;font-weight:400;font-size:10px;color:#ccc;margin-top:.6mm}
-td.it{font:700 11.5px/1.15 "Roboto Condensed";background:#f3f3f3;width:27mm}
-td.it small{display:block;font-weight:400;color:#555;font-size:9.5px}
-td .q{font:700 12px/1 "Roboto Condensed"}
-td .bx{display:inline-block;width:4.2mm;height:4.2mm;border:1.4px solid #000;vertical-align:-1mm;margin-right:1.2mm}
-td .pt{float:right;color:#777;font-size:9.5px;margin-top:.6mm}
-.tally{display:flex;flex-wrap:wrap;gap:.8mm}
-.tally i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:7.2mm;height:6.2mm;border:1.2px solid #000;font:700 10px/1 "Roboto Condensed"}
-tr.res td{height:11mm}
-tr.res td.it{background:#000;color:#fff}
-tr.res .tm{font:700 16px/1 "Roboto Condensed";color:#bbb;letter-spacing:.1em}
-.foot{margin-top:1.6mm;font:400 9.5px/1.3 "Roboto Condensed";color:#333;display:flex;justify-content:space-between;gap:4mm}
+.ch .r span{display:block;font:700 11.5px/1.3 "Roboto Condensed";letter-spacing:.03em;margin-top:1mm}
+.grid{flex:1;display:grid;grid-template-columns:24mm 1fr 1fr;grid-auto-rows:minmax(0,1fr);border-top:1.5px solid #000;border-left:1.5px solid #000;min-height:0}
+.grid>div{border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:1.2mm 2mm;display:flex;align-items:center;min-width:0}
+.grid .hd{background:#111;color:#fff;display:block;padding:1.6mm 2.4mm}
+.grid .hd .ln{font:italic 900 26px/.9 "Barlow Condensed";color:#ff8fa3;margin-right:2mm;vertical-align:-1px}
+.grid .hd b{font:800 15px/1.05 "Roboto Condensed";text-transform:uppercase}
+.grid .hd small{display:block;font:400 10.5px/1.2 "Roboto Condensed";color:#ccc;margin-top:.6mm}
+.grid .it{background:#eee;font:800 12px/1.1 "Roboto Condensed";text-transform:uppercase}
+.grid .it i{font-style:normal;color:#C41D3E;margin-right:1.2mm}
+.cell{justify-content:space-between;gap:2mm}
+.cell .bx{flex:none;width:7mm;height:7mm;border:2px solid #000;border-radius:1mm}
+.cell .q{flex:1;font:800 17px/1 "Roboto Condensed"}
+.cell .q small{font:700 11px/1 "Roboto Condensed";color:#444;margin-left:.8mm}
+.cell .k{flex:none;font:400 9.5px/1 "Roboto Condensed";color:#666;border-bottom:1px solid #999;width:17mm;padding-bottom:3.5mm;text-align:left}
+.tally{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2mm;width:100%}
+.tally i{font-style:normal;display:flex;align-items:center;justify-content:center;height:9mm;border:1.6px solid #000;border-radius:1mm;font:700 12px/1 "Roboto Condensed"}
+.res{background:#000;color:#fff;font:800 13px/1.1 "Roboto Condensed";text-transform:uppercase}
+.tm{font:700 22px/1 "Roboto Condensed";color:#999;letter-spacing:.12em;justify-content:center}
+.capk{justify-content:space-between;font:400 10px/1.2 "Roboto Condensed";color:#444}
+.capk b{font:700 18px/1 "Roboto Condensed";color:#aaa;letter-spacing:.1em}
+.foot{margin-top:1.8mm;font:400 10px/1.3 "Roboto Condensed";color:#222;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:end}
 .foot b{font-weight:800}
+.foot .sg{white-space:nowrap;font-weight:700}
 @media print{html,body{background:#fff}.bar{display:none}.sheet{margin:0}}
 @media screen and (max-width:820px){.sheet{transform:scale(.45);transform-origin:top left;margin:0 0 -160mm 0}}
 </style>
 </head><body>
-<div class="bar"><span>Score karty A5 (2 na A4)</span>
+<div class="bar"><span>Score karty: 1 karta = 1 judge = 2 dráhy · A5, 2 na A4</span>
   <button data-f="all" aria-pressed="true">Vše</button><button data-f="w1">WOD 1</button><button data-f="w2">WOD 2</button><button data-f="w3">WOD 3</button><button data-f="f">Finále</button><button data-f="blank">Prázdné</button>
   <button class="pr" onclick="print()">Tisknout</button></div>
 <div id="out"></div>
@@ -55,32 +60,38 @@ tr.res .tm{font:700 16px/1 "Roboto Condensed";color:#bbb;letter-spacing:.1em}
 (function(){
 const esc=MW.esc,$=id=>document.getElementById(id);let S=null,F=new URLSearchParams(location.search).has('prazdne')?'blank':'all';
 document.querySelectorAll('.bar [data-f]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===F);b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.bar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}});
-const fmtq=(it,c)=>{const q=it.q[c];return q?(it.u==='m'?MW.f1(q)+' m':q+' '+(it.u==='op.'?'×':it.u)):''};
-function card(w,h,lanes,part,parts){
-  const W=MW.WOD[w],P=S.plan[w];
-  const cols=[0,1,2,3].map(i=>lanes[i]||null);
-  const head=cols.map((a,i)=>`<th><span class="ln">${a?a.lane:((part-1)*4+i+1)}</span>${a?esc(a.name):'&nbsp;'}<small>${a?'#'+a.no+' · '+(a.cat==='W'?'žena':'muž'):'jméno ____________ Ž / M'}</small></th>`).join('');
-  const rows=W.items.map((it,ii)=>{
-    const tds=cols.map(a=>{const c=a?a.cat:null;
-      if(it.tally)return `<td><div class="tally">${Array.from({length:(it.q.M||100)/it.tally},(_,k)=>`<i>${(k+1)*it.tally}</i>`).join('')}</div></td>`;
-      if(w==='f')return `<td></td>`;
-      const q=c?fmtq(it,c):(it.q.W===it.q.M?fmtq(it,'W'):fmtq(it,'W')+' / '+fmtq(it,'M'));
-      return `<td><span class="bx"></span><span class="q">${q}</span>${it.step?'<span class="pt">limit: 0 · 12,5 m</span>':'<span class="pt">limit: ____</span>'}</td>`}).join('');
-    return `<tr><td class="it">${ii+1}. ${esc(it.n)}${it.tally?'<small>odškrtni každou desítku</small>':''}</td>${tds}</tr>`}).join('');
-  const res=`<tr class="res"><td class="it">DOKONČIL<small style="color:#bbb">čas z TV</small></td>${cols.map(()=>`<td><span class="tm">__ : __</span></td>`).join('')}</tr>
-  <tr class="res"><td class="it">LIMIT<small style="color:#bbb">${W.items.length>1?'položka + kolik':'kolik celkem'}</small></td>${cols.map(()=>`<td><span class="tm" style="font-size:12px">${W.items.length>1?'č. ___ hotovo ____':'____'}</span></td>`).join('')}</tr>`;
-  return `<div class="card"><div class="ch"><div class="l"><b>${W.n} · ${esc(W.title)}</b><span>${W.type} · limit ${P.cap} min · ${esc(W.note)}</span></div>
-    <div class="r"><div class="h">V<em>${h||'__'}</em>${parts>1?' · '+part+'/'+parts:''}</div><span>${h?'start '+MW.hm(MW.heats(S,w).find(x=>x.h===h).t0):'start ____'} · zóna ${W.zone}</span></div></div>
-    <table><thead><tr><th style="width:27mm">Dráha</th>${head}</tr></thead><tbody>${rows}${res}</tbody></table>
-    <div class="foot"><span><b>Dokončil:</b> zapiš čas z TV. <b>Limit:</b> zaškrtni hotové položky, napiš číslo položky, na které skončil, a kolik v ní udělal${W.items.some(i=>i.step)?' (u sledu 0 nebo 12,5 m)':''}.${w==='w1'?' Burpees za pauzy se nepočítají.':''}</span><span>Judge: ______ &nbsp; Zapsáno ☐</span></div></div>`;
+const fmtq=(it,c)=>{const q=it.q[c];return q?(it.u==='m'?MW.f1(q)+'<small>m</small>':q+'<small>'+(it.u==='op.'?'opak.':it.u)+'</small>'):''};
+const qBoth=it=>it.q.W===it.q.M?fmtq(it,'W'):fmtq(it,'W')+' / '+fmtq(it,'M');
+/* jedna karta = jeden judge = dvě dráhy vedle sebe */
+function card(w,h,pair,lanes){
+  const W=MW.WOD[w],P=S.plan[w],L=[pair*2-1,pair*2];
+  const col=k=>lanes.find(a=>a.lane===L[k])||null;
+  const A=[col(0),col(1)];
+  const hd=A.map((a,k)=>`<div class="hd"><span class="ln">${L[k]}</span><b>${a?esc(a.name):'&nbsp;'}</b><small>${a?'#'+a.no+' · '+(a.cat==='W'?'žena':'muž'):'jméno ________________ Ž / M'}</small></div>`).join('');
+  let rows='';
+  if(w==='f'){for(let i=1;i<=5;i++)rows+=`<div class="it"><i>${i}</i>______</div>`+A.map(()=>`<div class="cell"><span class="bx"></span><span class="q"></span><span class="k">kolik</span></div>`).join('')}
+  else W.items.forEach((it,ii)=>{
+    rows+=`<div class="it"><i>${ii+1}</i>${esc(it.n)}</div>`+A.map(a=>{
+      if(it.tally)return `<div class="cell"><div class="tally">${Array.from({length:it.q.M/it.tally},(_,k)=>`<i>${(k+1)*it.tally}</i>`).join('')}</div></div>`;
+      return `<div class="cell"><span class="bx"></span><span class="q">${a?fmtq(it,a.cat):qBoth(it)}</span><span class="k">${it.step?'0 / 12,5':'kolik'}</span></div>`}).join('')});
+  rows+=`<div class="res">Čas</div>`+A.map(()=>`<div class="tm">__ : __</div>`).join('');
+  if(w==='w1')rows+=`<div class="res">Limit</div>`+A.map(()=>`<div class="capk">wall balls celkem<b>_____</b></div>`).join('');
+  const st=h?MW.hm(MW.heats(S,w).find(x=>x.h===h).t0):'____';
+  const how=w==='w1'
+    ?'<b>Dokončil 100:</b> zapiš čas z TV. <b>Nestihl:</b> zapiš, kolik wall balls má celkem. Odškrtávej desítky. Pauza = 5 burpees, ty se nepočítají.'
+    :'<b>Hotový cvik zaškrtni.</b> <b>Dokončil:</b> zapiš čas z TV. <b>Nestihl:</b> u cviku, kde skončil, napiš kolik v něm udělal'+(W.items.some(i=>i.step)?' (u sledu 0 nebo 12,5 m)':'')+'. Nic dalšího nepočítej.';
+  return `<div class="card"><div class="ch"><div class="l"><b>${W.n} · ${esc(W.title)}</b><span>${W.type} · time cap ${P.cap}:00 · ${esc(W.note)}</span></div>
+    <div class="r"><div class="h">Vlna <em>${h||'__'}</em></div><span>Dráhy ${L[0]}–${L[1]} · start ${st} · zóna ${W.zone}</span></div></div>
+    <div class="grid" style="grid-template-rows:auto repeat(${(w==='f'?5:W.items.length)+(w==='w1'?2:1)},minmax(0,1fr))"><div class="hd" style="background:#fff;color:#000;border-right-color:#000"><b style="font-size:11px">Cvik</b></div>${hd}${rows}</div>
+    <div class="foot"><span>${how}</span><span class="sg">Judge: __________ &nbsp; Zapsáno ☐</span></div></div>`;
 }
 function render(){
   if(!S)return;const cards=[];
   const ws=F==='all'?['w1','w2','w3','f']:F==='blank'?[]:[F];
-  ws.forEach(w=>{MW.heats(S,w).forEach(h=>{const parts=Math.ceil(h.lanes.length/4);for(let p=1;p<=parts;p++)cards.push(card(w,h.h,h.lanes.slice((p-1)*4,p*4),p,parts))})});
-  if(F==='blank'||(F==='f'&&!MW.heats(S,'f').length))['w1','w2','w3','f'].filter(w=>F==='blank'||w==='f').forEach(w=>{cards.push(card(w,0,[],1,1));cards.push(card(w,0,[],1,1))});
-  let h='';for(let i=0;i<cards.length;i+=2)h+=`<div class="sheet">${cards[i]}${cards[i+1]||'<div class="card"></div>'}</div>`;
-  $('out').innerHTML=h||'<p style="padding:20px">Žádné karty. Nahraj soupisku v zápisu.</p>';
+  ws.forEach(w=>MW.heats(S,w).forEach(h=>{const n=Math.ceil(Math.max(...h.lanes.map(a=>a.lane))/2);for(let p=1;p<=n;p++)cards.push(card(w,h.h,p,h.lanes))}));
+  if(F==='blank'||(F==='f'&&!MW.heats(S,'f').length))['w1','w2','w3','f'].filter(w=>F==='blank'||w==='f').forEach(w=>{const n=w==='w1'?4:2;for(let p=1;p<=n;p++)cards.push(card(w,0,p,[]))});
+  let o='';for(let i=0;i<cards.length;i+=2)o+=`<div class="sheet">${cards[i]}${cards[i+1]||'<div class="card"></div>'}</div>`;
+  $('out').innerHTML=o||'<p style="padding:20px">Žádné karty. Nahraj soupisku v zápisu.</p>';
 }
 MW.load().then(s=>{S=s;render()});
 })();

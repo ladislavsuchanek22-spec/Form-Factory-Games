@@ -791,6 +791,15 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 @media (max-width:560px){.pgrid{min-width:0;font-size:14px}.pgrid th,.pgrid td{padding:8px 8px}.pgrid tbody th{width:52px;font-size:13px}.pgrid td b{display:block;margin:0 0 2px}}
 .jd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .jd .sec-head{max-width:720px}
+.sc-steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 40px}
+.sc-steps li{counter-increment:s;padding:22px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface)}
+.sc-steps li::before{content:counter(s);display:block;font:800 40px/1 var(--f-display);color:var(--acc);margin-bottom:10px}
+.sc-steps b{display:block;font:800 20px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:8px}
+.sc-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.sc-t td,.sc-t th{text-align:left}.sc-t tbody th{font-family:var(--f-display);color:var(--fg);width:auto}
+.std4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.sc-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sc-steps,.std4{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#praha-vol2", "name": "Form Factory Hybrid Games Praha VOL 2", "description": "Form Factory Hybrid Games Praha VOL 2, sobota 23. 1. 2027, Form Factory Vinohradská. Tři workouty pro všechny a finále pro top 4. Rozpis vln, program, bodování. 60 míst, 549 Kč.", "url": "https://formfactorygames.cz/praha/", "inLanguage": "cs", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-23T09:00:00+01:00", "endDate": "2027-01-23T16:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 60, "offers": {"@type": "Offer", "price": "549", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/praha/#registrace"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
 </head>
@@ -805,6 +814,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <li><a href="#workouty">Workouty</a></li>
       <li><a href="#vlny">Vlny</a></li>
       <li><a href="#program">Program</a></li>
+      <li><a href="#bodovani">Bodování</a></li>
       <li><a href="#pravidla">Pravidla</a></li>
       <li><a href="#priprava">Příprava</a></li>
       <li><a href="/praha/judges/">Judges</a></li>
@@ -938,15 +948,47 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section id="pravidla">
+  <section class="alt" id="bodovani">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Bodování</p>
+        <h2>Jak se počítají <strong>výsledky</strong></h2>
+        <p class="lead">Tři workouty, za každý body podle umístění. Kdo má po třech workoutech nejvíc bodů, je nahoře. Ženy a muži zvlášť.</p>
+      </div>
+      <ol class="sc-steps">
+        <li><b>Pořadí ve workoutu</b><p>Kdo dokončí, řadí se podle času. Kdo nestihne time cap, je za všemi, kdo dokončili, a rozhoduje, jak daleko se dostal: kolik cviků má hotových a kolik udělal v tom posledním.</p></li>
+        <li><b>Body za workout</b><p>Vítěz workoutu má 100 bodů, poslední 0. Ostatní rovnoměrně mezi tím. Při 20 ženách je to za každé místo zhruba o 5,3 bodu míň.</p></li>
+        <li><b>Součet po WOD 1–3</b><p>Body ze tří workoutů se sečtou. Jeden slabší workout tě nepotopí, když ostatní dva jedeš dobře.</p></li>
+        <li><b>Finále</b><p>Nejlepší čtyři ženy a čtyři muži po WOD 1–3 jedou finále. Finále rozhodne o pořadí na 1.–4. místě. Od 5. místa platí součet bodů.</p></li>
+      </ol>
+      <div class="sc-ex">
+        <p class="eyebrow">Příklad: 20 žen, první tři po WOD 1–3 (místo · body)</p>
+        <div class="pg-wrap"><table class="pgrid sc-t">
+          <thead><tr><th>Atletka</th><th>WOD 1</th><th>WOD 2</th><th>WOD 3</th><th>Součet</th><th>Pořadí</th></tr></thead>
+          <tbody>
+            <tr><th>Eva</th><td>1. · 100</td><td>4. · 84,2</td><td>2. · 94,7</td><td><b>278,9</b></td><td>1.</td></tr>
+            <tr><th>Petra</th><td>2. · 94,7</td><td>3. · 89,5</td><td>4. · 84,2</td><td><b>268,4</b></td><td>2.</td></tr>
+            <tr><th>Jana</th><td>3. · 89,5</td><td>1. · 100</td><td>5. · 78,9</td><td><b>268,4</b></td><td>3.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Petra a Jana mají stejný součet 268,4. Petra je druhá, protože má víc bodů ve WOD 3 (84,2 proti 78,9). Všechny tři jdou do finále, kde se o pořadí rozhoduje znovu.</p>
+      </div>
+      <h3 class="py-h">Když je to stejné</h3>
+      <div class="std">
+        <div><b>Stejný výsledek ve workoutu</b><p>Stejný čas na vteřinu, nebo stejně daleko v time capu: dělíte se o místo a oba dostanete průměr bodů za ta místa.</p></div>
+        <div><b>Stejný součet bodů</b><p>Rozhoduje víc bodů ve WOD 3. Pokud i to je stejné, pak WOD 2, pak WOD 1. Když je stejné úplně všechno, dělíte se o místo.</p></div>
+        <div><b>Stejný čas ve finále</b><p>Výš je ten, kdo měl víc bodů po WOD 1–3. Kdo workout nejede, dostane za něj 0 bodů a do finále nepostupuje.</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="pravidla">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Pravidla</p>
         <h2>Body, finále, <strong>zápis.</strong></h2>
       </div>
-      <div class="std std6">
-        <div><b>Bodování</b><p>Za každý WOD dostaneš body podle pořadí ve své kategorii: první 100, poslední 0, ostatní rovnoměrně mezi. Body z WOD 1–3 se sčítají. Při shodě rozhoduje WOD 3, pak WOD 2.</p></div>
-        <div><b>Finále</b><p>Top 4 ženy a top 4 muži po WOD 1–3. Pořadí ve finále určuje konečné pořadí na prvních čtyřech místech.</p></div>
+      <div class="std std4">
         <div><b>Time cap</b><p>Kdo dokončí, má čas. Kdo nedokončí do 10:00, řadí se za všechny, kdo dokončili, podle toho, kolik udělal. Judge zapíše cvik, na kterém jsi skončil, a kolik na něm máš.</p></div>
         <div><b>Wall balls</b><p>Wall ball 4/6 kg, target 2,70/3,00 m. Míč musí trefit target, dřep pod paralelu. Každá pauza znamená 5 burpees, než pokračuješ.</p></div>
         <div><b>Sled a stroje</b><p>Kalorie počítá monitor, ten na konci nuluje judge. Sled musí celý přejet čáru 25 m.</p></div>
@@ -989,7 +1031,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <div class="sec-head" style="margin:0">
         <p class="eyebrow">Judges &amp; Crew</p>
         <h2>Hledáme judges a <strong>dobrovolníky.</strong></h2>
-        <p class="lead">Na Prahu VOL 2 potřebujeme aspoň 12 judges na drahách a crew na check-in, call-up a reset. Celý den, nebo jen dopoledne či odpoledne.</p>
+        <p class="lead">Na Prahu VOL 2 potřebujeme judges (každý hlídá dva atlety) a crew na check-in, call-up a reset. Celý den, nebo jen dopoledne či odpoledne.</p>
       </div>
       <a class="btn btn-red" href="/praha/judges/">Chci být v týmu ›</a>
     </div>

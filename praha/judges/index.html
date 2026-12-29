@@ -792,6 +792,15 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 @media (max-width:560px){.pgrid{min-width:0;font-size:14px}.pgrid th,.pgrid td{padding:8px 8px}.pgrid tbody th{width:52px;font-size:13px}.pgrid td b{display:block;margin:0 0 2px}}
 .jd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .jd .sec-head{max-width:720px}
+.sc-steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 40px}
+.sc-steps li{counter-increment:s;padding:22px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface)}
+.sc-steps li::before{content:counter(s);display:block;font:800 40px/1 var(--f-display);color:var(--acc);margin-bottom:10px}
+.sc-steps b{display:block;font:800 20px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:8px}
+.sc-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.sc-t td,.sc-t th{text-align:left}.sc-t tbody th{font-family:var(--f-display);color:var(--fg);width:auto}
+.std4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.sc-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sc-steps,.std4{grid-template-columns:1fr}}
 /* Stránka Judges & Crew (/crew/) – doplněk ke style.css */
 .crew-hero h1{font-size:clamp(60px,11vw,150px)}
 
@@ -897,7 +906,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><strong>12</strong><span>judges naráz na drahách</span></div>
+      <div class="stat"><strong>6</strong><span>judges naráz, každý hlídá 2 dráhy</span></div>
       <div class="stat"><strong>60</strong><span>atletů na startu</span></div>
       <div class="stat"><strong>2</strong><span>zóny, jedna časomíra</span></div>
       <div class="stat"><strong>8 h</strong><span>celá akce, směny po půl dni</span></div>
@@ -913,10 +922,10 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       </div>
       <div class="roles">
         <article class="role-card">
-          <span class="tag">Hledáme 12+</span>
+          <span class="tag">Hledáme 8+</span>
           <h3>Judge</h3>
           <p class="claim">Stojíš u atleta, počítáš a hlídáš standard.</p>
-          <ul><li>Na své dráze počítáš wall balls, kalorie na ergu, metry sledu a opakování</li><li>No-rep hlásíš hned a řekneš proč. Ve WOD 1 hlídáš pauzy a 5 burpees za každou</li><li>Na konci zapíšeš čas. Když atlet nedokončí v limitu, zapíšeš cvik a kolik na něm udělal</li></ul>
+          <ul><li>Hlídáš dva atlety vedle sebe. Počítáš wall balls, kalorie na ergu, metry sledu a opakování</li><li>No-rep hlásíš hned a řekneš proč. Ve WOD 1 hlídáš pauzy a 5 burpees za každou</li><li>Na konci zapíšeš čas. Když atlet nedokončí v limitu, zapíšeš cvik a kolik na něm udělal</li></ul>
           <p class="who"><b>Pro koho:</b> trénuješ HYROX, CrossFit nebo funkční fitness a nebojíš se říct no-rep. Kurz není podmínka, standardy s tebou ráno projde head judge.</p>
         </article>
         <article class="role-card">
@@ -946,11 +955,11 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         <ul class="sched">
           <li><span class="t">07:45</span><div><b>Sraz týmu a stavba</b><p>Dvě zóny, kontrola zátěží po drahách, lajny pro sled, test časomíry a zvuku.</p></div></li>
           <li><span class="t">08:40</span><div><b>Briefing judges a crew</b><p>Standardy, no-repy, score karty a jak zapsat limit.</p></div></li>
-          <li class="key"><span class="t">09:30–11:04</span><div><b>WOD 1 · zóna 1</b><p>100 wall balls, vlny po osmi. 8 judges, jeden na každé dráze.</p></div></li>
-          <li class="key"><span class="t">10:06–13:16</span><div><b>WOD 2 · zóna 2</b><p>Row, burpees, sled. 4 judges, startuje současně s WOD 1.</p></div></li>
-          <li class="key"><span class="t">11:18–14:28</span><div><b>WOD 3 · zóna 1</b><p>SkiErg, KB deadlift, push-ups. 4 judges.</p></div></li>
+          <li class="key"><span class="t">09:30–11:04</span><div><b>WOD 1 · zóna 1</b><p>100 wall balls, vlny po osmi. 4 judges, každý na dvou drahách.</p></div></li>
+          <li class="key"><span class="t">10:06–13:16</span><div><b>WOD 2 · zóna 2</b><p>Row, burpees, sled. 2 judges, startuje současně s WOD 1.</p></div></li>
+          <li class="key"><span class="t">11:18–14:28</span><div><b>WOD 3 · zóna 1</b><p>SkiErg, KB deadlift, push-ups. 2 judges.</p></div></li>
           <li><span class="t">14:30–15:00</span><div><b>Výsledky</b><p>Zapisovatel zveřejní pořadí, judges řeší připomínky ke skóre.</p></div></li>
-          <li class="key"><span class="t">15:05–15:30</span><div><b>Finále</b><p>Top 4 ženy a top 4 muži. 4 judges.</p></div></li>
+          <li class="key"><span class="t">15:05–15:30</span><div><b>Finále</b><p>Top 4 ženy a top 4 muži. 2 judges.</p></div></li>
           <li><span class="t">15:40</span><div><b>Vyhlášení a úklid</b><p>Společná fotka, pak za 20 minut uklizeno.</p></div></li>
         </ul>
         <p class="note">Vlny startují v obou zónách zároveň každých 12 minut: 10 minut workout, 2 minuty na zápis a reset. Judge zůstává celou svou směnu v jedné zóně.</p>
@@ -962,7 +971,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
         </div>
         <div class="std std-col">
           <div><b>Standardy předem</b><p>Před závodem dostaneš standardy všech cviků (wall balls, sled, KB deadlift, hand release push-ups) a krátké video.</p></div>
-          <div><b>Briefing s head judgem</b><p>V 8:40 projdeme no-repy, score karty a zápis: Dokončil = čas, Limit = cvik a kolik. Každý ví, kde stojí a co dělá.</p></div>
+          <div><b>Briefing s head judgem</b><p>V 8:40 projdeme no-repy a score karty. Jedna karta = dva atleti: hotový cvik zaškrtneš, na konci zapíšeš čas, nebo u cviku, kde atlet skončil, kolik v něm udělal.</p></div>
           <div><b>Jeden standard pro všechny</b><p>Start a time cap řídí jedna centrální časomíra pro obě zóny. Judges rozhodují podle stejných pravidel na všech drahách.</p></div>
         </div>
       </div>

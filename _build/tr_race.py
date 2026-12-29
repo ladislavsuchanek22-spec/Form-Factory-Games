@@ -143,5 +143,35 @@ R['en'] = dict(
     p_cta_h='Prague VOL 2.<br>Saturday 23 Jan.', p_cta_lead='Entry CZK 549, paid when you book; no substitutes. You get your heat and lane on race-day morning.',
 )
 
-R['cz'].update(jd_h='Hledáme judges a dobrovolníky.', jd_p='Na Prahu VOL 2 potřebujeme aspoň 12 judges na drahách a crew na check-in, call-up a reset. Celý den, nebo jen dopoledne či odpoledne.', jd_btn='Chci být v týmu')
-R['en'].update(jd_h='We need judges and volunteers.', jd_p='For Prague VOL 2 we need at least 12 judges on the lanes plus crew for check-in, call-up and resets. The whole day, or just the morning or afternoon.', jd_btn='Join the crew')
+R['cz'].update(jd_h='Hledáme judges a dobrovolníky.', jd_p='Na Prahu VOL 2 potřebujeme judges (každý hlídá dva atlety) a crew na check-in, call-up a reset. Celý den, nebo jen dopoledne či odpoledne.', jd_btn='Chci být v týmu')
+R['en'].update(jd_h='We need judges and volunteers.', jd_p='For Prague VOL 2 we need judges (each one judges two athletes) plus crew for check-in, call-up and resets. The whole day, or just the morning or afternoon.', jd_btn='Join the crew')
+
+# Bodování Praha VOL 2 srozumitelně pro závodníky (29. 12. 2026)
+R['cz'].update(
+ sc_nav='Bodování', sc_eb='Bodování', sc_h='Jak se počítají výsledky',
+ sc_lead='Tři workouty, za každý body podle umístění. Kdo má po třech workoutech nejvíc bodů, je nahoře. Ženy a muži zvlášť.',
+ sc1h='Pořadí ve workoutu', sc1='Kdo dokončí, řadí se podle času. Kdo nestihne time cap, je za všemi, kdo dokončili, a rozhoduje, jak daleko se dostal: kolik cviků má hotových a kolik udělal v tom posledním.',
+ sc2h='Body za workout', sc2='Vítěz workoutu má 100 bodů, poslední 0. Ostatní rovnoměrně mezi tím. Při 20 ženách je to za každé místo zhruba o 5,3 bodu míň.',
+ sc3h='Součet po WOD 1–3', sc3='Body ze tří workoutů se sečtou. Jeden slabší workout tě nepotopí, když ostatní dva jedeš dobře.',
+ sc4h='Finále', sc4='Nejlepší čtyři ženy a čtyři muži po WOD 1–3 jedou finále. Finále rozhodne o pořadí na 1.–4. místě. Od 5. místa platí součet bodů.',
+ sc_exh='Příklad: 20 žen, první tři po WOD 1–3 (místo · body)', sc_t0='Atletka', sc_t4='Součet', sc_t5='Pořadí',
+ sc_exn='Petra a Jana mají stejný součet 268,4. Petra je druhá, protože má víc bodů ve WOD 3 (84,2 proti 78,9). Všechny tři jdou do finále, kde se o pořadí rozhoduje znovu.',
+ tb_h='Když je to stejné',
+ tb1h='Stejný výsledek ve workoutu', tb1='Stejný čas na vteřinu, nebo stejně daleko v time capu: dělíte se o místo a oba dostanete průměr bodů za ta místa.',
+ tb2h='Stejný součet bodů', tb2='Rozhoduje víc bodů ve WOD 3. Pokud i to je stejné, pak WOD 2, pak WOD 1. Když je stejné úplně všechno, dělíte se o místo.',
+ tb3h='Stejný čas ve finále', tb3='Výš je ten, kdo měl víc bodů po WOD 1–3. Kdo workout nejede, dostane za něj 0 bodů a do finále nepostupuje.',
+)
+R['en'].update(
+ sc_nav='Scoring', sc_eb='Scoring', sc_h='How the results work',
+ sc_lead='Three workouts, points for your place in each. Most points after three workouts wins. Women and men separately.',
+ sc1h='Place in a workout', sc1="Finishers are ranked by time. If you don't finish within the time cap, you rank behind everyone who finished, by how far you got: how many movements you completed and how much you did in the last one.",
+ sc2h='Points per workout', sc2='The workout winner gets 100 points, last place 0, everyone else evenly in between. With 20 women that is about 5.3 points less per place.',
+ sc3h='Total after WOD 1–3', sc3="Points from the three workouts add up. One weaker workout won't sink you if the other two go well.",
+ sc4h='Final', sc4='The top four women and four men after WOD 1–3 race the final. The final decides places 1–4. From 5th place down, total points count.',
+ sc_exh='Example: 20 women, top three after WOD 1–3 (place · points)', sc_t0='Athlete', sc_t4='Total', sc_t5='Place',
+ sc_exn='Petra and Jana both have 268.4. Petra is second because she has more points in WOD 3 (84.2 vs 78.9). All three make the final, where the order is decided again.',
+ tb_h='When it is a tie',
+ tb1h='Same result in a workout', tb1='Same time to the second, or the same point at the time cap: you share the place and both get the average points of those places.',
+ tb2h='Same total points', tb2='More points in WOD 3 wins. If that is equal too, then WOD 2, then WOD 1. If everything is identical, you share the place.',
+ tb3h='Same time in the final', tb3="The athlete with more points after WOD 1–3 ranks higher. If you don't race a workout you get 0 points for it and can't make the final.",
+)

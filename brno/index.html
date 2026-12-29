@@ -791,6 +791,15 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 @media (max-width:560px){.pgrid{min-width:0;font-size:14px}.pgrid th,.pgrid td{padding:8px 8px}.pgrid tbody th{width:52px;font-size:13px}.pgrid td b{display:block;margin:0 0 2px}}
 .jd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .jd .sec-head{max-width:720px}
+.sc-steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 40px}
+.sc-steps li{counter-increment:s;padding:22px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface)}
+.sc-steps li::before{content:counter(s);display:block;font:800 40px/1 var(--f-display);color:var(--acc);margin-bottom:10px}
+.sc-steps b{display:block;font:800 20px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:8px}
+.sc-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.sc-t td,.sc-t th{text-align:left}.sc-t tbody th{font-family:var(--f-display);color:var(--fg);width:auto}
+.std4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.sc-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sc-steps,.std4{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#brno-vol1", "name": "Form Factory Hybrid Games Brno VOL 1", "description": "Form Factory Hybrid Games Brno VOL 1, neděle 24. 1. 2027, Form Factory Campus. Pět stanovišť A–E, 4:00 AMRAP, vlny po dvou, 30 míst, 349 Kč.", "url": "https://formfactorygames.cz/brno/", "inLanguage": "cs", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-24T09:00:00+01:00", "endDate": "2027-01-24T12:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 30, "offers": {"@type": "Offer", "price": "349", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/brno/#registrace"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Campus", "address": {"@type": "PostalAddress", "streetAddress": "Palachovo nám. 726/2", "postalCode": "625 00", "addressLocality": "Brno", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
 </head>

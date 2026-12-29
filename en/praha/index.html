@@ -791,6 +791,15 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 @media (max-width:560px){.pgrid{min-width:0;font-size:14px}.pgrid th,.pgrid td{padding:8px 8px}.pgrid tbody th{width:52px;font-size:13px}.pgrid td b{display:block;margin:0 0 2px}}
 .jd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .jd .sec-head{max-width:720px}
+.sc-steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0 0 40px}
+.sc-steps li{counter-increment:s;padding:22px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface)}
+.sc-steps li::before{content:counter(s);display:block;font:800 40px/1 var(--f-display);color:var(--acc);margin-bottom:10px}
+.sc-steps b{display:block;font:800 20px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:8px}
+.sc-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.sc-t td,.sc-t th{text-align:left}.sc-t tbody th{font-family:var(--f-display);color:var(--fg);width:auto}
+.std4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.sc-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sc-steps,.std4{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SportsEvent", "@id": "https://formfactorygames.cz/#praha-vol2", "name": "Form Factory Hybrid Games Praha VOL 2", "description": "Form Factory Hybrid Games Prague VOL 2, Saturday 23 January 2027, Form Factory Vinohradská. Three workouts for everyone and a final for the top 4. Heat plan, schedule, scoring. 60 spots, CZK 549.", "url": "https://formfactorygames.cz/en/praha/", "inLanguage": "en", "image": ["https://formfactorygames.cz/img/hero2.jpg"], "startDate": "2027-01-23T09:00:00+01:00", "endDate": "2027-01-23T16:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "maximumAttendeeCapacity": 60, "offers": {"@type": "Offer", "price": "549", "priceCurrency": "CZK", "url": "https://formfactorygames.cz/en/praha/#registrace"}, "location": {"@type": "SportsActivityLocation", "name": "Form Factory Vinohradská", "address": {"@type": "PostalAddress", "streetAddress": "Vinohradská 190", "postalCode": "130 00", "addressLocality": "Praha 3", "addressCountry": "CZ"}}, "organizer": [{"@type": "Organization", "@id": "https://str2g.com/#org", "name": "STR2G", "url": "https://str2g.com/"}, {"@type": "Organization", "name": "Form Factory", "url": "https://www.formfactory.cz/"}]}, {"@type": "Person", "@id": "https://www.ladislavsuchanek.cz/#person", "name": "Ladislav Suchánek", "url": "https://hyrox-prague.eu/", "sameAs": ["https://www.ladislavsuchanek.cz/", "https://www.instagram.com/22segge_coach/"]}]}</script>
 </head>
@@ -805,6 +814,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <li><a href="#workouty">Workouts</a></li>
       <li><a href="#vlny">Heats</a></li>
       <li><a href="#program">Schedule</a></li>
+      <li><a href="#bodovani">Scoring</a></li>
       <li><a href="#pravidla">Rules</a></li>
       <li><a href="#priprava">Prep</a></li>
       <li><a href="/en/praha/judges/">Judges</a></li>
@@ -938,15 +948,47 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section id="pravidla">
+  <section class="alt" id="bodovani">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Scoring</p>
+        <h2>How the results <strong>work</strong></h2>
+        <p class="lead">Three workouts, points for your place in each. Most points after three workouts wins. Women and men separately.</p>
+      </div>
+      <ol class="sc-steps">
+        <li><b>Place in a workout</b><p>Finishers are ranked by time. If you don't finish within the time cap, you rank behind everyone who finished, by how far you got: how many movements you completed and how much you did in the last one.</p></li>
+        <li><b>Points per workout</b><p>The workout winner gets 100 points, last place 0, everyone else evenly in between. With 20 women that is about 5.3 points less per place.</p></li>
+        <li><b>Total after WOD 1–3</b><p>Points from the three workouts add up. One weaker workout won't sink you if the other two go well.</p></li>
+        <li><b>Final</b><p>The top four women and four men after WOD 1–3 race the final. The final decides places 1–4. From 5th place down, total points count.</p></li>
+      </ol>
+      <div class="sc-ex">
+        <p class="eyebrow">Example: 20 women, top three after WOD 1–3 (place · points)</p>
+        <div class="pg-wrap"><table class="pgrid sc-t">
+          <thead><tr><th>Athlete</th><th>WOD 1</th><th>WOD 2</th><th>WOD 3</th><th>Total</th><th>Place</th></tr></thead>
+          <tbody>
+            <tr><th>Eva</th><td>1. · 100</td><td>4. · 84,2</td><td>2. · 94,7</td><td><b>278,9</b></td><td>1.</td></tr>
+            <tr><th>Petra</th><td>2. · 94,7</td><td>3. · 89,5</td><td>4. · 84,2</td><td><b>268,4</b></td><td>2.</td></tr>
+            <tr><th>Jana</th><td>3. · 89,5</td><td>1. · 100</td><td>5. · 78,9</td><td><b>268,4</b></td><td>3.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Petra and Jana both have 268.4. Petra is second because she has more points in WOD 3 (84.2 vs 78.9). All three make the final, where the order is decided again.</p>
+      </div>
+      <h3 class="py-h">When it is a tie</h3>
+      <div class="std">
+        <div><b>Same result in a workout</b><p>Same time to the second, or the same point at the time cap: you share the place and both get the average points of those places.</p></div>
+        <div><b>Same total points</b><p>More points in WOD 3 wins. If that is equal too, then WOD 2, then WOD 1. If everything is identical, you share the place.</p></div>
+        <div><b>Same time in the final</b><p>The athlete with more points after WOD 1–3 ranks higher. If you don't race a workout you get 0 points for it and can't make the final.</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="pravidla">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Rules</p>
         <h2>Points, final, <strong>scoring.</strong></h2>
       </div>
-      <div class="std std6">
-        <div><b>Points</b><p>Each WOD gives you points by your place in your division: first 100, last 0, everyone else evenly in between. Points from WOD 1–3 add up. Ties are broken by WOD 3, then WOD 2.</p></div>
-        <div><b>Final</b><p>Top 4 women and top 4 men after WOD 1–3. The final decides the order of the top four.</p></div>
+      <div class="std std4">
         <div><b>Time cap</b><p>Finish and you get a time. If you don't finish by 10:00 you rank behind everyone who did, by how much you completed. The judge logs the movement you stopped on and your count there.</p></div>
         <div><b>Wall balls</b><p>Wall ball 4/6 kg, target 2.70/3.00 m. The ball has to hit the target, squat below parallel. Every break means 5 burpees before you continue.</p></div>
         <div><b>Sled and machines</b><p>The monitor counts calories; the judge zeroes it after each heat. The whole sled has to cross the 25 m line.</p></div>
@@ -989,7 +1031,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <div class="sec-head" style="margin:0">
         <p class="eyebrow">Judges &amp; Crew</p>
         <h2>We need judges and <strong>volunteers.</strong></h2>
-        <p class="lead">For Prague VOL 2 we need at least 12 judges on the lanes plus crew for check-in, call-up and resets. The whole day, or just the morning or afternoon.</p>
+        <p class="lead">For Prague VOL 2 we need judges (each one judges two athletes) plus crew for check-in, call-up and resets. The whole day, or just the morning or afternoon.</p>
       </div>
       <a class="btn btn-red" href="/en/praha/judges/">Join the crew ›</a>
     </div>
