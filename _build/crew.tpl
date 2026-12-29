@@ -8,6 +8,7 @@
       <li><a href="${HOME}praha/">${nav_back}</a></li>
       <li><a href="#role">${nav_roles}</a></li>
       <li><a href="#den">${nav_day}</a></li>
+      <li><a href="#pro-judges">${nav_guide}</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
@@ -96,7 +97,8 @@
     </div>
   </section>
 
-  <section id="prihlaska">
+${GUIDE}
+  <section class="alt" id="prihlaska">
     <div class="wrap form-wrap">
       <div class="sec-head">
         <p class="eyebrow">${fm_eb}</p>
@@ -200,7 +202,7 @@
     </div>
   </section>
 
-  <section class="alt" id="faq">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">${fq_eb}</p>

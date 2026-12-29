@@ -23,6 +23,7 @@ from tr import T  # noqa: E402
 from tr_crew import C  # noqa: E402
 from tr_ath import A  # noqa: E402
 from tr_race import R  # noqa: E402
+import judges_guide  # noqa: E402
 import net  # noqa: E402
 
 SITE = "https://formfactorygames.cz"
@@ -246,10 +247,12 @@ def page_crew(L):
     t["NET"] = net.block("ffg", hl).replace("<a href=", "<a tabindex=\"-1\" href=")
     t["SCHED"] = "".join(f'\n          <li{" class=\"key\"" if k else ""}><span class="t">{tm}</span><div><b>{h}</b><p>{x}</p></div></li>'
                          for tm, k, h, x in t.pop("SCHED_ROWS")) + "\n        "
+    t["GUIDE"] = judges_guide.guide(L)
+    t["nav_guide"] = judges_guide.TX[L]["nav"]
     body = CREW_TPL.substitute(t)
     left = re.findall(r"\$\{\w+\}", body)
     assert not left, left
-    return ff_h2(head(L, t, sub=CREW, extra_css=CREW_CSS, ld=False, hero="/img/sled.webp", robots='<meta name="robots" content="noindex">\n') + body + CREW_JS + "\n</body>\n</html>\n")
+    return ff_h2(head(L, t, sub=CREW, extra_css=CREW_CSS + judges_guide.CSS, ld=False, hero="/img/sled.webp", robots='<meta name="robots" content="noindex">\n') + body + CREW_JS + "\n</body>\n</html>\n")
 
 
 def sitemap(extra=()):

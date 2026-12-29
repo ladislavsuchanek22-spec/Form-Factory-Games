@@ -867,6 +867,53 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 /* FF bez žluté */
 .opt input:checked+span{background:var(--acc);border-color:var(--acc);color:#FFF}
 .role-card .tag{color:#E8E8E8}
+
+.jg-two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:48px}
+.jg-h{font:800 26px/1.1 var(--f-display);text-transform:uppercase;margin:0 0 16px}
+.jg-ws{display:grid;gap:16px;margin-bottom:48px}
+.jg-w{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);background:var(--surface)}
+.jg-wh{padding:22px;border-right:1px solid var(--line);border-top:3px solid var(--acc)}
+.jg-wh span{font:800 14px/1 var(--f-display);letter-spacing:.14em;color:var(--acc)}
+.jg-wh h3{font:800 26px/1.05 var(--f-display);text-transform:uppercase;margin:8px 0}
+.jg-wh p{color:var(--muted);font-size:14px;margin:0}
+.jg-wc{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px}
+.jg-l{font:700 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.jg-wc ul,.jg-dos ul{margin:0;padding-left:18px;display:grid;gap:7px;color:var(--fg);font-size:15px;line-height:1.45}
+.jg-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 40px}
+.jg-ex figure{margin:0;min-width:0}
+.jg-ex figcaption{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.45}
+.jcard{background:#fff;color:#111;padding:12px;border-radius:2px;font-family:"Roboto Condensed",Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.jc-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:6px;margin-bottom:8px;gap:8px}
+.jc-h b{font:800 14px/1.1 "Roboto Condensed",Arial;text-transform:uppercase}
+.jc-v{font:italic 900 18px/1 "Barlow Condensed","Roboto Condensed";color:#C41D3E;white-space:nowrap}
+.jc-g{display:grid;grid-template-columns:74px 1fr 1fr;border-top:1.5px solid #000;border-left:1.5px solid #000}
+.jc-g>div{border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:5px 6px;min-width:0;display:flex;align-items:center}
+.jc-hd{background:#111;color:#fff;display:block!important;line-height:1.1}
+.jc-hd span{font:italic 900 18px/1 "Barlow Condensed";color:#ff8fa3;margin-right:4px}
+.jc-hd b{font:800 12px/1 "Roboto Condensed";text-transform:uppercase}
+.jc-hd small{display:block;font-size:10px;color:#ccc;margin-top:2px}
+.jc-hd0{background:#fff;color:#000;font:800 10px/1 "Roboto Condensed";text-transform:uppercase}
+.jc-it{background:#eee;font:800 10.5px/1.1 "Roboto Condensed";text-transform:uppercase}
+.jc-it i{font-style:normal;color:#C41D3E;margin-right:3px}
+.jc-c{gap:5px;justify-content:space-between}
+.jc-b{flex:none;width:15px;height:15px;border:2px solid #000;border-radius:2px;position:relative}
+.jc-b.on::after{content:"✓";position:absolute;inset:-6px 0 0 2px;font:700 18px/1 "Caveat",cursive;color:#1a4fd6}
+.jc-q{flex:1;font:800 13px/1 "Roboto Condensed"}
+.jc-w{flex:none;font-size:9px;color:#777;border-bottom:1px solid #999;min-width:34px;text-align:right}
+.jc-w em,.jc-tm em,.jc-wb em,.jc-f em{font:700 19px/1 "Caveat",cursive;color:#1a4fd6;font-style:normal}
+.jc-t{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%}
+.jc-t i{font-style:normal;display:flex;align-items:center;justify-content:center;height:20px;border:1.5px solid #000;font:700 10px/1 "Roboto Condensed";position:relative}
+.jc-t i.on::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;background:#1a4fd6;transform:rotate(-28deg)}
+.jc-r{background:#000;color:#fff;font:800 11px/1 "Roboto Condensed";text-transform:uppercase}
+.jc-tm{justify-content:center;font:700 15px/1 "Roboto Condensed";color:#aaa;letter-spacing:.08em;min-height:34px}
+.jc-wb{font-size:9.5px;color:#555}.jc-wb b{color:#aaa;font-size:14px}
+.jc-f{display:flex;justify-content:space-between;font:700 10.5px/1 "Roboto Condensed";margin-top:7px}
+.jg-bot{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.jg-pr,.jg-dos{border:1px solid var(--line);background:var(--surface);padding:24px}
+.jg-pr b,.jg-dos b{display:block;font:800 22px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:10px}
+.jg-pr p{color:var(--muted);margin:0 0 16px}
+@media (max-width:1000px){.jg-ex{grid-template-columns:1fr 1fr}.jg-w{grid-template-columns:1fr}.jg-wh{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:700px){.jg-two,.jg-wc,.jg-bot,.jg-ex{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -881,6 +928,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <li><a href="/praha/">Praha VOL 2</a></li>
       <li><a href="#role">Role</a></li>
       <li><a href="#den">Den týmu</a></li>
+      <li><a href="#pro-judges">Pro judges</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
@@ -978,7 +1026,37 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section id="prihlaska">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+  <section id="pro-judges">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pro judges</p>
+        <h2>Jak závod <strong>poběží</strong></h2>
+        <p class="lead">Všechno, co potřebuješ vědět předem: jak jdou vlny, co se počítá v každém workoutu, co je no-rep a jak vyplnit score kartu. Na briefingu v 8:40 to spolu projdeme ještě jednou naživo.</p>
+      </div>
+      <div class="jg-two">
+        <div>
+          <h3 class="jg-h">Průběh jedné vlny</h3>
+          <ul class="sched"><li><span class="t">−6 min</span><div><b>Call-up</b><p>Speaker svolá vlnu. Na kartě máš jména na svých dvou drahách. Zkontroluj, že na dráze stojí ten správný atlet, a řekni mu, že jsi jeho judge.</p></div></li><li><span class="t">−2 min</span><div><b>Příprava</b><p>Vynulované ergy, sled na startovní čáře, zátěže podle kategorie (ženy / muži). Ukaž atletům standard, pokud si nejsou jistí.</p></div></li><li><span class="t">0:00</span><div><b>Start</b><p>Jeden signál startuje obě zóny zároveň. Hlídáš dva atlety vedle sebe, počítáš nahlas a no-rep hlásíš hned.</p></div></li><li><span class="t">10:00</span><div><b>Time cap</b><p>Kdo dokončí, má čas z TV. Kdo ne, zapíšeš, kde skončil. Hned po signálu atleti přestávají.</p></div></li><li><span class="t">+2:00</span><div><b>Zápis a reset</b><p>Kartu vyplníš, ukážeš atletovi, ať ji zkontroluje, podepíšeš a odneseš zapisovateli. Reset dráhy pro další vlnu.</p></div></li></ul>
+        </div>
+        <div>
+          <h3 class="jg-h">Jak počítat a co je no-rep</h3>
+          <div class="std std-col"><div><b>Počítej nahlas</b><p>Atlet tě musí slyšet. U kalorií čteš monitor, u opakování počítáš sám.</p></div><div><b>No-rep hned a s důvodem</b><p>„No-rep, dřep!“ Neplatné opakování se nepočítá a atlet ho opakuje. Nehádej se, ukaž standard.</p></div><div><b>Čas = poslední opakování</b><p>Čas dokončení odečteš z TV ve chvíli, kdy atlet dokončí poslední opakování posledního cviku. Zapisuješ minuty:sekundy.</p></div><div><b>Ve sporu rozhoduje head judge</b><p>Pokud si nejsi jistý, dopočítej, co vidíš, a po vlně to řekni head judgovi. Na kartu nic nepřepisuj, přeškrtni a napiš znovu.</p></div></div>
+        </div>
+      </div>
+      <div class="jg-ws"><article class="jg-w"><div class="jg-wh"><span>WOD 1</span><h3>100 wall balls</h3><p>For time · time cap 10:00 · vlny po osmi · zóna 1 · 1 judge = 2 dráhy</p></div><div class="jg-wc"><div><p class="jg-l">Standardy</p><ul><li>Wall ball 4 kg ženy / 6 kg muži, target 2,70 m / 3,00 m.</li><li>Dřep: kyčel pod úroveň kolen. Míč musí trefit target. Míč pod targetem nebo nedodřep = no-rep.</li><li>Každá pauza = 5 burpees, než atlet pokračuje. Pauza je, když míč spadne na zem nebo ho atlet odloží. Burpees se nepočítají do skóre.</li></ul></div><div><p class="jg-l">Zápis do karty</p><ul><li>Odškrtávej každou desítku v tabulce.</li><li>Dokončil 100: zapiš čas z TV.</li><li>Nestihl: zapiš, kolik wall balls má celkem (např. 86).</li></ul></div></div></article><article class="jg-w"><div class="jg-wh"><span>WOD 2</span><h3>Row · Burpees · Sled</h3><p>For time · time cap 10:00 · vlny po čtyřech · zóna 2 · 1 judge = 2 dráhy</p></div><div class="jg-wc"><div><p class="jg-l">Standardy</p><ul><li>Row 20/30 cal, 15 burpees, sled push 25 m, row 10/15 cal, 15 burpees, sled push 25 m (ženy / muži). Sled 120 / 170 kg.</li><li>Row: kalorie čteš z monitoru. Před startem monitor vynulovaný, atlet nesmí vstát, dokud monitor neukáže číslo.</li><li>Burpees: hrudník a stehna na zemi, nahoře propnutý a výskok. Sled: celý sled musí přejet čáru. Dráha je 12,5 m, 25 m = tam a zpět.</li></ul></div><div><p class="jg-l">Zápis do karty</p><ul><li>Hotový cvik zaškrtni.</li><li>Dokončil: zapiš čas z TV.</li><li>Nestihl: u cviku, kde skončil, napiš kolik v něm udělal. U sledu jen 0 nebo 12,5 m.</li></ul></div></div></article><article class="jg-w"><div class="jg-wh"><span>WOD 3</span><h3>Ski · Deadlift · Push-ups</h3><p>For time · time cap 10:00 · vlny po čtyřech · zóna 1 · 1 judge = 2 dráhy</p></div><div class="jg-wc"><div><p class="jg-l">Standardy</p><ul><li>SkiErg 20/30 cal, 25 heavy KB deadlift, 30 hand release push-ups, 25 heavy KB deadlift, SkiErg 20/30 cal. KB 16 / 24 kg.</li><li>KB deadlift: nahoře propnuté kyčle i kolena, dole se KB dotkne země.</li><li>Hand release push-up: hrudník na zemi, ruce se odlepí od podlahy, nahoře propnuté lokty.</li></ul></div><div><p class="jg-l">Zápis do karty</p><ul><li>Hotový cvik zaškrtni.</li><li>Dokončil: zapiš čas z TV.</li><li>Nestihl: u cviku, kde skončil, napiš kolik v něm udělal (opakování nebo kalorie z monitoru).</li></ul></div></div></article><article class="jg-w"><div class="jg-wh"><span>Finále</span><h3>Workout odhalíme na místě</h3><p>For time · time cap 10:00 · top 4 ženy a top 4 muži · 1 judge = 2 dráhy</p></div><div class="jg-wc"><div><p class="jg-l">Standardy</p><ul><li>Workout a standardy dostanou judges na krátkém briefingu před finále.</li></ul></div><div><p class="jg-l">Zápis do karty</p><ul><li>Karta má prázdné řádky, cviky dopíšeš podle briefingu.</li><li>Zapisuješ stejně jako ve WOD 2 a 3.</li></ul></div></div></article></div>
+      <h3 class="jg-h">Vyplněné vzory</h3>
+      <p class="note" style="margin-top:0">Takhle má karta vypadat po vlně. Vlevo atlet, který dokončil, vpravo atlet, který nestihl time cap.</p>
+      <div class="jg-ex"><figure><div class="jcard"><div class="jc-h"><div><b>WOD 1 · 100 wall balls</b></div><div class="jc-v">Vlna 3 · 1–2</div></div><div class="jc-g"><div class="jc-hd jc-hd0">Cvik</div><div class="jc-hd"><span>1</span><b>Atletka 1</b><small>#17 · žena</small></div><div class="jc-hd"><span>2</span><b>Atletka 2</b><small>#18 · žena</small></div><div class="jc-it"><i>1</i>Wall balls</div><div class="jc-c"><div class="jc-t"><i class="on">10</i><i class="on">20</i><i class="on">30</i><i class="on">40</i><i class="on">50</i><i class="on">60</i><i class="on">70</i><i class="on">80</i><i class="on">90</i><i class="on">100</i></div></div><div class="jc-c"><div class="jc-t"><i class="on">10</i><i class="on">20</i><i class="on">30</i><i class="on">40</i><i class="on">50</i><i class="on">60</i><i class="on">70</i><i class="on">80</i><i class="">90</i><i class="">100</i></div></div><div class="jc-r">Čas</div><div class="jc-tm"><em>7:42</em></div><div class="jc-tm">__ : __</div><div class="jc-r">Limit</div><div class="jc-c jc-wb">wall balls celkem<b>_____</b></div><div class="jc-c jc-wb">wall balls celkem<em>86</em></div></div><div class="jc-f"><span>Judge: <em>Jana N.</em></span><span>Zapsáno <em>✓</em></span></div></div><figcaption>Atletka 1 dokončila 100 wall balls za 7:42. Atletka 2 nestihla, má 86 wall balls.</figcaption></figure><figure><div class="jcard"><div class="jc-h"><div><b>WOD 2 · Row · Burpees · Sled</b></div><div class="jc-v">Vlna 9 · 3–4</div></div><div class="jc-g"><div class="jc-hd jc-hd0">Cvik</div><div class="jc-hd"><span>3</span><b>Atlet 3</b><small>#41 · muž</small></div><div class="jc-hd"><span>4</span><b>Atlet 4</b><small>#42 · muž</small></div><div class="jc-it"><i>1</i>Row</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">30 cal</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">30 cal</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>2</i>Burpees</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>3</i>Sled push</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25 m</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">25 m</span><span class="jc-w"><em>12,5</em></span></div><div class="jc-it"><i>4</i>Row</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15 cal</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">15 cal</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>5</i>Burpees</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">15</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>6</i>Sled push</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25 m</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">25 m</span><span class="jc-w">kolik</span></div><div class="jc-r">Čas</div><div class="jc-tm"><em>9:12</em></div><div class="jc-tm">__ : __</div></div><div class="jc-f"><span>Judge: <em>Jana N.</em></span><span>Zapsáno <em>✓</em></span></div></div><figcaption>Atlet 3 dokončil za 9:12. Atlet 4 nestihl: má hotový první row a burpees a ve sledu ujel 12,5 m.</figcaption></figure><figure><div class="jcard"><div class="jc-h"><div><b>WOD 3 · Ski · Deadlift · Push-ups</b></div><div class="jc-v">Vlna 2 · 1–2</div></div><div class="jc-g"><div class="jc-hd jc-hd0">Cvik</div><div class="jc-hd"><span>1</span><b>Atletka 1</b><small>#5 · žena</small></div><div class="jc-hd"><span>2</span><b>Atletka 2</b><small>#6 · žena</small></div><div class="jc-it"><i>1</i>SkiErg</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">20 cal</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">20 cal</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>2</i>KB deadlift</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>3</i>HR push-ups</div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">30</span><span class="jc-w"><em>18</em></span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">30</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>4</i>KB deadlift</div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">25</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25</span><span class="jc-w">kolik</span></div><div class="jc-it"><i>5</i>SkiErg</div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">20 cal</span><span class="jc-w">kolik</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">20 cal</span><span class="jc-w">kolik</span></div><div class="jc-r">Čas</div><div class="jc-tm">__ : __</div><div class="jc-tm"><em>9:48</em></div></div><div class="jc-f"><span>Judge: <em>Jana N.</em></span><span>Zapsáno <em>✓</em></span></div></div><figcaption>Atletka 1 nestihla: má hotový SkiErg a deadlifty a v push-ups udělala 18. Atletka 2 dokončila za 9:48.</figcaption></figure></div>
+      <div class="jg-bot">
+        <div class="jg-pr"><b>Prázdné karty k tisku</b><p>Chceš si zápis vyzkoušet na tréninku? Vytiskni si prázdné karty a jeď s kamarádem jednu vlnu.</p><a class="btn btn-red" href="/praha/vol2/karty/?prazdne" target="_blank" rel="noopener">Otevřít prázdné karty ›</a></div>
+        <div class="jg-dos"><b>Na co nezapomenout</b><ul><li>Přijď v 7:45, briefing začíná v 8:40.</li><li>Sportovní oblečení a pohodlné boty, budeš celý den na nohou.</li><li>Propiska. Karty a podložky dostaneš na místě.</li><li>Telefon v kapse, na dráze ho nepoužíváš.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="prihlaska">
     <div class="wrap form-wrap">
       <div class="sec-head">
         <p class="eyebrow">Přihláška</p>
@@ -1082,7 +1160,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section class="alt" id="faq">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Časté otázky</p>

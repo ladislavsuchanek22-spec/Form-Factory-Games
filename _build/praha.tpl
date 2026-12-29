@@ -11,7 +11,6 @@
       <li><a href="#bodovani">${sc_nav}</a></li>
       <li><a href="#pravidla">${nav_rules}</a></li>
       <li><a href="#priprava">${prep_eb}</a></li>
-      <li><a href="${U_CREW}">Judges</a></li>
     </ul>
     <div class="nav-r">
       <nav class="lsw" aria-label="${lang_aria}">${LANGLINKS}</nav>
@@ -217,17 +216,6 @@
           </dl>
         </div>
       </div>
-    </div>
-  </section>
-
-    <section class="alt" id="judges">
-    <div class="wrap jd">
-      <div class="sec-head" style="margin:0">
-        <p class="eyebrow">Judges &amp; Crew</p>
-        <h2>${jd_h}</h2>
-        <p class="lead">${jd_p}</p>
-      </div>
-      <a class="btn btn-red" href="${U_CREW}">${jd_btn} ›</a>
     </div>
   </section>
 

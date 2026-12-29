@@ -867,6 +867,53 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
 /* FF bez žluté */
 .opt input:checked+span{background:var(--acc);border-color:var(--acc);color:#FFF}
 .role-card .tag{color:#E8E8E8}
+
+.jg-two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:48px}
+.jg-h{font:800 26px/1.1 var(--f-display);text-transform:uppercase;margin:0 0 16px}
+.jg-ws{display:grid;gap:16px;margin-bottom:48px}
+.jg-w{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);background:var(--surface)}
+.jg-wh{padding:22px;border-right:1px solid var(--line);border-top:3px solid var(--acc)}
+.jg-wh span{font:800 14px/1 var(--f-display);letter-spacing:.14em;color:var(--acc)}
+.jg-wh h3{font:800 26px/1.05 var(--f-display);text-transform:uppercase;margin:8px 0}
+.jg-wh p{color:var(--muted);font-size:14px;margin:0}
+.jg-wc{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px}
+.jg-l{font:700 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.jg-wc ul,.jg-dos ul{margin:0;padding-left:18px;display:grid;gap:7px;color:var(--fg);font-size:15px;line-height:1.45}
+.jg-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 40px}
+.jg-ex figure{margin:0;min-width:0}
+.jg-ex figcaption{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.45}
+.jcard{background:#fff;color:#111;padding:12px;border-radius:2px;font-family:"Roboto Condensed",Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.jc-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:6px;margin-bottom:8px;gap:8px}
+.jc-h b{font:800 14px/1.1 "Roboto Condensed",Arial;text-transform:uppercase}
+.jc-v{font:italic 900 18px/1 "Barlow Condensed","Roboto Condensed";color:#C41D3E;white-space:nowrap}
+.jc-g{display:grid;grid-template-columns:74px 1fr 1fr;border-top:1.5px solid #000;border-left:1.5px solid #000}
+.jc-g>div{border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:5px 6px;min-width:0;display:flex;align-items:center}
+.jc-hd{background:#111;color:#fff;display:block!important;line-height:1.1}
+.jc-hd span{font:italic 900 18px/1 "Barlow Condensed";color:#ff8fa3;margin-right:4px}
+.jc-hd b{font:800 12px/1 "Roboto Condensed";text-transform:uppercase}
+.jc-hd small{display:block;font-size:10px;color:#ccc;margin-top:2px}
+.jc-hd0{background:#fff;color:#000;font:800 10px/1 "Roboto Condensed";text-transform:uppercase}
+.jc-it{background:#eee;font:800 10.5px/1.1 "Roboto Condensed";text-transform:uppercase}
+.jc-it i{font-style:normal;color:#C41D3E;margin-right:3px}
+.jc-c{gap:5px;justify-content:space-between}
+.jc-b{flex:none;width:15px;height:15px;border:2px solid #000;border-radius:2px;position:relative}
+.jc-b.on::after{content:"✓";position:absolute;inset:-6px 0 0 2px;font:700 18px/1 "Caveat",cursive;color:#1a4fd6}
+.jc-q{flex:1;font:800 13px/1 "Roboto Condensed"}
+.jc-w{flex:none;font-size:9px;color:#777;border-bottom:1px solid #999;min-width:34px;text-align:right}
+.jc-w em,.jc-tm em,.jc-wb em,.jc-f em{font:700 19px/1 "Caveat",cursive;color:#1a4fd6;font-style:normal}
+.jc-t{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%}
+.jc-t i{font-style:normal;display:flex;align-items:center;justify-content:center;height:20px;border:1.5px solid #000;font:700 10px/1 "Roboto Condensed";position:relative}
+.jc-t i.on::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;background:#1a4fd6;transform:rotate(-28deg)}
+.jc-r{background:#000;color:#fff;font:800 11px/1 "Roboto Condensed";text-transform:uppercase}
+.jc-tm{justify-content:center;font:700 15px/1 "Roboto Condensed";color:#aaa;letter-spacing:.08em;min-height:34px}
+.jc-wb{font-size:9.5px;color:#555}.jc-wb b{color:#aaa;font-size:14px}
+.jc-f{display:flex;justify-content:space-between;font:700 10.5px/1 "Roboto Condensed";margin-top:7px}
+.jg-bot{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.jg-pr,.jg-dos{border:1px solid var(--line);background:var(--surface);padding:24px}
+.jg-pr b,.jg-dos b{display:block;font:800 22px/1.1 var(--f-display);text-transform:uppercase;margin-bottom:10px}
+.jg-pr p{color:var(--muted);margin:0 0 16px}
+@media (max-width:1000px){.jg-ex{grid-template-columns:1fr 1fr}.jg-w{grid-template-columns:1fr}.jg-wh{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:700px){.jg-two,.jg-wc,.jg-bot,.jg-ex{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -881,6 +928,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
       <li><a href="/en/praha/">Prague VOL 2</a></li>
       <li><a href="#role">Roles</a></li>
       <li><a href="#den">Crew day</a></li>
+      <li><a href="#pro-judges">For judges</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
@@ -978,7 +1026,37 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section id="prihlaska">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+  <section id="pro-judges">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">For judges</p>
+        <h2>How the race <strong>runs</strong></h2>
+        <p class="lead">Everything you need to know in advance: how the heats run, what counts in each workout, what a no-rep is and how to fill in the score card. We go through it all again live at the 8:40 briefing.</p>
+      </div>
+      <div class="jg-two">
+        <div>
+          <h3 class="jg-h">One heat, step by step</h3>
+          <ul class="sched"><li><span class="t">−6 min</span><div><b>Call-up</b><p>The speaker calls the heat. Your card has the names on your two lanes. Check the right athlete is on each lane and tell them you are their judge.</p></div></li><li><span class="t">−2 min</span><div><b>Set-up</b><p>Ergs zeroed, sled on the start line, loads set for the division (women / men). Show the athletes the standard if they are unsure.</p></div></li><li><span class="t">0:00</span><div><b>Start</b><p>One signal starts both zones at once. You judge two athletes side by side, count out loud and call no-reps straight away.</p></div></li><li><span class="t">10:00</span><div><b>Time cap</b><p>Finishers get a time from the TV. Everyone else: you log where they stopped. Athletes stop on the signal.</p></div></li><li><span class="t">+2:00</span><div><b>Log and reset</b><p>Fill in the card, show it to the athlete to check, sign it and take it to the scorer. Reset the lane for the next heat.</p></div></li></ul>
+        </div>
+        <div>
+          <h3 class="jg-h">How to count and what is a no-rep</h3>
+          <div class="std std-col"><div><b>Count out loud</b><p>The athlete has to hear you. Calories come from the monitor, reps you count yourself.</p></div><div><b>No-rep straight away, with a reason</b><p>&quot;No-rep, depth!&quot; An invalid rep does not count and the athlete repeats it. Don&#x27;t argue, show the standard.</p></div><div><b>Time = last rep</b><p>Read the finish time off the TV the moment the athlete completes the last rep of the last movement. Write minutes:seconds.</p></div><div><b>The head judge settles disputes</b><p>If you are unsure, count what you see and tell the head judge after the heat. Never overwrite the card: cross out and write again.</p></div></div>
+        </div>
+      </div>
+      <div class="jg-ws"><article class="jg-w"><div class="jg-wh"><span>WOD 1</span><h3>100 wall balls</h3><p>For time · time cap 10:00 · heats of eight · zone 1 · 1 judge = 2 lanes</p></div><div class="jg-wc"><div><p class="jg-l">Standards</p><ul><li>Wall ball 4 kg women / 6 kg men, target 2.70 m / 3.00 m.</li><li>Squat: hip crease below the knees. The ball has to hit the target. Ball below the target or a shallow squat = no-rep.</li><li>Every break = 5 burpees before the athlete continues. A break is when the ball hits the floor or the athlete puts it down. Burpees do not count towards the score.</li></ul></div><div><p class="jg-l">Filling in the card</p><ul><li>Tick each ten in the grid.</li><li>Finished 100: write the time from the TV.</li><li>Capped: write how many wall balls they did in total (e.g. 86).</li></ul></div></div></article><article class="jg-w"><div class="jg-wh"><span>WOD 2</span><h3>Row · Burpees · Sled</h3><p>For time · time cap 10:00 · heats of four · zone 2 · 1 judge = 2 lanes</p></div><div class="jg-wc"><div><p class="jg-l">Standards</p><ul><li>Row 20/30 cal, 15 burpees, sled push 25 m, row 10/15 cal, 15 burpees, sled push 25 m (women / men). Sled 120 / 170 kg.</li><li>Row: read calories off the monitor. Monitor zeroed before the start; the athlete may not get up until the monitor shows the number.</li><li>Burpees: chest and thighs on the floor, fully open at the top with a jump. Sled: the whole sled has to cross the line. The lane is 12.5 m; 25 m = there and back.</li></ul></div><div><p class="jg-l">Filling in the card</p><ul><li>Tick each finished movement.</li><li>Finished: write the time from the TV.</li><li>Capped: on the movement they stopped on, write how much they did. For the sled only 0 or 12.5 m.</li></ul></div></div></article><article class="jg-w"><div class="jg-wh"><span>WOD 3</span><h3>Ski · Deadlift · Push-ups</h3><p>For time · time cap 10:00 · heats of four · zone 1 · 1 judge = 2 lanes</p></div><div class="jg-wc"><div><p class="jg-l">Standards</p><ul><li>SkiErg 20/30 cal, 25 heavy KB deadlifts, 30 hand release push-ups, 25 heavy KB deadlifts, SkiErg 20/30 cal. KB 16 / 24 kg.</li><li>KB deadlift: hips and knees fully extended at the top, the KB touches the floor at the bottom.</li><li>Hand release push-up: chest on the floor, hands lift off the floor, elbows locked at the top.</li></ul></div><div><p class="jg-l">Filling in the card</p><ul><li>Tick each finished movement.</li><li>Finished: write the time from the TV.</li><li>Capped: on the movement they stopped on, write how much they did (reps or calories from the monitor).</li></ul></div></div></article><article class="jg-w"><div class="jg-wh"><span>Final</span><h3>Workout revealed on the day</h3><p>For time · time cap 10:00 · top 4 women and top 4 men · 1 judge = 2 lanes</p></div><div class="jg-wc"><div><p class="jg-l">Standards</p><ul><li>Judges get the workout and standards at a short briefing before the final.</li></ul></div><div><p class="jg-l">Filling in the card</p><ul><li>The card has blank rows; fill in the movements from the briefing.</li><li>Log it the same way as WOD 2 and 3.</li></ul></div></div></article></div>
+      <h3 class="jg-h">Filled-in examples</h3>
+      <p class="note" style="margin-top:0">This is what the card should look like after a heat. Left: an athlete who finished. Right: an athlete who hit the time cap.</p>
+      <div class="jg-ex"><figure><div class="jcard"><div class="jc-h"><div><b>WOD 1 · 100 wall balls</b></div><div class="jc-v">Heat 3 · 1–2</div></div><div class="jc-g"><div class="jc-hd jc-hd0">Movement</div><div class="jc-hd"><span>1</span><b>Athlete 1</b><small>#17 · woman</small></div><div class="jc-hd"><span>2</span><b>Athlete 2</b><small>#18 · woman</small></div><div class="jc-it"><i>1</i>Wall balls</div><div class="jc-c"><div class="jc-t"><i class="on">10</i><i class="on">20</i><i class="on">30</i><i class="on">40</i><i class="on">50</i><i class="on">60</i><i class="on">70</i><i class="on">80</i><i class="on">90</i><i class="on">100</i></div></div><div class="jc-c"><div class="jc-t"><i class="on">10</i><i class="on">20</i><i class="on">30</i><i class="on">40</i><i class="on">50</i><i class="on">60</i><i class="on">70</i><i class="on">80</i><i class="">90</i><i class="">100</i></div></div><div class="jc-r">Time</div><div class="jc-tm"><em>7:42</em></div><div class="jc-tm">__ : __</div><div class="jc-r">Cap</div><div class="jc-c jc-wb">wall balls total<b>_____</b></div><div class="jc-c jc-wb">wall balls total<em>86</em></div></div><div class="jc-f"><span>Judge: <em>Jana N.</em></span><span>Logged <em>✓</em></span></div></div><figcaption>Athlete 1 finished 100 wall balls in 7:42. Athlete 2 was capped at 86 wall balls.</figcaption></figure><figure><div class="jcard"><div class="jc-h"><div><b>WOD 2 · Row · Burpees · Sled</b></div><div class="jc-v">Heat 9 · 3–4</div></div><div class="jc-g"><div class="jc-hd jc-hd0">Movement</div><div class="jc-hd"><span>3</span><b>Athlete 3</b><small>#41 · man</small></div><div class="jc-hd"><span>4</span><b>Athlete 4</b><small>#42 · man</small></div><div class="jc-it"><i>1</i>Row</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">30 cal</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">30 cal</span><span class="jc-w">how many</span></div><div class="jc-it"><i>2</i>Burpees</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15</span><span class="jc-w">how many</span></div><div class="jc-it"><i>3</i>Sled push</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25 m</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">25 m</span><span class="jc-w"><em>12.5</em></span></div><div class="jc-it"><i>4</i>Row</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15 cal</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">15 cal</span><span class="jc-w">how many</span></div><div class="jc-it"><i>5</i>Burpees</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">15</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">15</span><span class="jc-w">how many</span></div><div class="jc-it"><i>6</i>Sled push</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25 m</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">25 m</span><span class="jc-w">how many</span></div><div class="jc-r">Time</div><div class="jc-tm"><em>9:12</em></div><div class="jc-tm">__ : __</div></div><div class="jc-f"><span>Judge: <em>Jana N.</em></span><span>Logged <em>✓</em></span></div></div><figcaption>Athlete 3 finished in 9:12. Athlete 4 was capped: first row and burpees done, 12.5 m on the sled.</figcaption></figure><figure><div class="jcard"><div class="jc-h"><div><b>WOD 3 · Ski · Deadlift · Push-ups</b></div><div class="jc-v">Heat 2 · 1–2</div></div><div class="jc-g"><div class="jc-hd jc-hd0">Movement</div><div class="jc-hd"><span>1</span><b>Athlete 1</b><small>#5 · woman</small></div><div class="jc-hd"><span>2</span><b>Athlete 2</b><small>#6 · woman</small></div><div class="jc-it"><i>1</i>SkiErg</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">20 cal</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">20 cal</span><span class="jc-w">how many</span></div><div class="jc-it"><i>2</i>KB deadlift</div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25</span><span class="jc-w">how many</span></div><div class="jc-it"><i>3</i>HR push-ups</div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">30</span><span class="jc-w"><em>18</em></span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">30</span><span class="jc-w">how many</span></div><div class="jc-it"><i>4</i>KB deadlift</div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">25</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">25</span><span class="jc-w">how many</span></div><div class="jc-it"><i>5</i>SkiErg</div><div class="jc-c"><span class="jc-b"></span><span class="jc-q">20 cal</span><span class="jc-w">how many</span></div><div class="jc-c"><span class="jc-b on"></span><span class="jc-q">20 cal</span><span class="jc-w">how many</span></div><div class="jc-r">Time</div><div class="jc-tm">__ : __</div><div class="jc-tm"><em>9:48</em></div></div><div class="jc-f"><span>Judge: <em>Jana N.</em></span><span>Logged <em>✓</em></span></div></div><figcaption>Athlete 1 was capped: SkiErg and deadlifts done, 18 push-ups. Athlete 2 finished in 9:48.</figcaption></figure></div>
+      <div class="jg-bot">
+        <div class="jg-pr"><b>Blank cards to print</b><p>Want to practise at training? Print blank cards and judge a friend through one heat.</p><a class="btn btn-red" href="/praha/vol2/karty/?prazdne" target="_blank" rel="noopener">Open blank cards ›</a></div>
+        <div class="jg-dos"><b>Don't forget</b><ul><li>Arrive at 7:45; the briefing starts at 8:40.</li><li>Sports clothes and comfortable shoes, you will be on your feet all day.</li><li>A pen. Cards and clipboards are provided.</li><li>Phone in your pocket; not used on the lane.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="prihlaska">
     <div class="wrap form-wrap">
       <div class="sec-head">
         <p class="eyebrow">Sign up</p>
@@ -1082,7 +1160,7 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     </div>
   </section>
 
-  <section class="alt" id="faq">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">FAQ</p>
