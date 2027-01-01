@@ -1,0 +1,25 @@
+// Form Factory Hybrid Games na Cloudflare Workers (statický web + API). Netlify (netlify.toml) zatím běží souběžně.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "formfactorygames",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api/*",
+      "/praha/vol2", "/praha/vol2/*",
+      "/brno/vol1", "/brno/vol1/*", "!/brno/vol1/app/*",
+      "/tv", "/tv2", "/vlny", "/odpocet", "/countdown", "/karty", "/zapis", "/vysledky"
+    ]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "formfactorygames", "database_id": "1145e361-72b8-45b5-9d46-0e26acadd6eb" }
+  ],
+  "observability": { "enabled": true }
+}

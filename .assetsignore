@@ -1,0 +1,18 @@
+# nevystavovat jako web: zdrojáky, konfigurace, serverový kód
+.git
+.github
+_build
+netlify
+netlify.toml
+node_modules
+worker
+lib
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+.gitignore
+.assetsignore
+__pycache__
+*.py
+cloudflare

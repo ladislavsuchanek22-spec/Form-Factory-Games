@@ -1184,12 +1184,12 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
   </div>
 </footer>
 <script>
-/* Přihláška Judges & Crew: kontrola polí a odeslání přes Netlify Forms.
+/* Přihláška Judges & Crew: kontrola polí a odeslání. Na Cloudflare přes /api/crew, na Netlify (404) přes Netlify Forms.
    Mimo formfactorygames.cz (náhled) se nic neodesílá. */
 (function(){
   var f=document.querySelector('.crew-form'); if(!f) return;
   var msg=f.querySelector('.f-msg'), done=document.querySelector('.f-done');
-  var live=/(^|\.)formfactorygames\.cz$|netlify\.app$/.test(location.hostname);
+  var live=/(^|\.)formfactorygames\.cz$|netlify\.app$|workers\.dev$/.test(location.hostname);
   function mark(el,bad){var box=el.closest('.opt,.chk,.fld,.fs')||el;box.classList.toggle('bad',bad);}
   function check(){
     var first=null;
@@ -1218,7 +1218,9 @@ th:nth-child(3),th:nth-child(5),td:nth-child(3),td:nth-child(5){color:#FFF}
     var data={}, order=[];  // víc zaškrtnutých hodnot jednoho pole -> "a, b"
     new FormData(f).forEach(function(v,k){ if(k in data){data[k]+=', '+v;} else {data[k]=v;order.push(k);} });
     var body=new URLSearchParams(order.map(function(k){return [k,data[k]];})).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+    var H={'Content-Type':'application/x-www-form-urlencoded'};
+    fetch('/api/crew',{method:'POST',headers:H,body:body})
+      .then(function(r){ if(r.status===404||r.status===405) return fetch('/',{method:'POST',headers:H,body:body}); return r; })
       .then(function(r){ if(!r.ok) throw r; ok(false); })
       .catch(function(){ btn.disabled=false; msg.textContent=f.dataset.err+' info@hyrox-czech.cz.'; msg.hidden=false; });
   });

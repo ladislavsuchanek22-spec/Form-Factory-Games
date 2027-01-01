@@ -1,0 +1,8 @@
+# Přesměrování pro Cloudflare (stejná jako v netlify.toml). Přepisy nástrojů závodů řeší worker/index.js.
+/crew/* /praha/judges/ 301
+/crew /praha/judges/ 301
+/en/crew/* /en/praha/judges/ 301
+/en/crew /en/praha/judges/ 301
+/judges /praha/judges/ 301
+/pl/* /en/:splat 301
+/de/* /en/:splat 301
