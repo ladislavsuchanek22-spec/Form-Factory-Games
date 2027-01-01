@@ -3,6 +3,7 @@
 // Přesměrování jsou v _redirects, hlavičky statických souborů v _headers. Tady jsou jen přepisy adres
 // nástrojů závodů (/praha/vol2/tv …) a API, protože ty musí projít kódem.
 import { handleResults } from "../lib/results-core.mjs";
+import { sber } from "./sber.js";
 
 const SEC = {
   "Strict-Transport-Security": "max-age=31536000",
@@ -53,6 +54,7 @@ async function crew(req, env) {
     for (const [k, v] of f.entries()) if (k !== "form-name" && k !== "bot-field") data[k] = String(v).slice(0, 2000);
     if (!data.jmeno && !data.email) return json({ error: "Chybí jméno nebo e-mail." }, 400);
     await env.DB.prepare("INSERT INTO crew (created, data) VALUES (?, ?)").bind(new Date().toISOString(), JSON.stringify(data)).run();
+    await sber(env, req, { web: "formfactorygames.cz", formular: "Crew / judges", jmeno: data.jmeno, email: data.email, telefon: data.telefon, zajem: [data.role, data.zavod].filter(Boolean).join(" – "), jazyk: (data.jazyk || "cs").toUpperCase(), souhlas: data["souhlas-novinky"] ? "ano" : "ne", data });
     return json({ ok: true });
   }
   if (req.method === "GET") {
